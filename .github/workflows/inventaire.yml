@@ -16,7 +16,7 @@ permissions:
 jobs:
   etude:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +25,10 @@ jobs:
       - run: pip install pandas
       - run: python ${{ inputs.etape || 'nuit' }}.py
         working-directory: stations
+        env:
+          LIMITE_MINUTES: "270"
+          ECARTS_MAX_MINUTES: "150"
+          MAX_TERRAIN: "100"
       - name: Déposer les résultats
         run: |
           git config user.name "github-actions"
