@@ -14,7 +14,12 @@ Ce dépôt va devenir public : ce journal ne contient ni nom de projet, ni hébe
 - analyse.py : (1) chaque correction est aussi vérifiée en mettant de côté un département entier ; c'est ce chiffre qui choisit la meilleure correction et qui sert à la fiabilité corrigée (les chiffres corrigés vont probablement un peu monter : plus honnête, pas une régression) ; (2) facteurs « mer » et « côte » ajoutés, avec un tableau mer à relief égal ; (3) un fichier de données abîmé est ignoré au lieu de bloquer l'analyse.
 - LISEZMOI.md, fiabilite.md et ce journal rendus neutres.
 
-**À vérifier au prochain point** : que la nuit du 5 décembre a déposé ses résultats ; que cote.csv est rempli ; ce que donnent la mer et la validation par département ; d'où vient l'altitude dans terrain.py ; si le dépôt a été renommé, que l'accès fonctionne toujours.
+**Accordé, à faire au point du lundi 7 décembre** :
+- Effets régionaux (question soulevée le 4 décembre) : ajouter à analyse.py (a) l'écart restant moyen par département après la meilleure correction, avec le nombre de stations et une marge d'incertitude, pour voir si des départements ou des régions restent tous trop froids ou trop chauds ; (b) une correction « voisines » : ajouter l'écart restant moyen des 3 à 5 stations les plus proches (pondéré par la distance), vérifiée en mettant chaque station de côté. Ne garder un effet régional que s'il réduit l'erreur sur les stations mises de côté. Attention : un département est un découpage administratif, pas climatique ; préférer les voisines ou les grandes zones de climat (océanique, continental, montagne, méditerranéen) aux limites de département.
+- Après passage du dépôt en public : monter MAX_TERRAIN de 60 à 100 dans nuit.py (le terrain risque sinon de prendre du retard sur la collecte).
+- Plus tard (accord nécessaire, plus d'appels Open-Meteo) : étendre l'étude à octobre et avril (mi-saison).
+
+**À vérifier au prochain point** : que la nuit du 5 décembre a déposé ses résultats ; que cote.csv est rempli ; ce que donnent la mer et la validation par département ; d'où vient l'altitude dans terrain.py ; que l'historique a été remplacé par un seul enregistrement et que le dépôt est public ; que l'accès au dépôt renommé fonctionne toujours.
 
 ## 4 décembre 2026 (premier point)
 
@@ -22,7 +27,7 @@ Ce dépôt va devenir public : ce journal ne contient ni nom de projet, ni hébe
 
 **Niveaux d'avancement** (méthode à garder) :
 - Collecte : 16 % (257 stations sur environ 1 600 stations utilisables estimées en métropole, soit environ 17 par département × 96).
-- Calculs : 35 % (faits : écarts par situation, fiabilité brute, facteurs du terrain testés en laissant chaque station de côté ; manquent : mer et ville, correction pour les nuits mi-couvertes et couvertes, ressenti, validation hors de l'Ouest).
+- Calculs : 35 % (faits : écarts par situation, fiabilité brute, facteurs du terrain testés en laissant chaque station de côté ; manquent : mer et ville, effets régionaux, correction pour les nuits mi-couvertes et couvertes, ressenti, validation hors de l'Ouest).
 - Objectif global : 10 %.
 
 **Chiffres clés** : minimum de la nuit, erreur 9 fois sur 10 : ±2.1 °C nuit claire et calme (±1.7 °C corrigé), ±1.7 °C mi-couverte, ±1.2 °C couverte ou ventée, ±1.4 °C toutes nuits.
