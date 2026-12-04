@@ -1,7 +1,9 @@
 """Calcul de nuit, lancé automatiquement par GitHub chaque nuit (voir .github/workflows).
 
-1. Avance l'étape « ecarts » sur la zone de zone.txt, en se limitant à un budget d'appels Open-Meteo
-   pour garder une marge sur le quota quotidien (~35 appels de 10 stations × 1 hiver, environ les deux tiers).
+1. Avance l'étape « ecarts » sur la zone de zone.txt, en se limitant à 80 demandes Open-Meteo par nuit
+   (10 stations × 1 hiver × 8 variables par demande ≈ 86 « appels » au compteur Open-Meteo, soit ~6 900 appels
+   sur les 10 000 gratuits par jour), avec 75 s de pause entre deux demandes (~4 100 appels/h, limite 5 000/h).
+   « ecarts » a au plus ECARTS_MAX_MINUTES (100) pour laisser du temps au terrain et à l'analyse.
 2. Quand la zone est terminée, ajoute la région suivante à zone.txt (une région à la fois, jusqu'à toute la métropole).
 3. Décrit le terrain des nouvelles stations (terrain.py puis terrain2.py, 60 stations au plus par nuit),
    puis leur distance à la mer (cote.py).
@@ -19,10 +21,12 @@ import traceback
 from pathlib import Path
 
 DEBUT = time.time()
-os.environ.setdefault("BUDGET_APPELS", "35")
+os.environ.setdefault("BUDGET_APPELS", "80")  # demandes Open-Meteo par nuit (35 jusqu'au 4 décembre 2026)
 os.environ.setdefault("MAX_TERRAIN", "60")
 LIMITE = float(os.environ.get("LIMITE_MINUTES", "150")) * 60
 RESERVE_ANALYSE = float(os.environ.get("RESERVE_ANALYSE_MINUTES", "15")) * 60
+ECARTS_MAX = float(os.environ.get("ECARTS_MAX_MINUTES", "100")) * 60
+PAUSE_OPENMETEO = 75  # secondes entre deux demandes (ecarts.py en prévoit 90 par défaut)
 ICI = Path(__file__).parent
 
 REGIONS = [
@@ -81,7 +85,11 @@ for etape in ("ecarts", "region", "terrain", "terrain2", "cote", "analyse"):
         continue
     signal.alarm(int(reste))
     try:
-        __import__(etape).main()
+        module = __import__(etape)
+        if etape == "ecarts":  # arrêt propre de « ecarts » (il note « Calcul incomplet » et reprend la nuit suivante)
+            module.PAUSE = PAUSE_OPENMETEO
+            module.BUDGET = max(60, min(ECARTS_MAX, reste - 120))
+        module.main()
     except TempsEcoule:
         print(f"== temps écoulé pendant {etape} : on garde ce qui est déjà fait, la suite reprendra la nuit prochaine")
         ecarts_coupe = ecarts_coupe or etape == "ecarts"
