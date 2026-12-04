@@ -17,16 +17,17 @@ Ce dépôt va devenir public : ce journal ne contient ni nom de projet, ni hébe
 **Accordé, à faire au point du lundi 7 décembre** :
 - Effets régionaux (question soulevée le 4 décembre) : ajouter à analyse.py (a) l'écart restant moyen par département après la meilleure correction, avec le nombre de stations et une marge d'incertitude, pour voir si des départements ou des régions restent tous trop froids ou trop chauds ; (b) une correction « voisines » : ajouter l'écart restant moyen des 3 à 5 stations les plus proches (pondéré par la distance), vérifiée en mettant chaque station de côté. Ne garder un effet régional que s'il réduit l'erreur sur les stations mises de côté. Attention : un département est un découpage administratif, pas climatique ; préférer les voisines ou les grandes zones de climat (océanique, continental, montagne, méditerranéen) aux limites de département.
 - Après passage du dépôt en public : monter MAX_TERRAIN de 60 à 100 dans nuit.py (le terrain risque sinon de prendre du retard sur la collecte).
-- Plus tard (accord nécessaire, plus d'appels Open-Meteo) : étendre l'étude à octobre et avril (mi-saison).
+
+**Accordé le 4 décembre, à faire APRÈS la collecte de l'hiver sur toute la métropole (vers début janvier)** : étendre l'étude à l'année complète, même source (Open-Meteo, mêmes modèles), même budget de 35 appels par nuit. Ordre : d'abord la mi-saison (octobre et avril : risque de trop couvrir), puis mai-septembre (statistiques complètes, chaleur). Avant de toucher à ecarts.py : le lire, vérifier comment les hivers y sont définis (HIVERS) et que les relevés déjà reçus ne sont pas retéléchargés ; estimer et annoncer la durée (environ 7 mois de plus par station, soit 1,4 fois la collecte de l'hiver, de l'ordre de 4 à 6 semaines). L'analyse devra alors séparer les saisons (un même écart n'a pas le même sens en hiver et en été).
 
 **À vérifier au prochain point** : que la nuit du 5 décembre a déposé ses résultats ; que cote.csv est rempli ; ce que donnent la mer et la validation par département ; d'où vient l'altitude dans terrain.py ; que l'historique a été remplacé par un seul enregistrement et que le dépôt est public ; que l'accès au dépôt renommé fonctionne toujours.
 
 ## 4 décembre 2026 (premier point)
 
-**Avancement** : 257 stations traitées (Pays de la Loire, Bretagne, Centre-Val de Loire). Normandie ajoutée à zone.txt. Restent 9 régions (Hauts-de-France, Île-de-France, Grand Est, Bourgogne-Franche-Comté, Nouvelle-Aquitaine, Auvergne-Rhône-Alpes, Occitanie, Provence-Alpes-Côte d'Azur, Corse).
+**Avancement** : 257 stations traitées (Pays de la Loire, Bretagne, Centre-Val de Loire), 3 hivers complets chacune (novembre 2023 à mars 2026). Normandie ajoutée à zone.txt. Restent 9 régions (Hauts-de-France, Île-de-France, Grand Est, Bourgogne-Franche-Comté, Nouvelle-Aquitaine, Auvergne-Rhône-Alpes, Occitanie, Provence-Alpes-Côte d'Azur, Corse).
 
 **Niveaux d'avancement** (méthode à garder) :
-- Collecte : 16 % (257 stations sur environ 1 600 stations utilisables estimées en métropole, soit environ 17 par département × 96).
+- Collecte : 16 % (257 stations sur environ 1 600 stations utilisables estimées en métropole, soit environ 17 par département × 96). Méthode à revoir quand l'année complète sera ajoutée (le dire alors).
 - Calculs : 35 % (faits : écarts par situation, fiabilité brute, facteurs du terrain testés en laissant chaque station de côté ; manquent : mer et ville, effets régionaux, correction pour les nuits mi-couvertes et couvertes, ressenti, validation hors de l'Ouest).
 - Objectif global : 10 %.
 
