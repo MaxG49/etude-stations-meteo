@@ -1,0 +1,139 @@
+{
+ "stations": 257,
+ "heures": 2797873,
+ "fiabilite_brute": {
+  "claire et calme": {
+   "p90": 2.1,
+   "inter": 0.94,
+   "intra": 0.84
+  },
+  "mi-couverte": {
+   "p90": 1.7,
+   "inter": 0.58,
+   "intra": 0.87
+  },
+  "couverte ou ventée": {
+   "p90": 1.2,
+   "inter": 0.26,
+   "intra": 0.7
+  },
+  "toutes": {
+   "p90": 1.4
+  }
+ },
+ "modeles": [
+  {
+   "facteurs": [
+    "relief"
+   ],
+   "sans": 0.857,
+   "avec": 0.646,
+   "coefs": {
+    "constante": -0.4643,
+    "relief": 0.0381
+   }
+  },
+  {
+   "facteurs": [
+    "relief",
+    "pres_eau"
+   ],
+   "sans": 0.857,
+   "avec": 0.646,
+   "coefs": {
+    "constante": -0.4171,
+    "relief": 0.036,
+    "pres_eau": -0.1689
+   }
+  },
+  {
+   "facteurs": [
+    "relief",
+    "hauteur_eau"
+   ],
+   "sans": 0.859,
+   "avec": 0.648,
+   "coefs": {
+    "constante": -0.5052,
+    "relief": 0.0368,
+    "hauteur_eau": 0.0038
+   }
+  },
+  {
+   "facteurs": [
+    "relief",
+    "sable"
+   ],
+   "sans": 0.858,
+   "avec": 0.653,
+   "coefs": {
+    "constante": -0.5717,
+    "relief": 0.0398,
+    "sable": 0.0033
+   }
+  },
+  {
+   "facteurs": [
+    "relief",
+    "foret"
+   ],
+   "sans": 0.857,
+   "avec": 0.62,
+   "coefs": {
+    "constante": -0.2924,
+    "relief": 0.0387,
+    "foret": -0.0138
+   }
+  },
+  {
+   "facteurs": [
+    "relief",
+    "lande"
+   ],
+   "sans": 0.857,
+   "avec": 0.644,
+   "coefs": {
+    "constante": -0.4414,
+    "relief": 0.0382,
+    "lande": -0.0338
+   }
+  },
+  {
+   "facteurs": [
+    "relief",
+    "hauteur_eau",
+    "sable",
+    "foret"
+   ],
+   "sans": 0.861,
+   "avec": 0.615,
+   "coefs": {
+    "constante": -0.5917,
+    "relief": 0.0405,
+    "hauteur_eau": 0.0027,
+    "sable": 0.0102,
+    "foret": -0.0181
+   }
+  },
+  {
+   "facteurs": [
+    "relief",
+    "hauteur_eau",
+    "sable",
+    "foret",
+    "lande"
+   ],
+   "sans": 0.861,
+   "avec": 0.617,
+   "coefs": {
+    "constante": -0.6022,
+    "relief": 0.0408,
+    "hauteur_eau": 0.0024,
+    "sable": 0.011,
+    "foret": -0.0175,
+    "lande": -0.0327
+   }
+  }
+ ],
+ "fiabilite_corrigee_claire_calme": 1.72
+}

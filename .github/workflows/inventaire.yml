@@ -1,0 +1,35 @@
+name: Étude des stations
+
+on:
+  workflow_dispatch:
+    inputs:
+      etape:
+        description: "Étape à lancer (ecarts, terrain, terrain2, nuit…)"
+        type: string
+        default: nuit
+  schedule:
+    - cron: "17 0 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  etude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas
+      - run: python ${{ inputs.etape || 'nuit' }}.py
+        working-directory: stations
+      - name: Déposer les résultats
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add stations
+          git commit -m "Étude des stations : ${{ inputs.etape || 'nuit' }}" || echo "Rien de nouveau"
+          git pull --rebase
+          git push

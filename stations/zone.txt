@@ -1,0 +1,9 @@
+# Départements étudiés par l'étape « ecarts » (séparés par des virgules ou des retours à la ligne)
+# Pays de la Loire
+44, 49, 53, 72, 85
+# Bretagne
+22, 29, 35, 56
+# Centre-Val de Loire
+18, 28, 36, 37, 41, 45
+# Normandie
+14, 27, 50, 61, 76
