@@ -4,7 +4,9 @@
    (10 stations × 1 hiver × 8 variables par demande ≈ 86 « appels » au compteur Open-Meteo, soit ~6 900 appels
    sur les 10 000 gratuits par jour), avec 75 s de pause entre deux demandes (~4 100 appels/h, limite 5 000/h).
    « ecarts » a au plus ECARTS_MAX_MINUTES (100) pour laisser du temps au terrain et à l'analyse.
-2. Quand la zone est terminée, ajoute la région suivante à zone.txt (une région à la fois, jusqu'à toute la métropole).
+2. Quand la zone est terminée, ajoute la région suivante à zone.txt (jusqu'à toute la métropole). Depuis le
+   5 décembre 2026 : s'il reste du budget et du temps, la région suivante est ajoutée et traitée dans la même nuit
+   (les petites régions n'utilisent qu'une partie des 80 demandes).
 3. Décrit le terrain des nouvelles stations (terrain.py puis terrain2.py, 60 stations au plus par nuit),
    puis leur distance à la mer (cote.py).
 4. Refait l'analyse complète sur toutes les données déjà reçues (analyse.py → resultats/analyse.md et analyse.json).
@@ -48,11 +50,20 @@ def _alarme(*_):
     raise TempsEcoule()
 
 
-def region_suivante():
-    """Si la zone actuelle est terminée, ajoute la région suivante à zone.txt."""
+def zone_terminee():
     ecarts_md = ICI / "resultats" / "ecarts.md"
-    if not ecarts_md.exists() or ecarts_md.read_text(encoding="utf-8").startswith("# Calcul incomplet"):
-        return
+    return ecarts_md.exists() and not ecarts_md.read_text(encoding="utf-8").startswith("# Calcul incomplet")
+
+
+def lire_zone():
+    texte = (ICI / "zone.txt").read_text(encoding="utf-8")
+    return [x.strip().zfill(2) for x in texte.replace("\n", ",").split(",") if x.strip() and not x.strip().startswith("#")]
+
+
+def region_suivante():
+    """Si la zone actuelle est terminée, ajoute la région suivante à zone.txt. Renvoie True si une région a été ajoutée."""
+    if not zone_terminee():
+        return False
     zone = ICI / "zone.txt"
     texte = zone.read_text(encoding="utf-8")
     deja = {x.strip().zfill(2) for x in texte.replace("\n", ",").split(",") if x.strip() and not x.strip().startswith("#")}
@@ -61,8 +72,32 @@ def region_suivante():
         if not set(liste) <= deja:
             zone.write_text(texte.rstrip("\n") + f"\n# {nom}\n{deps}\n", encoding="utf-8")
             print(f"== Zone terminée : ajout de la région {nom}")
-            return
+            return True
     print("== Toute la métropole est dans la zone.")
+    return False
+
+
+def ecarts_et_regions(reste):
+    """« ecarts », puis, tant qu'il reste du budget Open-Meteo et du temps, région suivante dans la même nuit."""
+    module = __import__("ecarts")
+    module.PAUSE = PAUSE_OPENMETEO
+    fin = time.monotonic() + max(60, min(ECARTS_MAX, reste - 120))
+    cache = ICI / "donnees" / "cache"
+    nb_lots = lambda: len(list(cache.glob("prevision_*.csv.gz"))) if cache.exists() else 0  # un lot = une demande
+    budget = int(os.environ["BUDGET_APPELS"])
+    for tour in range(len(REGIONS)):
+        avant = nb_lots()
+        module.inv.DEPARTEMENTS = lire_zone()
+        module.BUDGET_APPELS = budget
+        module.BUDGET = fin - module.DEBUT  # arrêt propre de « ecarts » (« Calcul incomplet », reprise la nuit suivante)
+        module.main()
+        budget -= nb_lots() - avant
+        print(f"== Demandes Open-Meteo restantes cette nuit : {budget}")
+        if not zone_terminee() or budget < 10 or time.monotonic() > fin - 20 * 60:
+            return
+        if not region_suivante():
+            return
+        print("== Il reste du budget et du temps : on enchaîne avec la région suivante")
 
 
 signal.signal(signal.SIGALRM, _alarme)
@@ -85,11 +120,10 @@ for etape in ("ecarts", "region", "terrain", "terrain2", "cote", "analyse"):
         continue
     signal.alarm(int(reste))
     try:
-        module = __import__(etape)
-        if etape == "ecarts":  # arrêt propre de « ecarts » (il note « Calcul incomplet » et reprend la nuit suivante)
-            module.PAUSE = PAUSE_OPENMETEO
-            module.BUDGET = max(60, min(ECARTS_MAX, reste - 120))
-        module.main()
+        if etape == "ecarts":
+            ecarts_et_regions(reste)
+        else:
+            __import__(etape).main()
     except TempsEcoule:
         print(f"== temps écoulé pendant {etape} : on garde ce qui est déjà fait, la suite reprendra la nuit prochaine")
         ecarts_coupe = ecarts_coupe or etape == "ecarts"
