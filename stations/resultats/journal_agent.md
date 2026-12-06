@@ -2,61 +2,42 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
-## 5 décembre 2026 (échange hors point programmé)
+## 6 décembre 2026 : analyse à la demande, stations avec terrain uniquement
 
-**État** : dépôt public, historique remplacé par une seule version propre, anciennes exécutions supprimées. inventaire.yml modifié par le propriétaire : timeout-minutes 300, et dans env : LIMITE_MINUTES 270, ECARTS_MAX_MINUTES 150, MAX_TERRAIN 100 (ces valeurs l'emportent sur celles écrites dans nuit.py).
+**Données** (dépôt après la nuit du 6 décembre) : 549 stations étudiées (5 régions ; Nouvelle-Aquitaine en cours, ecarts.md = « Calcul incomplet »), 437 avec terrain complet (terrain.csv + terrain2.csv), 4,39 millions d'heures pour ces 437. 388 ont ≥ 10 nuits claires et calmes. Analyse faite hors dépôt (script local reprenant analyse.py, filtré sur les stations avec terrain) ; analyse.md du dépôt n'est PAS filtré.
 
-**Nuit du 5 décembre** : OK (dépôt à 4 h 21 UTC). 337 stations (Normandie faite), 3 667 974 heures. Nouvelle-Aquitaine ajoutée pour la nuit suivante. La Normandie n'a demandé que 24 demandes Open-Meteo sur 80 : budget gaspillé.
+**Fiabilité brute, minimum de la nuit, 437 stations** (mesuré) : claire et calme ±2.40 °C (lieu 1.02, jour 0.90) ; mi-couverte ±1.80 (0.63 / 0.90) ; couverte ou ventée ±1.30 (0.28 / 0.73) ; toutes ±1.50. Plus large qu'avant : le Limousin (19, 23) et la Dordogne apportent des stations plus difficiles.
 
-**Changement fait (accord du propriétaire)** : nuit.py enchaîne désormais plusieurs régions dans la même nuit : après « ecarts », si la zone est terminée, qu'il reste au moins 10 demandes et au moins 20 min sur le temps d'ecarts, la région suivante est ajoutée à zone.txt et traitée aussitôt. Le budget de 80 demandes vaut pour toute la nuit (compté par le nombre de nouveaux fichiers dans donnees/cache). Testé sur 3 nuits simulées. Il est donc NORMAL que zone.txt gagne plusieurs régions en une nuit.
+**Terrain, nuit claire et calme (388 stations, département de côté)** : sans correction 0.976 °C ; relief 0.746 (−24 %) ; relief + forêt 0.710 (−27 %) ; mer, côte, bâti (nombre de bâtiments à 500 m, proxy « ville ») n'ajoutent rien (0.708-0.748) ; tout ensemble 0.709. Station de côté ≈ département de côté partout → les corrections se transposent bien. Fiabilité corrigée claire et calme ≈ ±1.9 °C (estimé), plancher avec étalonnage sur place ±1.5 °C.
 
-**Premiers chiffres avec le contrôle « département de côté »** (297 stations avec ≥ 10 nuits claires et calmes) : relief seul 0.924 → 0.660 °C (département de côté) contre 0.659 (station de côté) : la correction se transpose bien d'un département à l'autre → confirmée sur l'Ouest. Meilleure combinaison : relief + hauteur au-dessus de l'eau + sable + forêt (0.636 °C, gain faible par rapport au relief seul). Fiabilité nuit claire et calme : ±2.2 °C brute → ±1.8 °C corrigée.
+**Mer** : cote.py corrigé (case vide = pas de côte à moins de 20 km → 25 km, au lieu d'écarter la station). Avec toutes les stations, la mer n'apporte rien une fois le relief pris en compte ; à relief égal pas de pente nette (creux : −0.90 à < 1 km, −1.19 à 3-10 km, −1.09 à > 20 km ; hauteur : −0.43, +0.04, +0.08). Groupes côtiers < 10 stations → piste « la mer ne joue pas, sauf îles ».
 
-**Problème repéré, à corriger au point du lundi** : la mer n'est testée que sur 85 stations. Hypothèse : terrain.py ne donne dist_mer_m que jusqu'à une certaine distance de la côte, les autres stations sont vides et donc écartées, ce qui fausse le test. Lire terrain.py (comment dist_mer_m est calculée, quelle distance maximale) ; si c'est bien ça, dans cote.py remplacer les valeurs manquantes par la distance maximale cherchée (« loin de la mer ») plutôt que de les écarter, puis comparer la mer au relief seul sur les mêmes stations.
+**Effets régionaux** (écart restant après relief + forêt, par département, ±2 erreurs types) : 3 départements sur 26 sortent de la marge (36 +0.30, 53 −0.36, 56 −0.46) ; environ 1 attendu par hasard → piste faible. Correction « voisines » (3, 5 ou 8 plus proches, 22-36 km) : n'améliore rien, aggrave même à poids plein → l'écart propre au lieu est très local, pas régional → confirmée sur l'Ouest. Pas d'effet régional à ajouter pour l'instant ; à revoir avec montagne, Est et Méditerranée.
 
-**Conséquence probable** : la collecte va maintenant plus vite que la description du terrain (100 stations par nuit). Le terrain rattrapera après la fin de la collecte ; l'analyse ne porte que sur les stations dont le terrain est décrit. Surveiller l'écart.
+**Contradictions** : Corrèze très mal expliquée (St-Privat −3.7, Bugeat −2.2, Égletons −1.9, mais Tulle +2.2) : en moyenne montagne, le relief mesuré à 2 km ne suffit pas (vallées encaissées, plateaux). Piste : tester le relief à 500 m et 1 km, et « plus haut à 1 km » (colonnes déjà dans terrain.csv), avant d'attaquer Auvergne-Rhône-Alpes.
 
-## 4 décembre 2026, fin d'après-midi : budget Open-Meteo
+**Avancement** : Collecte 34 % (549 / ~1 600 ; Nouvelle-Aquitaine pas finie). Calculs 45 % (faits en plus : mer, ville, effets régionaux, validation par département ; manquent : correction nuits mi-couvertes, ressenti, montagne/Méditerranée/Est, mi-saison). Objectif global 15 %.
 
-**Décision du propriétaire** : passer de 35 à 80 demandes Open-Meteo par nuit, en restant gratuit. Calcul (vérifié avec le calculateur d'Open-Meteo) : le coût est proportionnel à stations × durée × variables/10 ; une demande = 10 stations × 1 hiver (151 jours) × 8 variables ≈ 86 « appels ». 35 demandes ≈ 3 000 appels/jour (30 % des 10 000 gratuits) ; 80 demandes ≈ 6 900 (69 %). Pause entre demandes 90 → 75 s (~4 100 appels/h, limite 5 000/h).
+**Découvertes, niveau** : relief confirmée sur l'Ouest ; forêt confirmée sur l'Ouest (gain stable de 3 points sur 388 stations, département de côté) ; eau sans effet à relief égal confirmée sur l'Ouest ; mer et ville sans effet = piste ; pas d'effet régional = confirmée sur l'Ouest.
 
-**Changement fait** (nuit.py uniquement, ecarts.py inchangé) : BUDGET_APPELS 80 ; nuit.py fixe la pause d'ecarts à 75 s et lui donne un temps maximal (arrêt propre avec « Calcul incomplet », reprise la nuit suivante).
+**À faire au point du lundi** : mettre à jour fiabilite.md avec ces chiffres (en précisant 437 stations avec terrain) ; filtrer analyse.py sur les stations avec terrain (ou afficher les deux) ; ajouter les essais relief 500 m / 1 km / plus haut à 1 km ; ajouter le tableau par département et le test « voisines » à analyse.py pour qu'ils se refassent chaque nuit ; correction pour les nuits mi-couvertes (même démarche que claire et calme).
 
-**À vérifier au prochain point** : nombre de demandes réellement faites par nuit (ligne « Demandes Open-Meteo restantes » si les journaux sont lisibles, sinon nombre de fichiers ajoutés dans donnees/cache), durée de la nuit, aucune erreur 429 d'Open-Meteo.
+## 5 décembre 2026
 
-## 4 décembre 2026, suite
+**État** : dépôt public, historique remplacé par une seule version propre, anciennes exécutions supprimées. inventaire.yml : timeout-minutes 300 ; env LIMITE_MINUTES 270, ECARTS_MAX_MINUTES 150, MAX_TERRAIN 100 (l'emportent sur nuit.py).
 
-**Cause du trou de la nuit du 4 décembre** : l'exécution n°13 a dépassé la limite de 3 h et a été annulée ; rien n'a été déposé.
+**Changement (accord du propriétaire)** : nuit.py enchaîne plusieurs régions dans la même nuit tant qu'il reste ≥ 10 demandes et ≥ 20 min ; budget de 80 demandes pour toute la nuit (compté par les nouveaux fichiers de donnees/cache). Il est NORMAL que zone.txt gagne plusieurs régions en une nuit. La collecte va plus vite que le terrain (100 stations/nuit) : le terrain rattrapera après.
 
-**Changements faits** (testés sur des données inventées avant dépôt) :
-- nuit.py : garde-temps. Le calcul s'arrête de lui-même avant la limite de GitHub ; une étape trop longue est interrompue, ce qui est fait est gardé, l'analyse tourne quand même (15 min réservées) et le dépôt a lieu. Si « ecarts » est interrompue, on reste sur la même zone.
-- cote.py (nouveau) : reprend en km la distance à la mer déjà calculée par terrain.py (dist_mer_m), sans appel réseau.
-- analyse.py : (1) chaque correction est aussi vérifiée en mettant de côté un département entier ; c'est ce chiffre qui choisit la meilleure correction et qui sert à la fiabilité corrigée ; (2) facteurs « mer » et « côte » ajoutés, avec un tableau mer à relief égal ; (3) un fichier de données abîmé est ignoré au lieu de bloquer l'analyse.
-- LISEZMOI.md, fiabilite.md et ce journal rendus neutres.
+## 4 décembre 2026
 
-**Accordé, à faire au point du lundi 7 décembre** :
-- Effets régionaux : ajouter à analyse.py (a) l'écart restant moyen par département après la meilleure correction, avec le nombre de stations et une marge d'incertitude ; (b) une correction « voisines » : écart restant moyen des 3 à 5 stations les plus proches (pondéré par la distance), vérifiée en mettant chaque station de côté. Ne garder un effet régional que s'il réduit l'erreur sur les stations mises de côté. Un département est un découpage administratif, pas climatique : préférer les voisines ou les grandes zones de climat (océanique, continental, montagne, méditerranéen).
-- Corriger le test de la mer (voir 5 décembre).
+**Budget Open-Meteo (décision du propriétaire)** : 80 demandes par nuit au lieu de 35, gratuit. Une demande = 10 stations × 1 hiver (151 j) × 8 variables ≈ 86 « appels » (coût ∝ stations × durée × variables/10, vérifié au calculateur Open-Meteo) ; 80 demandes ≈ 6 900 appels sur 10 000/jour ; pause 75 s (~4 100 appels/h, limite 5 000/h).
 
-**Accordé le 4 décembre, à faire APRÈS la collecte de l'hiver sur toute la métropole** : étendre l'étude à l'année complète, même source (Open-Meteo, mêmes modèles), même budget par nuit. Ordre : d'abord la mi-saison (octobre et avril : risque de trop couvrir), puis mai-septembre (statistiques complètes, chaleur). ecarts.py a été lu le 4 décembre : les hivers sont définis dans inventaire.py (HIVERS) et utilisés par inventaire.dans_un_hiver, retenir() (seuil de 80 % des heures d'hiver) et previsions() (dates 1er novembre → 31 mars, cache nommé prevision_AAAA-AAAA_postes) ; il faudra une nouvelle période et un nouveau nom de cache sans retoucher les hivers déjà reçus. L'analyse devra alors séparer les saisons.
+**Garde-temps** dans nuit.py (après l'annulation de la nuit du 4 décembre à 3 h) : arrêt propre avant la limite GitHub, analyse et dépôt toujours faits.
 
-**À vérifier au prochain point** : que les nuits des 6 et 7 décembre ont déposé leurs résultats ; ce que donnent la mer (après correction) et la validation par département ; d'où vient l'altitude dans terrain.py.
+**analyse.py** : validation « département de côté » (c'est elle qui choisit la meilleure correction), facteurs mer et côte, fichiers abîmés ignorés. **cote.py** : distance à la mer reprise de terrain.py.
 
-## 4 décembre 2026 (premier point)
+**Accordé, après la collecte de l'hiver sur toute la métropole** : année complète, même source, même budget. Ordre : octobre et avril d'abord (risque de trop couvrir), puis mai-septembre. Les hivers sont définis dans inventaire.py (HIVERS) et utilisés par dans_un_hiver, retenir() (seuil 80 % des heures d'hiver) et previsions() (1er novembre → 31 mars, cache prevision_AAAA-AAAA_postes) : nouvelle période et nouveau nom de cache, sans retoucher les hivers reçus. Analyse à séparer par saison.
 
-**Avancement** : 257 stations traitées (Pays de la Loire, Bretagne, Centre-Val de Loire), 3 hivers complets chacune (novembre 2023 à mars 2026).
+**Premier point (257 stations)** : relief −25 % d'erreur par nuit claire et calme ; eau sans effet à relief égal ; nuits couvertes : erreur surtout du jour (0.70) et peu du lieu (0.26). Îles et pointe bretonne plus chaudes que prévu (Groix +2.3), Quiberon la plus froide (−3.6).
 
-**Niveaux d'avancement** (méthode à garder) :
-- Collecte : 16 % (257 stations sur environ 1 600 stations utilisables estimées en métropole, soit environ 17 par département × 96). Méthode à revoir quand l'année complète sera ajoutée (le dire alors).
-- Calculs : 35 % (faits : écarts par situation, fiabilité brute, facteurs du terrain testés en laissant chaque station de côté ; manquent : mer et ville, effets régionaux, correction pour les nuits mi-couvertes et couvertes, ressenti, validation hors de l'Ouest).
-- Objectif global : 10 %.
-
-**Chiffres clés** : minimum de la nuit, erreur 9 fois sur 10 : ±2.1 °C nuit claire et calme (±1.7 °C corrigé), ±1.7 °C mi-couverte, ±1.2 °C couverte ou ventée, ±1.4 °C toutes nuits.
-
-**Découvertes** :
-- Le relief explique 25 % de l'erreur propre au lieu par nuit claire et calme → confirmée sur l'Ouest.
-- L'eau n'ajoute rien une fois le relief pris en compte (fond : -1.2 / -1.4 / -0.4 °C ; léger contrebas : -0.8 / -0.6 / -0.8 °C selon la hauteur au-dessus de l'eau) → confirmée sur l'Ouest.
-- La forêt améliore un peu → piste, gain faible.
-- Par nuit couverte ou ventée, l'erreur vient presque toute du jour (0.70 °C) et peu du lieu (0.26 °C) → confirmée sur l'Ouest.
-
-**Ce qui contredit** : les îles et la pointe bretonne sont bien plus chaudes que prévu par nuit claire (Groix +2.3, Belle-Île +1.7, Sibiril +1.4, Ploudalmézeau +1.1 °C), mais Quiberon est la station la plus froide (-3.6 °C, aérodrome sur l'isthme). Stations les moins bien expliquées : Châteaumeillant, Orléans-INRAE, Ploërdut, Romorantin (trop froides), St-Christophe, Épineuil (trop chaudes).
+**Méthode des pourcentages d'avancement** : Collecte = stations avec écarts / ~1 600 estimées (≈ 17 par département × 96), à revoir quand l'année complète sera ajoutée. Calculs = part de l'analyse prévue faite et validée. Objectif global ≤ les deux autres.
