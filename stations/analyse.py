@@ -134,66 +134,88 @@ def main():
     x = mi; md += ["", f"Toutes nuits : erreur 9 fois sur 10 ±{x.e.abs().quantile(0.9):.1f} °C.", ""]
     cle["fiabilite_brute"]["toutes"] = {"p90": round(float(x.e.abs().quantile(0.9)), 2)}
 
-    # 3. Terrain : ce qui explique l'écart propre au lieu, par nuit claire et calme
+    # 3. Terrain : ce qui explique l'écart propre au lieu, par nuit claire et calme puis mi-couverte
+    #    (depuis le 7 décembre 2026 : « plus haut à 1 km », nuits mi-couvertes, écart restant par département)
     if terrain is not None:
-        cc = mi[mi.type == "claire et calme"].groupby("poste").e.agg(["mean", "size"]).rename(columns={"mean": "e_cc", "size": "n_cc"})
-        cv = mi[mi.type == "couverte ou ventée"].groupby("poste").e.mean().rename("e_cv")
         garder = [c for c in ("nom", "departement") if c in st]
-        j = terrain.join(cc).join(cv).join(st[garder])
-        j = j[j.n_cc >= 10].copy()
-        if "relatif_2000m" in j:
-            j["relief"] = j.relatif_2000m.clip(-40, 40)
-        if "hauteur_sur_eau_m" in j:
-            j["hauteur_eau"] = j.hauteur_sur_eau_m.clip(-5, 60)
-            j["pres_eau"] = (j.eau_dist_m < 150).astype(float)
-        if "sand_0-5cm" in j:
-            j["sable"] = j["sand_0-5cm"]
-        if "foret_1000m_%" in j:
-            j["foret"] = j["foret_1000m_%"]
-        if "lande_1000m_%" in j:
-            j["lande"] = j["lande_1000m_%"]
-        if "mer_km" in j:
-            j["mer"] = np.log1p(j.mer_km.clip(0, 25))  # l'effet de la mer s'éteint vite quand on s'éloigne de la côte
-            j["cote"] = (j.mer_km < 3).astype(float).where(j.mer_km.notna())
-        md += ["## 3. Ce qui explique l'écart propre au lieu (nuits claires et calmes)", "",
-               f"Stations avec au moins 10 nuits claires et calmes : {len(j)}. Chaque combinaison est vérifiée deux fois : "
-               "en laissant chaque station de côté à tour de rôle, puis chaque département entier (plus sévère, c'est ce chiffre qui décide).", "",
-               "| Facteurs | Stations | Erreur sans correction | Avec (station de côté) | Avec (département de côté) | Gain (département) |",
-               "|---|---|---|---|---|---|"]
-        essais = [["relief"], ["relief", "pres_eau"], ["relief", "hauteur_eau"], ["relief", "sable"], ["relief", "foret"],
-                  ["relief", "lande"], ["relief", "mer"], ["relief", "cote"], ["relief", "foret", "mer"],
-                  ["relief", "hauteur_eau", "sable", "foret"], ["relief", "hauteur_eau", "sable", "foret", "lande"]]
-        cle["modeles"] = []
-        meilleur = None
         juge = lambda v: v["avec_dep"] if v["avec_dep"] is not None else v["avec"]
-        for f in essais:
-            if not all(c in j for c in f):
+        cle["modeles"], cle["modeles_mi_couverte"] = [], []
+        j = pd.DataFrame()
+        for ty, num in (("claire et calme", "3"), ("mi-couverte", "4")):
+            cc = mi[mi.type == ty].groupby("poste").e.agg(["mean", "size"]).rename(columns={"mean": "e_cc", "size": "n_cc"})
+            jt = terrain.join(cc).join(st[garder])
+            jt = jt[jt.n_cc >= 10].copy()
+            if "relatif_2000m" in jt:
+                jt["relief"] = jt.relatif_2000m.clip(-40, 40)  # borné : en montagne, les vallées profondes ne sont pas plus froides que prévu
+            if "plus_haut_1000m" in jt:
+                jt["haut1km"] = jt.plus_haut_1000m  # part du terrain à 1 km plus haute que la station (0 à 1)
+            if "hauteur_sur_eau_m" in jt:
+                jt["hauteur_eau"] = jt.hauteur_sur_eau_m.clip(-5, 60)
+                jt["pres_eau"] = (jt.eau_dist_m < 150).astype(float)
+            if "sand_0-5cm" in jt:
+                jt["sable"] = jt["sand_0-5cm"]
+            if "foret_1000m_%" in jt:
+                jt["foret"] = jt["foret_1000m_%"]
+            if "lande_1000m_%" in jt:
+                jt["lande"] = jt["lande_1000m_%"]
+            if "mer_km" in jt:
+                jt["mer"] = np.log1p(jt.mer_km.clip(0, 25))  # l'effet de la mer s'éteint vite quand on s'éloigne de la côte
+                jt["cote"] = (jt.mer_km < 3).astype(float).where(jt.mer_km.notna())
+            md += [f"## {num}. Ce qui explique l'écart propre au lieu (nuits « {ty} »)", "",
+                   f"Stations avec au moins 10 nuits de ce type : {len(jt)}. Chaque combinaison est vérifiée deux fois : "
+                   "en laissant chaque station de côté à tour de rôle, puis chaque département entier (plus sévère, c'est ce chiffre qui décide).", "",
+                   "| Facteurs | Stations | Erreur sans correction | Avec (station de côté) | Avec (département de côté) | Gain (département) |",
+                   "|---|---|---|---|---|---|"]
+            essais = [["relief"], ["relief", "haut1km"], ["relief", "pres_eau"], ["relief", "hauteur_eau"], ["relief", "sable"], ["relief", "foret"],
+                      ["relief", "haut1km", "foret"], ["relief", "lande"], ["relief", "mer"], ["relief", "cote"], ["relief", "foret", "mer"],
+                      ["relief", "hauteur_eau", "sable", "foret"], ["relief", "haut1km", "hauteur_eau", "sable", "foret"],
+                      ["relief", "hauteur_eau", "sable", "foret", "lande"]]
+            if ty != "claire et calme":
+                essais = [["relief"], ["relief", "haut1km"], ["relief", "foret"], ["relief", "haut1km", "foret"],
+                          ["relief", "hauteur_eau", "sable", "foret"], ["relief", "haut1km", "hauteur_eau", "sable", "foret"]]
+            liste = cle["modeles"] if ty == "claire et calme" else cle["modeles_mi_couverte"]
+            meilleur = None
+            for f in essais:
+                if not all(c in jt for c in f):
+                    continue
+                v = validation(jt, "e_cc", f)
+                if v is None:
+                    continue
+                gain = 100 * (1 - juge(v) / v["sans"])
+                dep_txt = f"{v['avec_dep']:.2f} °C" if v["avec_dep"] is not None else "—"
+                md.append(f"| {', '.join(f)} | {v['stations']} | {v['sans']:.2f} °C | {v['avec']:.2f} °C | {dep_txt} | {gain:.0f} % |")
+                liste.append({"facteurs": f, "stations": v["stations"], "sans": round(v["sans"], 3), "avec": round(v["avec"], 3),
+                              "avec_dep": None if v["avec_dep"] is None else round(v["avec_dep"], 3),
+                              "coefs": {k: round(c, 4) for k, c in v["coefs"].items()}})
+                # comparé en part d'erreur restante (les combinaisons n'ont pas toutes le même nombre de stations)
+                if meilleur is None or juge(v) / v["sans"] < juge(meilleur[1]) / meilleur[1]["sans"] - 0.01:
+                    meilleur = (f, v)
+            if not meilleur:
                 continue
-            v = validation(j, "e_cc", f)
-            if v is None:
-                continue
-            gain = 100 * (1 - juge(v) / v["sans"])
-            dep_txt = f"{v['avec_dep']:.2f} °C" if v["avec_dep"] is not None else "—"
-            md.append(f"| {', '.join(f)} | {v['stations']} | {v['sans']:.2f} °C | {v['avec']:.2f} °C | {dep_txt} | {gain:.0f} % |")
-            cle["modeles"].append({"facteurs": f, "stations": v["stations"], "sans": round(v["sans"], 3), "avec": round(v["avec"], 3),
-                                   "avec_dep": None if v["avec_dep"] is None else round(v["avec_dep"], 3),
-                                   "coefs": {k: round(c, 4) for k, c in v["coefs"].items()}})
-            # comparé en part d'erreur restante (les combinaisons n'ont pas toutes le même nombre de stations)
-            if meilleur is None or juge(v) / v["sans"] < juge(meilleur[1]) / meilleur[1]["sans"] - 0.01:
-                meilleur = (f, v)
-        if meilleur:
             f, v = meilleur
             md += ["", f"Meilleure combinaison (département de côté) : **{', '.join(f)}** (coefficients : " + ", ".join(f"{k} {c:+.3f}" for k, c in v["coefs"].items()) + ").", ""]
-            # Stations que la correction n'explique pas (les plus instructives)
             res = v["residus"].sort_values()
-            md += ["Stations les moins bien expliquées : " + ", ".join(f"{j.loc[p, 'nom']} ({e:+.1f} °C)" for p, e in list(res.head(4).items()) + list(res.tail(3).items())), ""]
-            # Fiabilité après correction (estimation : part du jour inchangée, part du lieu réduite)
-            intra = cle["fiabilite_brute"]["claire et calme"]["intra"]
+            md += ["Stations les moins bien expliquées : " + ", ".join(f"{jt.loc[p, 'nom']} ({e:+.1f} °C)" for p, e in list(res.head(4).items()) + list(res.tail(3).items())), ""]
+            # Écart restant par département : ceux qui sortent de ±2 erreurs types (≈ 1 sur 20 attendu par hasard)
+            if "departement" in jt:
+                rd = res.groupby(jt.loc[res.index, "departement"]).agg(["mean", "std", "size"])
+                rd = rd[rd["size"] >= 5]
+                hors = rd[(rd["mean"].abs() > 2 * rd["std"] / np.sqrt(rd["size"]))]
+                md += [f"Départements dont l'écart restant sort de la marge (±2 erreurs types) : {len(hors)} sur {len(rd)} (≈ {len(rd) / 20:.0f} attendu par hasard)"
+                       + (" — " + ", ".join(f"{k} {r['mean']:+.2f} °C ({int(r['size'])} st.)" for k, r in hors.sort_values("mean").iterrows()) if len(hors) else "") + ".", ""]
+                if ty == "claire et calme":
+                    cle["departements_hors_marge"] = {k: round(float(r["mean"]), 2) for k, r in hors.iterrows()}
+            intra = cle["fiabilite_brute"][ty]["intra"]
             apres = 1.645 * np.sqrt(intra ** 2 + juge(v) ** 2)
-            md += [f"Fiabilité estimée par nuit claire et calme, aux stations : ±{cle['fiabilite_brute']['claire et calme']['p90']:.1f} °C brute → ±{apres:.1f} °C avec cette correction "
+            md += [f"Fiabilité estimée par nuit {ty}, aux stations : ±{cle['fiabilite_brute'][ty]['p90']:.1f} °C brute → ±{apres:.1f} °C avec cette correction "
                    f"(→ ±{1.645 * intra:.1f} °C au mieux avec l'étalonnage du pré).", ""]
-            cle["meilleure_correction"] = f
-            cle["fiabilite_corrigee_claire_calme"] = round(float(apres), 2)
+            if ty == "claire et calme":
+                cle["meilleure_correction"] = f
+                cle["fiabilite_corrigee_claire_calme"] = round(float(apres), 2)
+                j = jt
+            else:
+                cle["meilleure_correction_mi_couverte"] = f
+                cle["fiabilite_corrigee_mi_couverte"] = round(float(apres), 2)
         # Eau à relief égal
         if "hauteur_eau" in j:
             j["rel_cl"] = pd.cut(j.relatif_2000m, [-200, -10, 0, 10, 200], labels=["fond", "léger contrebas", "léger dessus", "hauteur"])
