@@ -39,43 +39,43 @@ Toutes nuits : erreur 9 fois sur 10 ±1.5 °C.
 
 ## 3. Ce qui explique l'écart propre au lieu (nuits claires et calmes)
 
-Stations avec au moins 10 nuits claires et calmes : 388. Chaque combinaison est vérifiée deux fois : en laissant chaque station de côté à tour de rôle, puis chaque département entier (plus sévère, c'est ce chiffre qui décide).
+Stations avec au moins 10 nuits claires et calmes : 430. Chaque combinaison est vérifiée deux fois : en laissant chaque station de côté à tour de rôle, puis chaque département entier (plus sévère, c'est ce chiffre qui décide).
 
 | Facteurs | Stations | Erreur sans correction | Avec (station de côté) | Avec (département de côté) | Gain (département) |
 |---|---|---|---|---|---|
-| relief | 388 | 0.98 °C | 0.74 °C | 0.75 °C | 24 % |
-| relief, pres_eau | 388 | 0.98 °C | 0.74 °C | 0.74 °C | 24 % |
-| relief, hauteur_eau | 384 | 0.98 °C | 0.74 °C | 0.74 °C | 24 % |
-| relief, sable | 337 | 1.00 °C | 0.75 °C | 0.75 °C | 25 % |
-| relief, foret | 388 | 0.98 °C | 0.71 °C | 0.71 °C | 27 % |
-| relief, lande | 388 | 0.98 °C | 0.74 °C | 0.74 °C | 24 % |
-| relief, mer | 114 | 0.79 °C | 0.61 °C | 0.63 °C | 21 % |
-| relief, cote | 114 | 0.79 °C | 0.61 °C | 0.63 °C | 21 % |
-| relief, foret, mer | 114 | 0.79 °C | 0.61 °C | 0.62 °C | 22 % |
-| relief, hauteur_eau, sable, foret | 334 | 1.00 °C | 0.71 °C | 0.71 °C | 29 % |
-| relief, hauteur_eau, sable, foret, lande | 334 | 1.00 °C | 0.71 °C | 0.71 °C | 29 % |
+| relief | 430 | 1.06 °C | 0.84 °C | 0.84 °C | 20 % |
+| relief, pres_eau | 430 | 1.06 °C | 0.84 °C | 0.84 °C | 20 % |
+| relief, hauteur_eau | 425 | 1.06 °C | 0.83 °C | 0.84 °C | 21 % |
+| relief, sable | 373 | 1.08 °C | 0.85 °C | 0.86 °C | 21 % |
+| relief, foret | 430 | 1.06 °C | 0.82 °C | 0.82 °C | 22 % |
+| relief, lande | 430 | 1.06 °C | 0.84 °C | 0.87 °C | 17 % |
+| relief, mer | 430 | 1.06 °C | 0.84 °C | 0.84 °C | 20 % |
+| relief, cote | 430 | 1.06 °C | 0.84 °C | 0.84 °C | 20 % |
+| relief, foret, mer | 430 | 1.06 °C | 0.82 °C | 0.82 °C | 22 % |
+| relief, hauteur_eau, sable, foret | 369 | 1.08 °C | 0.81 °C | 0.83 °C | 23 % |
+| relief, hauteur_eau, sable, foret, lande | 369 | 1.08 °C | 0.80 °C | 0.85 °C | 22 % |
 
-Meilleure combinaison (département de côté) : **relief, hauteur_eau, sable, foret** (coefficients : constante -0.421, relief +0.035, hauteur_eau +0.008, sable +0.001, foret -0.015).
+Meilleure combinaison (département de côté) : **relief, hauteur_eau, sable, foret** (coefficients : constante -0.454, relief +0.031, hauteur_eau +0.016, sable +0.001, foret -0.014).
 
-Stations les moins bien expliquées : ST-PRIVAT (-3.6 °C), BUGEAT (-2.2 °C), CHATEAUMEILLANT (-2.1 °C), BERGERAC (-1.8 °C), CAZAUX (+1.5 °C), BELLEME_SAPC (+1.7 °C), TULLE (+2.0 °C)
+Stations les moins bien expliquées : ST-PRIVAT (-3.6 °C), BUGEAT (-2.4 °C), CHATEAUMEILLANT (-2.1 °C), BERGERAC (-1.8 °C), LAGOR (+2.2 °C), LARRAU (+2.5 °C), SOUM COUY-NIVOSE (+6.7 °C)
 
-Fiabilité estimée par nuit claire et calme, aux stations : ±2.4 °C brute → ±1.9 °C avec cette correction (→ ±1.5 °C au mieux avec l'étalonnage du pré).
+Fiabilité estimée par nuit claire et calme, aux stations : ±2.4 °C brute → ±2.0 °C avec cette correction (→ ±1.5 °C au mieux avec l'étalonnage du pré).
 
 ### Eau à relief égal : écart moyen selon la hauteur au-dessus du cours d'eau (nombre de stations)
 
 | Position | 0-3 m | 3-10 m | 10-25 m | > 25 m |
 |---|---|---|---|---|
-| fond | -1.5 (40) | -1.2 (24) | -1.2 (16) | -0.9 (4) |
-| léger contrebas | -0.9 (39) | -0.8 (27) | -0.6 (19) | -1.1 (4) |
-| léger dessus | -0.4 (32) | -0.1 (34) | -0.2 (37) | -0.2 (12) |
-| hauteur | -0.1 (7) | +0.0 (28) | +0.4 (32) | +0.5 (29) |
+| fond | -1.5 (45) | -1.2 (27) | -1.1 (19) | -0.7 (5) |
+| léger contrebas | -0.9 (40) | -0.8 (29) | -0.6 (20) | -0.7 (6) |
+| léger dessus | -0.4 (36) | -0.1 (34) | -0.2 (40) | -0.2 (13) |
+| hauteur | -0.1 (7) | +0.1 (31) | +0.4 (35) | +0.5 (32) |
 
 ### Mer à relief égal : écart moyen selon la distance à la côte (nombre de stations)
 
-| Position | < 1 km | 1-3 km | 3-10 km | 10-25 km | > 25 km |
-|---|---|---|---|---|---|
-| en creux | -0.9 (9) | -0.3 (4) | -1.2 (8) | -0.9 (16) | -0.9 (5) |
-| en hauteur | -0.4 (8) | -0.3 (7) | +0.0 (25) | -0.2 (25) | +0.1 (7) |
+| Position | < 1 km | 1-3 km | 3-10 km | 10-25 km |
+|---|---|---|---|---|
+| en creux | -0.9 (10) | -0.3 (4) | -1.1 (9) | -1.1 (171) |
+| en hauteur | -0.3 (11) | -0.2 (8) | +0.1 (26) | +0.0 (185) |
 
 ## Prudence
 
