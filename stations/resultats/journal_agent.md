@@ -4,7 +4,7 @@ Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni info
 
 ## 7 décembre 2026 (lundi)
 
-**Calcul de nuit** : nuits des 5, 6 et 7 décembre bien lancées (schedule présent). MAIS la nuit du 7 n'a reçu AUCUNE prévision Open-Meteo (0 nouveau fichier dans donnees/cache, ecarts.md toujours « Calcul incomplet ») ; seuls terrain, terrain2, cote (100 stations) et l'analyse ont avancé. Cause probable : Open-Meteo injoignable ou quota refusé (lire() abandonne après ~45 min d'attente). Journal d'exécution GitHub non consultable depuis la session. Collecte bloquée à 549 stations ; la Nouvelle-Aquitaine manque l'hiver 2025-2026 en entier et 2024-2025 pour 47, 64, 79, 86, 87.
+**Calcul de nuit** : nuits des 5, 6 et 7 décembre bien lancées (schedule présent). MAIS la nuit du 7 n'a reçu AUCUNE prévision Open-Meteo (0 nouveau fichier dans donnees/cache, ecarts.md toujours « Calcul incomplet ») ; seuls terrain, terrain2, cote (100 stations) et l'analyse ont avancé. Journal d'exécution (fourni par le propriétaire) : lancement à 01 h 28 UTC ; dès la 1re demande (hiver 2024-2025, stations 1 à 10 = Landes 40227001… puis Lot-et-Garonne), 9 délais dépassés (« The read operation timed out », 180 s chacun) entre 01 h 28 et 02 h 38, puis abandon. Ni refus ni quota (pas de 429) : Open-Meteo n'a simplement pas répondu cette nuit-là. Budget intact (80 demandes non utilisées). Rien à corriger de notre côté pour l'instant. Collecte bloquée à 549 stations ; la Nouvelle-Aquitaine manque l'hiver 2025-2026 en entier et 2024-2025 pour 40 (en partie), 47, 64, 79, 86, 87.
 
 **Avancement** : Collecte 34 % (549 / ~1 600, inchangé). Calculs 55 % (en plus : « plus haut à 1 km », correction des nuits mi-couvertes, tableau par département dans analyse.py, première estimation du ressenti ; manquent : montagne, Méditerranée, Est, mi-saison, correction du ressenti). Objectif global 17 %.
 
@@ -21,7 +21,8 @@ Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni info
 **Décisions en attente** : confirmer la formule exacte du ressenti ; que faire si Open-Meteo refuse encore (voir ci-dessous).
 
 **À vérifier au prochain point** :
-- La nuit du 8 ou du 10 a-t-elle reçu des prévisions (nouveaux fichiers prevision_2024-2025_47… ou 2025-2026_16…) ? Si non deux nuits de suite : vérifier le journal d'exécution GitHub (message « Open-Meteo 429 » ou « injoignable ») et proposer une solution (heure de lancement, pause).
+- Les nuits suivantes ont-elles reçu des prévisions (nouveaux fichiers prevision_2024-2025_40… ou 47…) ? Si le MÊME premier lot (40227001…) bloque encore : soupçonner ce lot (demande trop lourde ou point mal placé) et proposer de le découper (5 stations) ou d'essayer le lot suivant quand un lot échoue ; si tous les lots échouent : souci du côté d'Open-Meteo, attendre.
+- Formule du ressenti : le propriétaire indique qu'elle est décrite dans ses notes de projet et dans la documentation du moteur de l'app ; la reprendre telle quelle dès qu'elle est fournie, et refaire l'estimation du ressenti avec.
 - La nouvelle section 4 tourne-t-elle bien dans l'analyse de nuit ?
 - Montagne : quand l'Auvergne-Rhône-Alpes arrive, tester une correction propre à la montagne (altitude de la station, profondeur de vallée non bornée mais séparée de la plaine).
 - Corrèze (St-Privat −3.4, Bugeat −2.4) toujours mal expliquée.
@@ -64,4 +65,4 @@ Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni info
 
 **Premier point (257 stations)** : relief −25 % d'erreur par nuit claire et calme ; eau sans effet à relief égal ; nuits couvertes : erreur surtout du jour (0.70) et peu du lieu (0.26). Îles et pointe bretonne plus chaudes que prévu (Groix +2.3), Quiberon la plus froide (−3.6).
 
-**Méthode des pourcentages d'avancement** : Collecte = stations avec écarts / ~1 600 estimées (≈ 17 par département × 96), à revoir quand l'année complète sera ajoutée. Calculs = part de l'analyse prévue faite et validée. Objectif global ≤ les deux autres.
+**Méthode des pourcentages d'avancement** : Collecte = stations avec écarts / ~1 600 estimées (≈ 17 par département × 96), à revoir quand l'année complète sera ajoutée. Calculs = part de l'analyse prévue qui est faite et validée. Objectif global ≤ les deux autres.
