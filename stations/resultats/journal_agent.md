@@ -2,6 +2,16 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 7 décembre 2026 (après-midi) : ressenti avec la méthode de référence
+
+Le propriétaire a fourni les réglages de référence du ressenti : température opérative standard (Campbell et Norman 1998), Tes = Tc − (Tc − Te)(r_poil + r_calme)/(r_poil + r_vent), Te = Tair + (R_soleil + R_IR)/(h_r + h_c) ; corps 38 °C, poil d'hiver 0,5 m²·K/W, cylindre de 60 cm (Hilpert), émissivité 0,95, ciel de Brutsaert corrigé par les nuages, vent ×0,67 (≥ 0,5 m/s), poil mouillé = moitié de l'isolation sous vraie pluie. Programmé dans stations/ressenti.py (lancé à la main, pas d'appel Open-Meteo). Contrôle : nuit claire et calme à 0 °C → −6,4 °C (référence ≈ −5,7 °C ; forme exacte de la correction par les nuages inconnue ici).
+
+**Résultat (212 stations avec vent, minimum de la nuit, mesuré)** : ressenti ±2.4 °C claire et calme, ±1.9 mi-couverte, ±1.4 couverte ou ventée, ±1.5 toutes ; à peine plus que la température (±2.3 / 1.7 / 1.2 / 1.4 sur ces stations). Plancher avec étalonnage sur place ±1.7 / 1.6 / 1.3 / 1.4. L'estimation du matin (±3.5 °C, formule simplifiée) exagérait le vent : remplacée. fiabilite.md mis à jour.
+
+**Avancement** : Calculs 58 % (ressenti chiffré pour la prévision brute la nuit ; manquent le jour avec soleil, le poil mouillé, la correction appliquée au ressenti). Collecte 34 %, objectif global 18 %.
+
+**À vérifier au prochain point** : en plus de la liste du matin ci-dessous (sauf la formule, désormais connue), chiffrer le ressenti après correction par le terrain, puis le ressenti de jour (soleil : rayonnement prévu des deux côtés, faute de mesure).
+
 ## 7 décembre 2026 (lundi)
 
 **Calcul de nuit** : nuits des 5, 6 et 7 décembre bien lancées (schedule présent). MAIS la nuit du 7 n'a reçu AUCUNE prévision Open-Meteo (0 nouveau fichier dans donnees/cache, ecarts.md toujours « Calcul incomplet ») ; seuls terrain, terrain2, cote (100 stations) et l'analyse ont avancé. Journal d'exécution (fourni par le propriétaire) : lancement à 01 h 28 UTC ; dès la 1re demande (hiver 2024-2025, stations 1 à 10 = Landes 40227001… puis Lot-et-Garonne), 9 délais dépassés (« The read operation timed out », 180 s chacun) entre 01 h 28 et 02 h 38, puis abandon. Ni refus ni quota (pas de 429) : Open-Meteo n'a simplement pas répondu cette nuit-là. Budget intact (80 demandes non utilisées). Rien à corriger de notre côté pour l'instant. Collecte bloquée à 549 stations ; la Nouvelle-Aquitaine manque l'hiver 2025-2026 en entier et 2024-2025 pour 40 (en partie), 47, 64, 79, 86, 87.
@@ -14,15 +24,14 @@ Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni info
 - « Plus haut à 1 km » (part du terrain à 1 km plus haute que la station) : +3 points de gain sur les deux types de nuit, stable sans les Pyrénées → confirmée sur l'Ouest. Relief à 500 m ou 1 km seul : moins bon que 2 km ; ajouté à 2 km : +1 point seulement.
 - Montagne (64, 30 stations) : fonds de vallée très profonds (−190 à −370 m) PLUS CHAUDS que prévu (+2 à +3 °C), sommet Soum Couy +7 °C (inversion). Relief non borné : bien pire (0.95). Donc relief borné à ±40 m conservé ; la montagne demande un traitement à part → piste (un seul département).
 - Départements hors marge (claire et calme) : 5 sur 28 (1 attendu) : 64 +0.78, 56 −0.53, 23 −0.35, 53 −0.28, 36 +0.28. Hors 64, effet régional faible ; mi-couverte 1 sur 31 → toujours pas d'effet régional en plaine.
-- Ressenti (212 stations avec vent, formule supposée Tes = 38 − (1 + 0,26 √u)(38 − T)) : ±3.5 °C toutes nuits, ±3.9 claire et calme (estimé). Vent prévu un peu trop fort (−1 km/h en moyenne).
+- Ressenti : estimation du matin (formule simplifiée, ±3.5 °C) remplacée l'après-midi, voir l'entrée ci-dessus.
 
-**Changements faits** : analyse.py : facteur « haut1km » (plus_haut_1000m), section 4 « nuits mi-couvertes » (même validation), ligne « départements hors marge » pour chaque type de nuit, nouvelles clés JSON (modeles_mi_couverte, fiabilite_corrigee_mi_couverte, departements_hors_marge). Rien changé à nuit.py ni au budget. fiabilite.md réécrit (température + première estimation du ressenti).
+**Changements faits** : analyse.py : facteur « haut1km » (plus_haut_1000m), section 4 « nuits mi-couvertes » (même validation), ligne « départements hors marge » pour chaque type de nuit, nouvelles clés JSON (modeles_mi_couverte, fiabilite_corrigee_mi_couverte, departements_hors_marge). Rien changé à nuit.py ni au budget. fiabilite.md réécrit (température + ressenti).
 
-**Décisions en attente** : confirmer la formule exacte du ressenti ; que faire si Open-Meteo refuse encore (voir ci-dessous).
+**Décisions en attente** : que faire si Open-Meteo ne répond toujours pas (voir ci-dessous).
 
 **À vérifier au prochain point** :
 - Les nuits suivantes ont-elles reçu des prévisions (nouveaux fichiers prevision_2024-2025_40… ou 47…) ? Si le MÊME premier lot (40227001…) bloque encore : soupçonner ce lot (demande trop lourde ou point mal placé) et proposer de le découper (5 stations) ou d'essayer le lot suivant quand un lot échoue ; si tous les lots échouent : souci du côté d'Open-Meteo, attendre.
-- Formule du ressenti : le propriétaire indique qu'elle est décrite dans ses notes de projet et dans la documentation du moteur de l'app ; la reprendre telle quelle dès qu'elle est fournie, et refaire l'estimation du ressenti avec.
 - La nouvelle section 4 tourne-t-elle bien dans l'analyse de nuit ?
 - Montagne : quand l'Auvergne-Rhône-Alpes arrive, tester une correction propre à la montagne (altitude de la station, profondeur de vallée non bornée mais séparée de la plaine).
 - Corrèze (St-Privat −3.4, Bugeat −2.4) toujours mal expliquée.
