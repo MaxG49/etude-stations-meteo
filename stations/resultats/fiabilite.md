@@ -17,20 +17,25 @@ Comment l'estimé est obtenu : erreur qui change d'un jour à l'autre (écart ty
 
 Ce que ça veut dire : la correction par le terrain retire environ un quart de l'erreur propre au lieu (25 % par nuit claire et calme, 30 % par nuit mi-couverte) ; mais l'erreur qui change d'un jour à l'autre (≈ 0,9 °C d'écart type) reste la plus grosse et ne se corrige pas par le terrain.
 
-## Ressenti (première estimation, 7 décembre 2026)
+## Ressenti (7 décembre 2026, méthode de référence)
 
-Calculé sur les 212 stations qui mesurent le vent : on compare le ressenti calculé avec la température et le vent mesurés au ressenti calculé avec la température et le vent prévus, puis on prend le minimum de la nuit.
+Méthode : température opérative standard (Campbell et Norman, 1998), avec les réglages de référence de l'étude : corps 38 °C ; poil d'hiver (isolation 0,5 m²·K/W) ; tronc = cylindre de 60 cm, échange par convection de Hilpert ; émissivité du poil 0,95 ; ciel de Brutsaert corrigé par les nuages ; vent à 10 m ramené à hauteur du cheval (×0,67, au moins 0,5 m/s). La nuit, pas de soleil. Calcul : stations/ressenti.py.
 
-| Type de nuit | Température (rappel, ces stations) | Ressenti, prévision brute |
-|---|---|---|
-| claire et calme | ±2.3 °C | ±3.9 °C (estimé) |
-| mi-couverte | ±1.7 °C | ±3.6 °C (estimé) |
-| couverte ou ventée | ±1.2 °C | ±3.4 °C (estimé) |
-| toutes | ±1.4 °C | ±3.5 °C (estimé) |
+Contrôle : nuit claire et calme à 0 °C → −6,4 °C ressentis (la référence donne environ −5,7 °C : écart dû surtout à l'humidité et à la correction par les nuages, dont la forme exacte n'est pas connue ici).
 
-- Hypothèse : température opérative standard de la forme Tes = Tb − (1 + 0,26 √u)(Tb − T), Tb = 38 °C, u = vent en m/s. La formule exacte reste à confirmer ; les chiffres bougeront avec elle.
-- Le vent prévu est en moyenne un peu plus fort que le vent mesuré (−1 km/h ; 9 fois sur 10 à moins de 3 à 5 km/h). L'erreur sur le vent double à peu près l'erreur sur le ressenti.
-- Le vent mesuré par une station (mât dégagé, 10 m) n'est pas celui d'un cheval dans un pré abrité : c'est une limite de plus.
+Sur les 212 stations qui mesurent le vent, on compare le ressenti calculé avec la température, le vent et l'humidité mesurés à celui calculé avec les valeurs prévues, puis on prend le minimum de la nuit :
+
+| Type de nuit | Température (ces stations) | Ressenti, prévision brute | Ressenti, au mieux avec un étalonnage sur place |
+|---|---|---|---|
+| claire et calme | ±2.3 °C | ±2.4 °C (mesuré) | ±1.7 °C (estimé) |
+| mi-couverte | ±1.7 °C | ±1.9 °C (mesuré) | ±1.6 °C (estimé) |
+| couverte ou ventée | ±1.2 °C | ±1.4 °C (mesuré) | ±1.3 °C (estimé) |
+| toutes | ±1.4 °C | ±1.5 °C (mesuré) | ±1.4 °C (estimé) |
+
+- L'erreur sur le ressenti n'est qu'un peu plus grande que l'erreur sur la température : avec cette méthode, le vent pèse peu la nuit à travers un poil d'hiver. (La première estimation du 7 décembre au matin, ±3,5 °C, reposait sur une formule simplifiée qui exagérait l'effet du vent : elle est remplacée.)
+- Le vent prévu est en moyenne un peu plus fort que le vent mesuré (−1 km/h ; 9 fois sur 10 à moins de 3 à 5 km/h).
+- Pas encore pris en compte : l'erreur sur les nuages (aucune station ne les mesure : mêmes nuages des deux côtés), le soleil (journée), le poil mouillé (pluie), les abris du pré. Le vent mesuré par une station (mât dégagé, 10 m) n'est pas celui d'un pré abrité.
+- La correction par le terrain (relief, forêt) s'applique aussi au ressenti puisqu'elle corrige la température ; pas encore chiffré.
 
 ## Limites
 
