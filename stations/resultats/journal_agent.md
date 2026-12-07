@@ -2,6 +2,30 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 7 décembre 2026 (lundi)
+
+**Calcul de nuit** : nuits des 5, 6 et 7 décembre bien lancées (schedule présent). MAIS la nuit du 7 n'a reçu AUCUNE prévision Open-Meteo (0 nouveau fichier dans donnees/cache, ecarts.md toujours « Calcul incomplet ») ; seuls terrain, terrain2, cote (100 stations) et l'analyse ont avancé. Cause probable : Open-Meteo injoignable ou quota refusé (lire() abandonne après ~45 min d'attente). Journal d'exécution GitHub non consultable depuis la session. Collecte bloquée à 549 stations ; la Nouvelle-Aquitaine manque l'hiver 2025-2026 en entier et 2024-2025 pour 47, 64, 79, 86, 87.
+
+**Avancement** : Collecte 34 % (549 / ~1 600, inchangé). Calculs 55 % (en plus : « plus haut à 1 km », correction des nuits mi-couvertes, tableau par département dans analyse.py, première estimation du ressenti ; manquent : montagne, Méditerranée, Est, mi-saison, correction du ressenti). Objectif global 17 %.
+
+**Chiffres clés (537 stations avec terrain)** :
+- Nuit claire et calme (430 stations, département de côté) : sans correction 1.06 °C ; relief 0.84 ; relief + forêt 0.82 ; relief + plus haut à 1 km + forêt 0.80 (−25 %). Sans les Pyrénées-Atlantiques (400 st.) : 0.97 → 0.68 (−30 %).
+- Nuit mi-couverte (537 stations) : 0.67 → 0.49 (−27 %, relief + plus haut à 1 km + forêt) → confirmée sur l'Ouest. Fiabilité ±1.8 → ±1.7 °C (gain faible : l'erreur du jour domine).
+- « Plus haut à 1 km » (part du terrain à 1 km plus haute que la station) : +3 points de gain sur les deux types de nuit, stable sans les Pyrénées → confirmée sur l'Ouest. Relief à 500 m ou 1 km seul : moins bon que 2 km ; ajouté à 2 km : +1 point seulement.
+- Montagne (64, 30 stations) : fonds de vallée très profonds (−190 à −370 m) PLUS CHAUDS que prévu (+2 à +3 °C), sommet Soum Couy +7 °C (inversion). Relief non borné : bien pire (0.95). Donc relief borné à ±40 m conservé ; la montagne demande un traitement à part → piste (un seul département).
+- Départements hors marge (claire et calme) : 5 sur 28 (1 attendu) : 64 +0.78, 56 −0.53, 23 −0.35, 53 −0.28, 36 +0.28. Hors 64, effet régional faible ; mi-couverte 1 sur 31 → toujours pas d'effet régional en plaine.
+- Ressenti (212 stations avec vent, formule supposée Tes = 38 − (1 + 0,26 √u)(38 − T)) : ±3.5 °C toutes nuits, ±3.9 claire et calme (estimé). Vent prévu un peu trop fort (−1 km/h en moyenne).
+
+**Changements faits** : analyse.py : facteur « haut1km » (plus_haut_1000m), section 4 « nuits mi-couvertes » (même validation), ligne « départements hors marge » pour chaque type de nuit, nouvelles clés JSON (modeles_mi_couverte, fiabilite_corrigee_mi_couverte, departements_hors_marge). Rien changé à nuit.py ni au budget. fiabilite.md réécrit (température + première estimation du ressenti).
+
+**Décisions en attente** : confirmer la formule exacte du ressenti ; que faire si Open-Meteo refuse encore (voir ci-dessous).
+
+**À vérifier au prochain point** :
+- La nuit du 8 ou du 10 a-t-elle reçu des prévisions (nouveaux fichiers prevision_2024-2025_47… ou 2025-2026_16…) ? Si non deux nuits de suite : vérifier le journal d'exécution GitHub (message « Open-Meteo 429 » ou « injoignable ») et proposer une solution (heure de lancement, pause).
+- La nouvelle section 4 tourne-t-elle bien dans l'analyse de nuit ?
+- Montagne : quand l'Auvergne-Rhône-Alpes arrive, tester une correction propre à la montagne (altitude de la station, profondeur de vallée non bornée mais séparée de la plaine).
+- Corrèze (St-Privat −3.4, Bugeat −2.4) toujours mal expliquée.
+
 ## 6 décembre 2026 : analyse à la demande, stations avec terrain uniquement
 
 **Données** (dépôt après la nuit du 6 décembre) : 549 stations étudiées (5 régions ; Nouvelle-Aquitaine en cours, ecarts.md = « Calcul incomplet »), 437 avec terrain complet (terrain.csv + terrain2.csv), 4,39 millions d'heures pour ces 437. 388 ont ≥ 10 nuits claires et calmes. Analyse faite hors dépôt (script local reprenant analyse.py, filtré sur les stations avec terrain) ; analyse.md du dépôt n'est PAS filtré.
