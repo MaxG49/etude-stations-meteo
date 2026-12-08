@@ -2,19 +2,33 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 8 décembre 2026 : deuxième nuit sans prévisions
+
+**Journal d'exécution (fourni par le propriétaire)** : même blocage que le 7, sur le même premier lot (hiver 2024-2025, 40227001…) : délais dépassés, dont 2 à l'établissement de la connexion (« handshake operation timed out »), puis un « 429 » (trop de demandes) au 8e essai ; abandon après 65 min, 80 demandes non utilisées. Le reste (terrain, analyse) a tourné.
+
+**Diagnostic** : la même demande, faite à la main depuis un navigateur, répond tout de suite (test du propriétaire). Le serveur fonctionne donc ; c'est l'accès depuis les machines GitHub qui coince (adresses partagées par beaucoup d'utilisateurs, limitées par Open-Meteo ; minuit UTC est aussi l'heure la plus chargée des tâches planifiées GitHub). Hypothèse, pas certitude.
+
+**Décisions du propriétaire** :
+1. Heure de lancement déplacée (il modifie lui-même .github/workflows/inventaire.yml, ligne cron) : 10 h 43 UTC proposé, soit 11 h 43 à Paris. Les commits restent « Étude des stations : nuit ».
+2. Fait : nuit.py fixe ecarts.ATTENTES = [60, 300] → 3 essais au plus (~15 min au pire) au lieu de 9 (~65 min). ecarts.py : liste ATTENTES au niveau du module (9 essais par défaut pour un lancement à la main), plus d'attente inutile après le dernier essai. Budget inchangé.
+
+**Si ça bloque encore malgré la nouvelle heure** : proposer au propriétaire (décision à lui) la collecte depuis son ordinateur, ou l'offre payante d'Open-Meteo.
+
+**À vérifier au prochain point** : le calcul est-il bien lancé à la nouvelle heure (cron modifié) ? Des fichiers prevision_2024-2025_40… sont-ils arrivés ? Le journal d'exécution affiche-t-il « essai 3 : on abandonne » en cas d'échec (signe que la modification marche) ?
+
 ## 7 décembre 2026 (après-midi) : ressenti avec la méthode de référence
 
-Le propriétaire a fourni les réglages de référence du ressenti : température opérative standard (Campbell et Norman 1998), Tes = Tc − (Tc − Te)(r_poil + r_calme)/(r_poil + r_vent), Te = Tair + (R_soleil + R_IR)/(h_r + h_c) ; corps 38 °C, poil d'hiver 0,5 m²·K/W, cylindre de 60 cm (Hilpert), émissivité 0,95, ciel de Brutsaert corrigé par les nuages, vent ×0,67 (≥ 0,5 m/s), poil mouillé = moitié de l'isolation sous vraie pluie. Programmé dans stations/ressenti.py (lancé à la main, pas d'appel Open-Meteo). Contrôle : nuit claire et calme à 0 °C → −6,4 °C (référence ≈ −5,7 °C ; forme exacte de la correction par les nuages inconnue ici).
+Le propriétaire a fourni les réglages de référence du ressenti : température opérative standard (Campbell et Norman 1998), Tes = Tc − (Tc − Te)(r_poil + r_calme)/(r_poil + r_vent), Te = Tair + (R_soleil + R_IR)/(h_r + h_c) ; corps 38 °C, poil d'hiver 0,5 m²·K/W, cylindre de 60 cm (Hilpert), émissivité 0,95, ciel de Brutsaert corrigé par les nuages, vent ×0,67 (≥ 0,5 m/s), poil mouillé = moitié de l'isolation sous vraie pluie. Programmé dans stations/ressenti.py (lancé à la main, pas d'appel Open-Meteo). Le 8 décembre : réglages repris à l'identique (ciel × (1 − 0,84 c) + 0,84 c, profil de vent sur prairie, air selon la température), nuits de vraie pluie mises à part ; contrôle conforme (nuit calme à 2 °C : 0,9 / −1,3 / −3,6 °C selon le ciel).
 
-**Résultat (212 stations avec vent, minimum de la nuit, mesuré)** : ressenti ±2.4 °C claire et calme, ±1.9 mi-couverte, ±1.4 couverte ou ventée, ±1.5 toutes ; à peine plus que la température (±2.3 / 1.7 / 1.2 / 1.4 sur ces stations). Plancher avec étalonnage sur place ±1.7 / 1.6 / 1.3 / 1.4. L'estimation du matin (±3.5 °C, formule simplifiée) exagérait le vent : remplacée. fiabilite.md mis à jour.
+**Résultat (212 stations avec vent, minimum de la nuit, mesuré)** : ressenti ±2.4 °C claire et calme, ±1.9 mi-couverte, ±1.4 couverte ou ventée, ±1.6 toutes (hors vraie pluie) ; à peine plus que la température (±2.3 / 1.7 / 1.2 / 1.4 sur ces stations). Plancher avec étalonnage sur place ±1.7 / 1.6 / 1.3 / 1.5. L'estimation du 7 au matin (±3.5 °C, formule simplifiée) exagérait le vent : remplacée. fiabilite.md mis à jour.
 
 **Avancement** : Calculs 58 % (ressenti chiffré pour la prévision brute la nuit ; manquent le jour avec soleil, le poil mouillé, la correction appliquée au ressenti). Collecte 34 %, objectif global 18 %.
 
-**À vérifier au prochain point** : en plus de la liste du matin ci-dessous (sauf la formule, désormais connue), chiffrer le ressenti après correction par le terrain, puis le ressenti de jour (soleil : rayonnement prévu des deux côtés, faute de mesure).
+**À vérifier au prochain point** : chiffrer le ressenti après correction par le terrain, puis le ressenti de jour (soleil : rayonnement prévu des deux côtés, faute de mesure). Piste proposée au propriétaire : compter les nuits prévues juste au-dessus du seuil de ressenti mais mesurées en dessous, pour plusieurs marges (1, 2, 3 °C).
 
 ## 7 décembre 2026 (lundi)
 
-**Calcul de nuit** : nuits des 5, 6 et 7 décembre bien lancées (schedule présent). MAIS la nuit du 7 n'a reçu AUCUNE prévision Open-Meteo (0 nouveau fichier dans donnees/cache, ecarts.md toujours « Calcul incomplet ») ; seuls terrain, terrain2, cote (100 stations) et l'analyse ont avancé. Journal d'exécution (fourni par le propriétaire) : lancement à 01 h 28 UTC ; dès la 1re demande (hiver 2024-2025, stations 1 à 10 = Landes 40227001… puis Lot-et-Garonne), 9 délais dépassés (« The read operation timed out », 180 s chacun) entre 01 h 28 et 02 h 38, puis abandon. Ni refus ni quota (pas de 429) : Open-Meteo n'a simplement pas répondu cette nuit-là. Budget intact (80 demandes non utilisées). Rien à corriger de notre côté pour l'instant. Collecte bloquée à 549 stations ; la Nouvelle-Aquitaine manque l'hiver 2025-2026 en entier et 2024-2025 pour 40 (en partie), 47, 64, 79, 86, 87.
+**Calcul de nuit** : nuits des 5, 6 et 7 décembre bien lancées (schedule présent). MAIS la nuit du 7 n'a reçu AUCUNE prévision Open-Meteo (0 nouveau fichier dans donnees/cache, ecarts.md toujours « Calcul incomplet ») ; seuls terrain, terrain2, cote (100 stations) et l'analyse ont avancé. Journal d'exécution (fourni par le propriétaire) : lancement à 01 h 28 UTC ; dès la 1re demande (hiver 2024-2025, stations 1 à 10 = Landes 40227001… puis Lot-et-Garonne), 9 délais dépassés (« The read operation timed out », 180 s chacun) entre 01 h 28 et 02 h 38, puis abandon. Ni refus ni quota (pas de 429) : Open-Meteo n'a simplement pas répondu cette nuit-là. Budget intact (80 demandes non utilisées). Collecte bloquée à 549 stations ; la Nouvelle-Aquitaine manque l'hiver 2025-2026 en entier et 2024-2025 pour 40 (en partie), 47, 64, 79, 86, 87.
 
 **Avancement** : Collecte 34 % (549 / ~1 600, inchangé). Calculs 55 % (en plus : « plus haut à 1 km », correction des nuits mi-couvertes, tableau par département dans analyse.py, première estimation du ressenti ; manquent : montagne, Méditerranée, Est, mi-saison, correction du ressenti). Objectif global 17 %.
 
@@ -28,10 +42,7 @@ Le propriétaire a fourni les réglages de référence du ressenti : températur
 
 **Changements faits** : analyse.py : facteur « haut1km » (plus_haut_1000m), section 4 « nuits mi-couvertes » (même validation), ligne « départements hors marge » pour chaque type de nuit, nouvelles clés JSON (modeles_mi_couverte, fiabilite_corrigee_mi_couverte, departements_hors_marge). Rien changé à nuit.py ni au budget. fiabilite.md réécrit (température + ressenti).
 
-**Décisions en attente** : que faire si Open-Meteo ne répond toujours pas (voir ci-dessous).
-
 **À vérifier au prochain point** :
-- Les nuits suivantes ont-elles reçu des prévisions (nouveaux fichiers prevision_2024-2025_40… ou 47…) ? Si le MÊME premier lot (40227001…) bloque encore : soupçonner ce lot (demande trop lourde ou point mal placé) et proposer de le découper (5 stations) ou d'essayer le lot suivant quand un lot échoue ; si tous les lots échouent : souci du côté d'Open-Meteo, attendre.
 - La nouvelle section 4 tourne-t-elle bien dans l'analyse de nuit ?
 - Montagne : quand l'Auvergne-Rhône-Alpes arrive, tester une correction propre à la montagne (altitude de la station, profondeur de vallée non bornée mais séparée de la plaine).
 - Corrèze (St-Privat −3.4, Bugeat −2.4) toujours mal expliquée.
@@ -53,8 +64,6 @@ Le propriétaire a fourni les réglages de référence du ressenti : températur
 **Avancement** : Collecte 34 % (549 / ~1 600 ; Nouvelle-Aquitaine pas finie). Calculs 45 % (faits en plus : mer, ville, effets régionaux, validation par département ; manquent : correction nuits mi-couvertes, ressenti, montagne/Méditerranée/Est, mi-saison). Objectif global 15 %.
 
 **Découvertes, niveau** : relief confirmée sur l'Ouest ; forêt confirmée sur l'Ouest (gain stable de 3 points sur 388 stations, département de côté) ; eau sans effet à relief égal confirmée sur l'Ouest ; mer et ville sans effet = piste ; pas d'effet régional = confirmée sur l'Ouest.
-
-**À faire au point du lundi** : mettre à jour fiabilite.md avec ces chiffres (en précisant 437 stations avec terrain) ; filtrer analyse.py sur les stations avec terrain (ou afficher les deux) ; ajouter les essais relief 500 m / 1 km / plus haut à 1 km ; ajouter le tableau par département et le test « voisines » à analyse.py pour qu'ils se refassent chaque nuit ; correction pour les nuits mi-couvertes (même démarche que claire et calme).
 
 ## 5 décembre 2026
 
