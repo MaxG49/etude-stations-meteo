@@ -37,35 +37,61 @@ Situations rares écartées (3.9 % des heures) : jour · mi-couvert · calme · 
 
 Toutes nuits : erreur 9 fois sur 10 ±1.5 °C.
 
-## 3. Ce qui explique l'écart propre au lieu (nuits claires et calmes)
+## 3. Ce qui explique l'écart propre au lieu (nuits « claire et calme »)
 
-Stations avec au moins 10 nuits claires et calmes : 430. Chaque combinaison est vérifiée deux fois : en laissant chaque station de côté à tour de rôle, puis chaque département entier (plus sévère, c'est ce chiffre qui décide).
+Stations avec au moins 10 nuits de ce type : 431. Chaque combinaison est vérifiée deux fois : en laissant chaque station de côté à tour de rôle, puis chaque département entier (plus sévère, c'est ce chiffre qui décide).
 
 | Facteurs | Stations | Erreur sans correction | Avec (station de côté) | Avec (département de côté) | Gain (département) |
 |---|---|---|---|---|---|
-| relief | 430 | 1.06 °C | 0.84 °C | 0.84 °C | 20 % |
-| relief, pres_eau | 430 | 1.06 °C | 0.84 °C | 0.84 °C | 20 % |
-| relief, hauteur_eau | 425 | 1.06 °C | 0.83 °C | 0.84 °C | 21 % |
+| relief | 431 | 1.06 °C | 0.84 °C | 0.84 °C | 21 % |
+| relief, haut1km | 431 | 1.06 °C | 0.80 °C | 0.81 °C | 24 % |
+| relief, pres_eau | 431 | 1.06 °C | 0.84 °C | 0.84 °C | 21 % |
+| relief, hauteur_eau | 426 | 1.06 °C | 0.83 °C | 0.84 °C | 21 % |
 | relief, sable | 373 | 1.08 °C | 0.85 °C | 0.86 °C | 21 % |
-| relief, foret | 430 | 1.06 °C | 0.82 °C | 0.82 °C | 22 % |
-| relief, lande | 430 | 1.06 °C | 0.84 °C | 0.87 °C | 17 % |
-| relief, mer | 430 | 1.06 °C | 0.84 °C | 0.84 °C | 20 % |
-| relief, cote | 430 | 1.06 °C | 0.84 °C | 0.84 °C | 20 % |
-| relief, foret, mer | 430 | 1.06 °C | 0.82 °C | 0.82 °C | 22 % |
+| relief, foret | 431 | 1.06 °C | 0.81 °C | 0.82 °C | 23 % |
+| relief, haut1km, foret | 431 | 1.06 °C | 0.79 °C | 0.79 °C | 25 % |
+| relief, lande | 431 | 1.06 °C | 0.84 °C | 0.87 °C | 18 % |
+| relief, mer | 431 | 1.06 °C | 0.84 °C | 0.84 °C | 21 % |
+| relief, cote | 431 | 1.06 °C | 0.84 °C | 0.84 °C | 21 % |
+| relief, foret, mer | 431 | 1.06 °C | 0.82 °C | 0.82 °C | 23 % |
 | relief, hauteur_eau, sable, foret | 369 | 1.08 °C | 0.81 °C | 0.83 °C | 23 % |
+| relief, haut1km, hauteur_eau, sable, foret | 369 | 1.08 °C | 0.79 °C | 0.80 °C | 26 % |
 | relief, hauteur_eau, sable, foret, lande | 369 | 1.08 °C | 0.80 °C | 0.85 °C | 22 % |
 
-Meilleure combinaison (département de côté) : **relief, hauteur_eau, sable, foret** (coefficients : constante -0.454, relief +0.031, hauteur_eau +0.016, sable +0.001, foret -0.014).
+Meilleure combinaison (département de côté) : **relief, haut1km, foret** (coefficients : constante +0.086, relief +0.023, haut1km -1.089, foret -0.009).
 
-Stations les moins bien expliquées : ST-PRIVAT (-3.6 °C), BUGEAT (-2.4 °C), CHATEAUMEILLANT (-2.1 °C), BERGERAC (-1.8 °C), LAGOR (+2.2 °C), LARRAU (+2.5 °C), SOUM COUY-NIVOSE (+6.7 °C)
+Stations les moins bien expliquées : ST-PRIVAT (-3.4 °C), BUGEAT (-2.4 °C), CHATEAUMEILLANT (-2.2 °C), ORLEANS-INRAE (-2.2 °C), LAGOR (+2.3 °C), LARRAU (+2.8 °C), SOUM COUY-NIVOSE (+7.2 °C)
+
+Départements dont l'écart restant sort de la marge (±2 erreurs types) : 5 sur 28 (≈ 1 attendu par hasard) — 56 -0.53 °C (14 st.), 23 -0.35 °C (18 st.), 53 -0.28 °C (10 st.), 36 +0.28 °C (20 st.), 64 +0.79 °C (30 st.).
 
 Fiabilité estimée par nuit claire et calme, aux stations : ±2.4 °C brute → ±2.0 °C avec cette correction (→ ±1.5 °C au mieux avec l'étalonnage du pré).
+
+## 4. Ce qui explique l'écart propre au lieu (nuits « mi-couverte »)
+
+Stations avec au moins 10 nuits de ce type : 549. Chaque combinaison est vérifiée deux fois : en laissant chaque station de côté à tour de rôle, puis chaque département entier (plus sévère, c'est ce chiffre qui décide).
+
+| Facteurs | Stations | Erreur sans correction | Avec (station de côté) | Avec (département de côté) | Gain (département) |
+|---|---|---|---|---|---|
+| relief | 549 | 0.68 °C | 0.53 °C | 0.53 °C | 21 % |
+| relief, haut1km | 549 | 0.68 °C | 0.52 °C | 0.52 °C | 23 % |
+| relief, foret | 549 | 0.68 °C | 0.50 °C | 0.50 °C | 26 % |
+| relief, haut1km, foret | 549 | 0.68 °C | 0.49 °C | 0.49 °C | 27 % |
+| relief, hauteur_eau, sable, foret | 457 | 0.69 °C | 0.49 °C | 0.49 °C | 28 % |
+| relief, haut1km, hauteur_eau, sable, foret | 457 | 0.69 °C | 0.48 °C | 0.48 °C | 30 % |
+
+Meilleure combinaison (département de côté) : **relief, haut1km, hauteur_eau, sable, foret** (coefficients : constante +0.073, relief +0.014, haut1km -0.563, hauteur_eau +0.010, sable -0.000, foret -0.011).
+
+Stations les moins bien expliquées : ST-PRIVAT (-2.1 °C), CHATEAUMEILLANT (-1.8 °C), BUGEAT (-1.5 °C), L ILE D YEU (-1.4 °C), IRATY ORGAMBIDE (+1.3 °C), LARRAU (+1.6 °C), SOUM COUY-NIVOSE (+3.5 °C)
+
+Départements dont l'écart restant sort de la marge (±2 erreurs types) : 1 sur 32 (≈ 2 attendu par hasard) — 22 -0.25 °C (18 st.).
+
+Fiabilité estimée par nuit mi-couverte, aux stations : ±1.8 °C brute → ±1.7 °C avec cette correction (→ ±1.5 °C au mieux avec l'étalonnage du pré).
 
 ### Eau à relief égal : écart moyen selon la hauteur au-dessus du cours d'eau (nombre de stations)
 
 | Position | 0-3 m | 3-10 m | 10-25 m | > 25 m |
 |---|---|---|---|---|
-| fond | -1.5 (45) | -1.2 (27) | -1.1 (19) | -0.7 (5) |
+| fond | -1.5 (46) | -1.2 (27) | -1.1 (19) | -0.7 (5) |
 | léger contrebas | -0.9 (40) | -0.8 (29) | -0.6 (20) | -0.7 (6) |
 | léger dessus | -0.4 (36) | -0.1 (34) | -0.2 (40) | -0.2 (13) |
 | hauteur | -0.1 (7) | +0.1 (31) | +0.4 (35) | +0.5 (32) |
@@ -74,7 +100,7 @@ Fiabilité estimée par nuit claire et calme, aux stations : ±2.4 °C brute →
 
 | Position | < 1 km | 1-3 km | 3-10 km | 10-25 km |
 |---|---|---|---|---|
-| en creux | -0.9 (10) | -0.3 (4) | -1.1 (9) | -1.1 (171) |
+| en creux | -0.9 (10) | -0.3 (4) | -1.1 (9) | -1.1 (172) |
 | en hauteur | -0.3 (11) | -0.2 (8) | +0.1 (26) | +0.0 (185) |
 
 ## Prudence
