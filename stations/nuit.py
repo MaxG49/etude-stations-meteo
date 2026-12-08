@@ -29,6 +29,9 @@ LIMITE = float(os.environ.get("LIMITE_MINUTES", "150")) * 60
 RESERVE_ANALYSE = float(os.environ.get("RESERVE_ANALYSE_MINUTES", "15")) * 60
 ECARTS_MAX = float(os.environ.get("ECARTS_MAX_MINUTES", "100")) * 60
 PAUSE_OPENMETEO = 75  # secondes entre deux demandes (ecarts.py en prévoit 90 par défaut)
+# Depuis le 8 décembre 2026 : 3 essais au plus (attentes de 1 puis 5 min, ~15 min au pire) quand Open-Meteo ne répond pas,
+# au lieu de 9 essais sur ~65 min : inutile d'insister sur un serveur saturé, le reste de la nuit tourne quand même.
+ATTENTES_OPENMETEO = [60, 300]
 ICI = Path(__file__).parent
 
 REGIONS = [
@@ -81,6 +84,7 @@ def ecarts_et_regions(reste):
     """« ecarts », puis, tant qu'il reste du budget Open-Meteo et du temps, région suivante dans la même nuit."""
     module = __import__("ecarts")
     module.PAUSE = PAUSE_OPENMETEO
+    module.ATTENTES = ATTENTES_OPENMETEO
     fin = time.monotonic() + max(60, min(ECARTS_MAX, reste - 120))
     cache = ICI / "donnees" / "cache"
     nb_lots = lambda: len(list(cache.glob("prevision_*.csv.gz"))) if cache.exists() else 0  # un lot = une demande

@@ -74,19 +74,25 @@ def mesures(postes, departements=None):
     return m.drop_duplicates(["poste", "utc"])
 
 
+ATTENTES = [30, 60, 120, 300, 300, 600, 600, 600]  # secondes entre deux essais (le calcul de nuit en met moins : voir nuit.py)
+
+
 def lire(url):
-    """Un appel à Open-Meteo, avec patience : jusqu'à ~40 min d'attente avant d'abandonner."""
-    attentes = [30, 60, 120, 300, 300, 600, 600, 600]
-    for k, attente in enumerate(attentes):
+    """Un appel à Open-Meteo, avec patience : un essai, puis un nouvel essai après chaque attente de ATTENTES."""
+    for k in range(len(ATTENTES) + 1):
+        code = None
         try:
             with urllib.request.urlopen(url, timeout=180) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code == 429:
-                attente = max(attente, 120)  # trop d'appels : on laisse passer la limite
-            print(f"  Open-Meteo {e.code}, nouvel essai dans {attente} s")
+            code, motif = e.code, f"Open-Meteo {e.code}"
         except Exception as e:
-            print(f"  {e}, nouvel essai dans {attente} s")
+            motif = str(e)
+        if k == len(ATTENTES):
+            print(f"  {motif}, essai {k + 1} : on abandonne")
+            break
+        attente = max(ATTENTES[k], 120) if code == 429 else ATTENTES[k]  # trop d'appels : on laisse passer la limite
+        print(f"  {motif}, nouvel essai dans {attente} s")
         time.sleep(attente)
     raise Injoignable()
 
