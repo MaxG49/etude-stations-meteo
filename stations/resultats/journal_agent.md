@@ -2,6 +2,22 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 9 décembre 2026 (après-midi) : premier moteur de correction (4 régions complètes)
+
+**Demande du propriétaire** : avancer sur les statistiques et le calcul de la température avec les 4 régions complètes (Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie : 337 stations, 3 hivers, 151 834 nuits), en attendant Open-Meteo, avec un moteur qui puisse s'enrichir des découvertes à venir.
+
+**Méthode** : un seul modèle continu au lieu de trois classes de nuit. Potentiel de refroidissement P = (1 − nuages/100) × max(0, 1 − vent/20 km/h), calculé avec la prévision (donc utilisable par une app). Correction du minimum = a + b·P + Σ (c + d·P) × facteur, facteurs relief (±40 m), plus haut à 1 km, forêt à 1 km. Validé en mettant de côté chaque département, puis chaque RÉGION entière.
+
+**Résultats (mesurés, stations mises de côté)** : claire et calme ±2.2 → ±1.77 °C (région de côté ±1.78) ; mi-couverte ±1.7 → ±1.56 ; couverte ou ventée ±1.2 → ±1.17 ; toutes ±1.4 → ±1.31. Plancher avec étalonnage sur place ±1.4 / 1.4 / 1.12 / 1.21. Région de côté ≈ département de côté → la correction se transpose d'une région de l'Ouest à l'autre : confirmée sur l'Ouest.
+Essais sans gain (département de côté) : humidité, température prévue, rafales, hauteur au-dessus de l'eau, sable, altitude ; potentiel en classes, au carré ou exponentiel (équivalents ou moins bons).
+Coefficients : haut1km×P −1.43 (cuvette fermée par nuit claire : ~−1.6 °C), relief×P +0.05 (creux de 40 m : −2 °C), forêt×P −0.02 par %.
+
+**Changements faits** : nouveau stations/correction.py (réglages FACTEURS, potentiel, DOMAINE en tête de fichier ; zone d'apprentissage = stations dont tous les hivers sont reçus, grandit toute seule ; montagne exclue : altitude > 600 m ou relief à 2 km au-delà de ±80 m). Sorties resultats/correction.json (coefficients, définitions des facteurs, domaine de validité, fiabilité), correction.md, correction_historique.csv (une ligne par jour : l'évolution de la fiabilité). nuit.py : étape « correction » après l'analyse (~15 s). fiabilite.md : tableau « Correction validée ».
+
+**Pas fait, décision du propriétaire** : intégrer la correction dans l'app (il faudrait calculer relief, plus haut à 1 km et forêt pour chaque pré, une fois, avec les services IGN).
+
+**À vérifier au prochain point** : l'étape « correction » a-t-elle tourné (correction_historique.csv a une ligne du jour) ? Ensuite : appliquer la correction au ressenti ; regarder si la correction déplace les décisions de couverture (nuits proches des seuils).
+
 ## 9 décembre 2026 : l'archive Open-Meteo est lente, pas bloquée
 
 **Faits** : le cron est passé à 10 h 43 UTC le 8 (modifié par le propriétaire). Le lancement du 8 midi a reçu 5 lots (50 stations, hiver 2024-2025 : fin du 40, 47, une partie du 64), puis a calé. Celui du 9 midi : 0 lot, 3 essais de 180 s dépassés, abandon après 17 min (la réduction des essais marche).
