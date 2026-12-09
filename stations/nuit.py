@@ -32,6 +32,9 @@ PAUSE_OPENMETEO = 75  # secondes entre deux demandes (ecarts.py en prévoit 90 p
 # Depuis le 8 décembre 2026 : 3 essais au plus (attentes de 1 puis 5 min, ~15 min au pire) quand Open-Meteo ne répond pas,
 # au lieu de 9 essais sur ~65 min : inutile d'insister sur un serveur saturé, le reste de la nuit tourne quand même.
 ATTENTES_OPENMETEO = [60, 300]
+# Depuis le 9 décembre 2026 : l'archive Open-Meteo est devenue lente (plusieurs minutes pour un hiver, même pour une seule
+# station) ; on laisse 7 min à chaque essai au lieu de 3. Au pire ~27 min avant d'abandonner, sans dépense supplémentaire.
+DELAI_OPENMETEO = 420
 ICI = Path(__file__).parent
 
 REGIONS = [
@@ -85,6 +88,7 @@ def ecarts_et_regions(reste):
     module = __import__("ecarts")
     module.PAUSE = PAUSE_OPENMETEO
     module.ATTENTES = ATTENTES_OPENMETEO
+    module.DELAI = DELAI_OPENMETEO
     fin = time.monotonic() + max(60, min(ECARTS_MAX, reste - 120))
     cache = ICI / "donnees" / "cache"
     nb_lots = lambda: len(list(cache.glob("prevision_*.csv.gz"))) if cache.exists() else 0  # un lot = une demande

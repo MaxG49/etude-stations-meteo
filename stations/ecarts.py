@@ -75,6 +75,7 @@ def mesures(postes, departements=None):
 
 
 ATTENTES = [30, 60, 120, 300, 300, 600, 600, 600]  # secondes entre deux essais (le calcul de nuit en met moins : voir nuit.py)
+DELAI = 180  # secondes d'attente de la réponse à un essai (le calcul de nuit en laisse plus : voir nuit.py)
 
 
 def lire(url):
@@ -82,7 +83,7 @@ def lire(url):
     for k in range(len(ATTENTES) + 1):
         code = None
         try:
-            with urllib.request.urlopen(url, timeout=180) as r:
+            with urllib.request.urlopen(url, timeout=DELAI) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             code, motif = e.code, f"Open-Meteo {e.code}"
