@@ -17,6 +17,19 @@ Comment l'estimé est obtenu : erreur qui change d'un jour à l'autre (écart ty
 
 Ce que ça veut dire : la correction par le terrain retire environ un quart de l'erreur propre au lieu (25 % par nuit claire et calme, 30 % par nuit mi-couverte) ; mais l'erreur qui change d'un jour à l'autre (≈ 0,9 °C d'écart type) reste la plus grosse et ne se corrige pas par le terrain.
 
+## Correction validée (9 décembre 2026, moteur resultats/correction.md)
+
+Apprise et vérifiée sur les 4 régions complètes (337 stations, 3 hivers), en mettant de côté chaque département puis chaque région entière. Tout est mesuré, rien n'est estimé :
+
+| Type de nuit | Prévision brute | Corrigée | Au mieux avec un étalonnage sur place |
+|---|---|---|---|
+| claire et calme | ±2.2 °C | ±1.8 °C | ±1.4 °C |
+| mi-couverte | ±1.7 °C | ±1.6 °C | ±1.4 °C |
+| couverte ou ventée | ±1.2 °C | ±1.2 °C | ±1.1 °C |
+| toutes | ±1.4 °C | ±1.3 °C | ±1.2 °C |
+
+Le tableau ci-dessus (549 stations, avec la Nouvelle-Aquitaine et les Pyrénées) reste l'état brut le plus large ; ce tableau-ci fait foi pour la correction. Son évolution jour après jour : resultats/correction_historique.csv.
+
 ## Ressenti (8 décembre 2026, calcul de référence repris à l'identique)
 
 Méthode : température opérative standard (Campbell et Norman, 1998), avec tous les réglages du calcul de référence : corps 38 °C ; poil d'hiver 0,5 m²·K/W (moitié sous une vraie pluie) ; tronc = cylindre de 60 cm, convection de Hilpert ; émissivité du poil 0,95 ; ciel de Brutsaert × (1 − 0,84 c) + 0,84 c ; vent ramené de 10 m à 1,5 m sur prairie (≈ ×0,67, au moins 0,5 m/s). La nuit, pas de soleil. Calcul : stations/ressenti.py.
