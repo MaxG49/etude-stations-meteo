@@ -2,19 +2,24 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 9 décembre 2026 : l'archive Open-Meteo est lente, pas bloquée
+
+**Faits** : le cron est passé à 10 h 43 UTC le 8 (modifié par le propriétaire). Le lancement du 8 midi a reçu 5 lots (50 stations, hiver 2024-2025 : fin du 40, 47, une partie du 64), puis a calé. Celui du 9 midi : 0 lot, 3 essais de 180 s dépassés, abandon après 17 min (la réduction des essais marche).
+**Tests du propriétaire dans son navigateur** : 1 station, hiver complet, modèle combiné : pas de réponse après 4 min ; 1 station, 1 mois, combiné : rien après 30 s ; 1 station, 1 mois, AROME France seul : 37 s, puis 5 s au second essai (peut-être gardé en mémoire par le serveur). Le 7, 2 jours et 1 variable : immédiat.
+**Diagnostic révisé** : ce n'est pas GitHub, c'est l'archive des prévisions Météo-France d'Open-Meteo qui répond très lentement depuis le 7 décembre (d'autres utilisateurs signalent la même lenteur sur le modèle combiné). Elle répond parfois (5 lots le 8).
+**Changement fait** : nuit.py laisse 7 min par essai au lieu de 3 (ecarts.DELAI, 180 s par défaut à la main ; DELAI_OPENMETEO = 420 dans nuit.py). 3 essais, ~27 min au pire. Budget inchangé.
+**Piste de secours, décision au propriétaire, pas avant une semaine de blocage** : AROME France seul au lieu du modèle combiné (répond plus vite ; mais ce n'est plus exactement la prévision de l'app et ne se mélange pas avec les stations déjà reçues).
+**À vérifier au prochain point** : nouveaux fichiers dans donnees/cache depuis le 9 ? Si oui, la collecte reprend au ralenti ; si rien pendant une semaine (jusqu'au ~16 décembre), présenter la piste de secours au propriétaire.
+
 ## 8 décembre 2026 : deuxième nuit sans prévisions
 
 **Journal d'exécution (fourni par le propriétaire)** : même blocage que le 7, sur le même premier lot (hiver 2024-2025, 40227001…) : délais dépassés, dont 2 à l'établissement de la connexion (« handshake operation timed out »), puis un « 429 » (trop de demandes) au 8e essai ; abandon après 65 min, 80 demandes non utilisées. Le reste (terrain, analyse) a tourné.
 
-**Diagnostic** : la même demande, faite à la main depuis un navigateur, répond tout de suite (test du propriétaire). Le serveur fonctionne donc ; c'est l'accès depuis les machines GitHub qui coince (adresses partagées par beaucoup d'utilisateurs, limitées par Open-Meteo ; minuit UTC est aussi l'heure la plus chargée des tâches planifiées GitHub). Hypothèse, pas certitude.
+**Diagnostic** (révisé le 9, voir ci-dessus) : la même demande, faite à la main depuis un navigateur, répond tout de suite (test du propriétaire, petite demande). Hypothèse du 8 : accès depuis les machines GitHub limité (adresses partagées ; minuit UTC est l'heure la plus chargée des tâches planifiées GitHub).
 
 **Décisions du propriétaire** :
-1. Heure de lancement déplacée (il modifie lui-même .github/workflows/inventaire.yml, ligne cron) : 10 h 43 UTC proposé, soit 11 h 43 à Paris. Les commits restent « Étude des stations : nuit ».
-2. Fait : nuit.py fixe ecarts.ATTENTES = [60, 300] → 3 essais au plus (~15 min au pire) au lieu de 9 (~65 min). ecarts.py : liste ATTENTES au niveau du module (9 essais par défaut pour un lancement à la main), plus d'attente inutile après le dernier essai. Budget inchangé.
-
-**Si ça bloque encore malgré la nouvelle heure** : proposer au propriétaire (décision à lui) la collecte depuis son ordinateur, ou l'offre payante d'Open-Meteo.
-
-**À vérifier au prochain point** : le calcul est-il bien lancé à la nouvelle heure (cron modifié) ? Des fichiers prevision_2024-2025_40… sont-ils arrivés ? Le journal d'exécution affiche-t-il « essai 3 : on abandonne » en cas d'échec (signe que la modification marche) ?
+1. Heure de lancement déplacée (il a modifié lui-même .github/workflows/inventaire.yml, ligne cron) : 10 h 43 UTC, soit 11 h 43 à Paris. Les commits restent « Étude des stations : nuit ».
+2. Fait : nuit.py fixe ecarts.ATTENTES = [60, 300] → 3 essais au plus au lieu de 9 (~65 min). ecarts.py : liste ATTENTES au niveau du module (9 essais par défaut pour un lancement à la main), plus d'attente inutile après le dernier essai. Budget inchangé.
 
 ## 7 décembre 2026 (après-midi) : ressenti avec la méthode de référence
 
@@ -28,7 +33,7 @@ Le propriétaire a fourni les réglages de référence du ressenti : températur
 
 ## 7 décembre 2026 (lundi)
 
-**Calcul de nuit** : nuits des 5, 6 et 7 décembre bien lancées (schedule présent). MAIS la nuit du 7 n'a reçu AUCUNE prévision Open-Meteo (0 nouveau fichier dans donnees/cache, ecarts.md toujours « Calcul incomplet ») ; seuls terrain, terrain2, cote (100 stations) et l'analyse ont avancé. Journal d'exécution (fourni par le propriétaire) : lancement à 01 h 28 UTC ; dès la 1re demande (hiver 2024-2025, stations 1 à 10 = Landes 40227001… puis Lot-et-Garonne), 9 délais dépassés (« The read operation timed out », 180 s chacun) entre 01 h 28 et 02 h 38, puis abandon. Ni refus ni quota (pas de 429) : Open-Meteo n'a simplement pas répondu cette nuit-là. Budget intact (80 demandes non utilisées). Collecte bloquée à 549 stations ; la Nouvelle-Aquitaine manque l'hiver 2025-2026 en entier et 2024-2025 pour 40 (en partie), 47, 64, 79, 86, 87.
+**Calcul de nuit** : nuits des 5, 6 et 7 décembre bien lancées (schedule présent). MAIS la nuit du 7 n'a reçu AUCUNE prévision Open-Meteo (0 nouveau fichier dans donnees/cache, ecarts.md toujours « Calcul incomplet ») ; seuls terrain, terrain2, cote (100 stations) et l'analyse ont avancé. Journal d'exécution (fourni par le propriétaire) : lancement à 01 h 28 UTC ; dès la 1re demande (hiver 2024-2025, stations 1 à 10 = Landes 40227001… puis Lot-et-Garonne), 9 délais dépassés (« The read operation timed out », 180 s chacun) entre 01 h 28 et 02 h 38, puis abandon. Ni refus ni quota (pas de 429). Budget intact (80 demandes non utilisées). Collecte bloquée à 549 stations ; la Nouvelle-Aquitaine manque l'hiver 2025-2026 en entier et 2024-2025 pour 40 (en partie), 47, 64, 79, 86, 87.
 
 **Avancement** : Collecte 34 % (549 / ~1 600, inchangé). Calculs 55 % (en plus : « plus haut à 1 km », correction des nuits mi-couvertes, tableau par département dans analyse.py, première estimation du ressenti ; manquent : montagne, Méditerranée, Est, mi-saison, correction du ressenti). Objectif global 17 %.
 
@@ -38,9 +43,8 @@ Le propriétaire a fourni les réglages de référence du ressenti : températur
 - « Plus haut à 1 km » (part du terrain à 1 km plus haute que la station) : +3 points de gain sur les deux types de nuit, stable sans les Pyrénées → confirmée sur l'Ouest. Relief à 500 m ou 1 km seul : moins bon que 2 km ; ajouté à 2 km : +1 point seulement.
 - Montagne (64, 30 stations) : fonds de vallée très profonds (−190 à −370 m) PLUS CHAUDS que prévu (+2 à +3 °C), sommet Soum Couy +7 °C (inversion). Relief non borné : bien pire (0.95). Donc relief borné à ±40 m conservé ; la montagne demande un traitement à part → piste (un seul département).
 - Départements hors marge (claire et calme) : 5 sur 28 (1 attendu) : 64 +0.78, 56 −0.53, 23 −0.35, 53 −0.28, 36 +0.28. Hors 64, effet régional faible ; mi-couverte 1 sur 31 → toujours pas d'effet régional en plaine.
-- Ressenti : estimation du matin (formule simplifiée, ±3.5 °C) remplacée l'après-midi, voir l'entrée ci-dessus.
 
-**Changements faits** : analyse.py : facteur « haut1km » (plus_haut_1000m), section 4 « nuits mi-couvertes » (même validation), ligne « départements hors marge » pour chaque type de nuit, nouvelles clés JSON (modeles_mi_couverte, fiabilite_corrigee_mi_couverte, departements_hors_marge). Rien changé à nuit.py ni au budget. fiabilite.md réécrit (température + ressenti).
+**Changements faits** : analyse.py : facteur « haut1km » (plus_haut_1000m), section 4 « nuits mi-couvertes » (même validation), ligne « départements hors marge » pour chaque type de nuit, nouvelles clés JSON (modeles_mi_couverte, fiabilite_corrigee_mi_couverte, departements_hors_marge). fiabilite.md réécrit (température + ressenti).
 
 **À vérifier au prochain point** :
 - La nouvelle section 4 tourne-t-elle bien dans l'analyse de nuit ?
@@ -59,9 +63,9 @@ Le propriétaire a fourni les réglages de référence du ressenti : températur
 
 **Effets régionaux** (écart restant après relief + forêt, par département, ±2 erreurs types) : 3 départements sur 26 sortent de la marge (36 +0.30, 53 −0.36, 56 −0.46) ; environ 1 attendu par hasard → piste faible. Correction « voisines » (3, 5 ou 8 plus proches, 22-36 km) : n'améliore rien, aggrave même à poids plein → l'écart propre au lieu est très local, pas régional → confirmée sur l'Ouest. Pas d'effet régional à ajouter pour l'instant ; à revoir avec montagne, Est et Méditerranée.
 
-**Contradictions** : Corrèze très mal expliquée (St-Privat −3.7, Bugeat −2.2, Égletons −1.9, mais Tulle +2.2) : en moyenne montagne, le relief mesuré à 2 km ne suffit pas (vallées encaissées, plateaux). Piste : tester le relief à 500 m et 1 km, et « plus haut à 1 km » (colonnes déjà dans terrain.csv), avant d'attaquer Auvergne-Rhône-Alpes.
+**Contradictions** : Corrèze très mal expliquée (St-Privat −3.7, Bugeat −2.2, Égletons −1.9, mais Tulle +2.2) : en moyenne montagne, le relief mesuré à 2 km ne suffit pas (vallées encaissées, plateaux).
 
-**Avancement** : Collecte 34 % (549 / ~1 600 ; Nouvelle-Aquitaine pas finie). Calculs 45 % (faits en plus : mer, ville, effets régionaux, validation par département ; manquent : correction nuits mi-couvertes, ressenti, montagne/Méditerranée/Est, mi-saison). Objectif global 15 %.
+**Avancement** : Collecte 34 % (549 / ~1 600 ; Nouvelle-Aquitaine pas finie). Calculs 45 %. Objectif global 15 %.
 
 **Découvertes, niveau** : relief confirmée sur l'Ouest ; forêt confirmée sur l'Ouest (gain stable de 3 points sur 388 stations, département de côté) ; eau sans effet à relief égal confirmée sur l'Ouest ; mer et ville sans effet = piste ; pas d'effet régional = confirmée sur l'Ouest.
 
