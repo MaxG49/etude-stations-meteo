@@ -10,6 +10,8 @@
 3. Décrit le terrain des nouvelles stations (terrain.py puis terrain2.py, 60 stations au plus par nuit),
    puis leur distance à la mer (cote.py).
 4. Refait l'analyse complète sur toutes les données déjà reçues (analyse.py → resultats/analyse.md et analyse.json).
+5. Refait le moteur de correction du minimum de la nuit (correction.py → resultats/correction.json, correction.md
+   et correction_historique.csv), appris sur les stations dont tous les hivers sont reçus (depuis le 9 décembre 2026).
 
 Garde-temps (ajouté le 4 décembre 2026) : GitHub coupe le travail à 3 h et tout est alors perdu (rien n'est déposé).
 On s'arrête donc de soi-même au bout de LIMITE_MINUTES (150 par défaut) : une étape trop longue est interrompue,
@@ -110,7 +112,7 @@ def ecarts_et_regions(reste):
 
 signal.signal(signal.SIGALRM, _alarme)
 ecarts_coupe = False
-for etape in ("ecarts", "region", "terrain", "terrain2", "cote", "analyse"):
+for etape in ("ecarts", "region", "terrain", "terrain2", "cote", "analyse", "correction"):
     ecoule = time.time() - DEBUT
     print(f"\n######## {etape} (après {ecoule / 60:.0f} min)")
     if etape == "region":
@@ -122,7 +124,7 @@ for etape in ("ecarts", "region", "terrain", "terrain2", "cote", "analyse"):
             except Exception:
                 traceback.print_exc()
         continue
-    reste = LIMITE - ecoule - (0 if etape == "analyse" else RESERVE_ANALYSE)
+    reste = LIMITE - ecoule - (0 if etape in ("analyse", "correction") else RESERVE_ANALYSE)
     if reste < 60:
         print(f"== plus assez de temps : étape {etape} remise à la nuit prochaine")
         continue
