@@ -1,0 +1,144 @@
+{
+ "version": "2026-12-10",
+ "quoi": "correction à ajouter au minimum de la nuit prévu (°C), modèle Météo-France combiné d'Open-Meteo, hiver",
+ "formule": "correction = constante + P·coef(P) + Σ facteur × (coef(facteur) + P·coef(facteur×P))",
+ "potentiel": "P = (1 − nuages moyens de la nuit / 100) × max(0, 1 − vent moyen de la nuit / 20 km/h)",
+ "coefficients": {
+  "constante": 0.13391,
+  "P": 0.03276,
+  "relief": 0.00343,
+  "relief×P": 0.04942,
+  "haut1km": -0.19944,
+  "haut1km×P": -1.46442,
+  "foret": -0.00333,
+  "foret×P": -0.01747
+ },
+ "facteurs": {
+  "relief": {
+   "colonne": "relatif_2000m",
+   "bornes": [
+    -40,
+    40
+   ],
+   "definition": "altitude du point − moyenne des altitudes de 16 points répartis sur un cercle de 2 km (m), bornée à ±40 m"
+  },
+  "haut1km": {
+   "colonne": "plus_haut_1000m",
+   "bornes": [
+    0,
+    1
+   ],
+   "definition": "part des 16 points du cercle de 1 km plus hauts que le point de plus de 2 m (0 à 1)"
+  },
+  "foret": {
+   "colonne": "foret_1000m_%",
+   "bornes": [
+    0,
+    100
+   ],
+   "definition": "part du disque de 1 km de rayon couverte de forêt, bois ou peupleraie (BD TOPO, %)"
+  }
+ },
+ "domaine": {
+  "regions": [
+   "Bretagne",
+   "Centre-Val de Loire",
+   "Normandie",
+   "Nouvelle-Aquitaine",
+   "Pays de la Loire"
+  ],
+  "departements": [
+   "14",
+   "16",
+   "17",
+   "18",
+   "22",
+   "27",
+   "28",
+   "29",
+   "35",
+   "36",
+   "37",
+   "41",
+   "44",
+   "45",
+   "49",
+   "50",
+   "53",
+   "56",
+   "61",
+   "72",
+   "76",
+   "85"
+  ],
+  "stations": 357,
+  "nuits": 160850,
+  "plages_facteurs_1_99": {
+   "relief": [
+    -40.0,
+    40.0
+   ],
+   "haut1km": [
+    0.0,
+    0.94
+   ],
+   "foret": [
+    0.0,
+    71.6
+   ]
+  },
+  "alti_max": 600,
+  "relief_abs_max": 80,
+  "stations_hors_domaine_ecartees": 0,
+  "saison": "1er novembre – 31 mars"
+ },
+ "fiabilite_9_sur_10": {
+  "claire et calme": {
+   "nuits": 7386,
+   "brute": 2.2,
+   "corrigee_departement_de_cote": 1.78,
+   "corrigee_region_de_cote": 1.79,
+   "plancher_etalonnage": 1.4
+  },
+  "mi-couverte": {
+   "nuits": 33343,
+   "brute": 1.7,
+   "corrigee_departement_de_cote": 1.55,
+   "corrigee_region_de_cote": 1.55,
+   "plancher_etalonnage": 1.4
+  },
+  "couverte ou ventée": {
+   "nuits": 120121,
+   "brute": 1.2,
+   "corrigee_departement_de_cote": 1.18,
+   "corrigee_region_de_cote": 1.18,
+   "plancher_etalonnage": 1.13
+  },
+  "toutes": {
+   "nuits": 160850,
+   "brute": 1.4,
+   "corrigee_departement_de_cote": 1.31,
+   "corrigee_region_de_cote": 1.31,
+   "plancher_etalonnage": 1.21
+  }
+ },
+ "application_horaire": {
+  "version": "2026-12-10",
+  "source": "resultats/horaire.md (horaire.py, lancé à la main)",
+  "potentiel": "P calculé avec les nuages et le vent MOYENS des heures de nuit prévues (pas ceux de chaque heure : moins bon)",
+  "facteur_heure_depuis_coucher": {
+   "0": 0.25,
+   "1": 0.5,
+   "2": 0.75,
+   "3+": 1.0
+  },
+  "heure_0": "première heure sans soleil (is_day = 0) ; « 3+ » = heure 3 et toutes les suivantes",
+  "facteur_heure_apres_lever": {
+   "1": 0.6,
+   "2": 0.3,
+   "3+": 0.0
+  },
+  "heure_apres_lever_1": "première heure avec soleil (is_day = 1) après la nuit",
+  "regle": "correction de l'heure = facteur(heure) × correction de la nuit ; rien en journée au-delà de 2 h après le lever"
+ }
+}
