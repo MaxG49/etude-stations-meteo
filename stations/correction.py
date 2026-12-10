@@ -42,6 +42,18 @@ DOMAINE = {  # au-delà, la correction de plaine ne s'applique pas (vallées de 
     "relief_abs_max": 80,     # m (relief à 2 km non borné)
 }
 TYPES = ["claire et calme", "mi-couverte", "couverte ou ventée"]
+# Application heure par heure (mesurée le 10 décembre 2026 par horaire.py, départements de côté ; à refaire à la main
+# avec horaire.py quand les données augmentent, puis recopier ici) :
+APPLICATION_HORAIRE = {
+    "version": "2026-12-10",
+    "source": "resultats/horaire.md (horaire.py, lancé à la main)",
+    "potentiel": "P calculé avec les nuages et le vent MOYENS des heures de nuit prévues (pas ceux de chaque heure : moins bon)",
+    "facteur_heure_depuis_coucher": {"0": 0.25, "1": 0.5, "2": 0.75, "3+": 1.0},
+    "heure_0": "première heure sans soleil (is_day = 0) ; « 3+ » = heure 3 et toutes les suivantes",
+    "facteur_heure_apres_lever": {"1": 0.6, "2": 0.3, "3+": 0.0},
+    "heure_apres_lever_1": "première heure avec soleil (is_day = 1) après la nuit",
+    "regle": "correction de l'heure = facteur(heure) × correction de la nuit ; rien en journée au-delà de 2 h après le lever",
+}
 R = A.R
 
 
@@ -143,6 +155,7 @@ def main():
                     "stations_hors_domaine_ecartees": len(hors),
                     "saison": "1er novembre – 31 mars"},
         "fiabilite_9_sur_10": fiab,
+        "application_horaire": APPLICATION_HORAIRE,
     }
     (R / "correction.json").write_text(json.dumps(sortie, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -168,7 +181,10 @@ def main():
           "## Prudence", "",
           "- Les stations Météo-France servent au modèle pour se recaler : loin d'une station, l'erreur brute est probablement plus grande.",
           "- Prévisions archivées = premières heures de chaque prévision ; une prévision faite la veille est un peu moins juste.",
-          "- La correction porte sur le minimum de la nuit ; l'appliquer heure par heure est une extrapolation.", ""]
+          "- La correction est apprise sur le minimum de la nuit. Pour l'appliquer heure par heure (mesuré dans horaire.md) : "
+          "P avec les nuages et le vent moyens de la nuit ; facteur selon l'heure depuis le coucher "
+          + ", ".join(f"h{k} ×{v}" for k, v in APPLICATION_HORAIRE["facteur_heure_depuis_coucher"].items())
+          + " ; après le lever " + ", ".join(f"+{k} h ×{v}" for k, v in APPLICATION_HORAIRE["facteur_heure_apres_lever"].items()) + ".", ""]
     (R / "correction.md").write_text("\n".join(md), encoding="utf-8")
 
     hist = R / "correction_historique.csv"
