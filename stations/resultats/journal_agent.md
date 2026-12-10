@@ -2,6 +2,32 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 10 décembre 2026 (jeudi) : correction heure par heure et effet sur les décisions
+
+**Calcul de nuit** : lancements du 8 (02 h 39 et 12 h 43 UTC) et du 9 (12 h 32 UTC) bien passés ; celui du 10 (10 h 43 UTC) pas encore au moment du point. Aucune nouvelle prévision depuis le 8 midi (le 9 : 0 lot) : collecte toujours à 549 stations, Nouvelle-Aquitaine incomplète, archive Open-Meteo du modèle combiné toujours lente. L'étape « correction » n'a pas encore tourné de nuit (le lancement du 9 est passé avant son ajout) : correction.json / .md / correction_historique.csv seront produits au prochain lancement (calculés à la main aujourd'hui pour contrôle : identiques au 9, 337 stations, ±2.2 → ±1.77 °C par nuit claire et calme).
+
+**Avancement** : Collecte 34 % (549 / ~1 600 stations, inchangé). Calculs 66 % (en plus : effet sur les décisions, profil horaire, P horaire ou moyen, matin, ressenti après correction ; manquent : montagne, Est, Méditerranée, ressenti de jour, mi-saison, validation sur la métropole). Objectif global 20 %.
+
+**Nouveau script stations/horaire.py** (lancé à la main, ~1 min, aucun appel Open-Meteo ; réutilise correction.py et ressenti.py). Tout est validé en mettant chaque département de côté (coefficients ET facteurs horaires appris sans lui). Sorties resultats/horaire.md et horaire.json.
+
+**Résultats (mesurés, 337 stations, 4 régions)** :
+- Effet sur les décisions (ressenti du minimum, stations avec vent, 54 210 nuits hors vraie pluie) : claire et calme ±2.17 → ±1.98 °C ; erreur > demi-bande (1,25 °C) 31 → 29 % ; > bande (2,5 °C) 6,7 → 4,4 % ; prévu entre 0 et 2,5 °C mais réel sous 0 : 25 → 21 % ; la correction change le côté du seuil 0 dans 2,5 % des nuits, avec raison 65 %. Mi-couverte : ±1.81 → ±1.73, côté changé 2 %, raison 61 %. Couverte ou ventée : rien à gagner. → Gain réel mais modeste : l'erreur reste presque aussi large que la bande de confort. Confirmée sur l'Ouest.
+- Profil horaire : l'écart se construit en 3-4 h après le coucher puis plateau jusqu'au lever (creux, nuit claire : −0.2, −0.6, −0.8, −0.9, puis −1.0 à −1.1 °C ; hauteur : +0.3 → +0.7). Facteur appris par heure (P moyen) : 0.26, 0.51, 0.63, 0.70, 0.74, puis ~0.8 (plateau < 1 car le minimum est l'heure la plus écartée). Forme simple retenue : ¼, ½, ¾ puis 1. Erreur horaire claire et calme (écart type) : 1.33 brut, 1.184 même correction partout, 1.160 rampe, 1.150 facteur appris ; sur le minimum : ±1.77 / ±1.78 / ±1.79 (neutre). → rampe confirmée sur l'Ouest (gain horaire faible, ~2 %).
+- P horaire ou moyen : P moyen meilleur partout (horaire claire et calme 1.184 contre 1.199 ; mi-couverte 0.962 contre 0.994, P de l'heure pire que pas de correction ; minimum ±1.77 contre ±1.81, ±1.56 contre ±1.62). → garder P moyen de la nuit prévue. Confirmée sur l'Ouest.
+- Matin : creux après nuit claire −0.85 °C à +1 h, −0.31 à +2 h, puis plus chaud que prévu (+0.2 à +0.5) partout. Part de la correction qui reste : 0.64, 0.31, −0.03, −0.22. Retenu : ×0.6, ×0.3, puis 0. Claire et calme +1 h ±2.2 → ±1.99, +2 h ±2.0 → ±1.89 ; correction gardée entière : pire que rien dès +2 h. Confirmée sur l'Ouest.
+
+**Changements faits** : stations/horaire.py (nouveau). correction.py : bloc APPLICATION_HORAIRE (P moyen, facteur depuis le coucher 0.25/0.5/0.75/1, après le lever 0.6/0.3/0, daté 2026-12-10) recopié dans correction.json (clé « application_horaire ») et dans la partie « Prudence » de correction.md ; ces valeurs sont fixes : à remesurer à la main avec horaire.py quand les données augmentent. fiabilite.md : section « Correction heure par heure et effet sur les décisions ». nuit.py non touché, budget inchangé.
+
+**Pour une intégration dans une app (rappel des définitions)** : correction de la nuit = formule de correction.json avec P = (1 − nuages moyens des heures de nuit prévues/100) × max(0, 1 − vent moyen/20) ; à l'heure h depuis la première heure sans soleil : × min(1, (h+1)/4) ; après le lever : × 0.6 la 1re heure avec soleil, × 0.3 la 2e, rien ensuite. Effet attendu sur le ressenti du minimum : voir fiabilite.md.
+
+**Décisions en attente (propriétaire)** : intégration dans l'app (gain modeste : surtout les nuits claires et calmes, 1 à 3 nuits sur 100 changent de côté du seuil) ; secours AROME France seul si l'archive reste lente jusqu'au ~16 décembre.
+
+**À vérifier au prochain point** :
+- Le lancement du 10 a-t-il tourné, avec l'étape « correction » (ligne du jour dans correction_historique.csv, clé application_horaire dans correction.json) ? Nouvelles prévisions dans donnees/cache ?
+- Si rien de nouveau d'ici le ~16 décembre : présenter la piste AROME France seul.
+- Regarder si l'erreur > demi-bande vient surtout du jour (erreur commune à toutes les stations) : le terrain ne peut pas la corriger ; seul un étalonnage sur place ou une meilleure prévision le peut.
+- Refaire horaire.py quand la Nouvelle-Aquitaine sera complète (Pyrénées hors domaine).
+
 ## 9 décembre 2026 (après-midi) : premier moteur de correction (4 régions complètes)
 
 **Demande du propriétaire** : avancer sur les statistiques et le calcul de la température avec les 4 régions complètes (Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie : 337 stations, 3 hivers, 151 834 nuits), en attendant Open-Meteo, avec un moteur qui puisse s'enrichir des découvertes à venir.
