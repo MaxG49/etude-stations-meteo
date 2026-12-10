@@ -1,6 +1,6 @@
 # Fiabilité de la prévision — minimum de la nuit, en hiver
 
-Mis à jour le 8 décembre 2026, à partir de 549 stations (Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine en partie, dont 30 stations des Pyrénées-Atlantiques), hivers 2023-2026. Terrain connu pour 537 d'entre elles.
+Mis à jour le 10 décembre 2026 (premier tableau : état du 8 décembre), à partir de 549 stations (Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine en partie, dont 30 stations des Pyrénées-Atlantiques), hivers 2023-2026. Terrain connu pour 537 d'entre elles.
 
 « ±x °C » veut dire : 9 fois sur 10, la vraie température minimale tombe à moins de x °C de la prévision.
 
@@ -48,7 +48,34 @@ Sur les 212 stations qui mesurent le vent, on compare le ressenti calculé avec 
 - L'erreur sur le ressenti n'est qu'un peu plus grande que l'erreur sur la température : la nuit, à travers un poil d'hiver sec, une erreur sur le vent change peu le ressenti. (L'estimation du 7 décembre au matin, ±3,5 °C, reposait sur une formule simplifiée : remplacée.)
 - Le vent prévu est en moyenne un peu plus fort que le vent mesuré (−1 km/h ; 9 fois sur 10 à moins de 3 à 5 km/h).
 - Pas encore pris en compte : l'erreur sur les nuages et sur la pluie (aucune station ne les mesure ici : valeurs prévues des deux côtés), le soleil (journée), les abris du pré. Le vent mesuré par une station (mât dégagé, 10 m) n'est pas celui d'un pré abrité.
-- La correction par le terrain (relief, forêt) s'applique aussi au ressenti puisqu'elle corrige la température ; pas encore chiffré.
+- La correction par le terrain, appliquée heure par heure à la température, puis passée dans le ressenti : chiffrée le 10 décembre (section suivante).
+
+## Correction heure par heure et effet sur les décisions (10 décembre 2026, resultats/horaire.md)
+
+Mesuré sur les 4 régions complètes (337 stations ; ressenti : les stations qui mesurent le vent, nuits de vraie pluie à part), chaque département mis de côté à tour de rôle. Comparaison avec les seuils de décision d'une app de conseil : une bande de confort de nuit large de 2,5 °C, un seuil de froid à 0 °C de ressenti.
+
+Ressenti du minimum de la nuit (cheval sans couverture), prévision brute → corrigée :
+
+| Type de nuit | Ressenti ±90 % | Erreur plus grande qu'une demi-bande (1,25 °C) | Erreur plus grande qu'une bande (2,5 °C) | Prévu entre 0 et 2,5 °C, réel sous 0 | La correction fait changer de côté du seuil 0 | … et elle a raison |
+|---|---|---|---|---|---|---|
+| claire et calme | ±2.2 → ±2.0 °C | 31 → 29 % des nuits | 6,7 → 4,4 % | 25 → 21 % | 2,5 % des nuits | 2 fois sur 3 |
+| mi-couverte | ±1.8 → ±1.7 °C | 23 → 22 % | 3,4 → 3,0 % | 12 → 12 % | 2,0 % | 6 fois sur 10 |
+| couverte ou ventée | ±1.4 → ±1.3 °C | 12 → 12 % | 1,2 → 1,1 % | 7 → 8,5 % | 1,0 % | 6 fois sur 10 |
+| toutes (hors vraie pluie) | ±1.5 → ±1.5 °C | 15 → 15 % | 1,9 → 1,6 % | 8 → 9 % | 1,2 % | 6 fois sur 10 |
+
+Ce que ça veut dire (mesuré) :
+- Même corrigée, l'erreur sur le ressenti (±2,0 °C par nuit claire et calme) est presque aussi large que la bande de confort (2,5 °C) : environ 3 nuits claires sur 10, le ressenti réel tombe à plus d'une demi-bande de la prévision. La correction ne change pas ce constat, elle le réduit un peu.
+- Son effet le plus net : par nuit claire et calme, les grosses erreurs (plus d'une bande entière) baissent d'un tiers (6,7 → 4,4 %), et les nuits « prévues juste au-dessus de 0, réellement en dessous » passent de 25 à 21 %.
+- Elle ne fait changer de côté du seuil que 1 à 3 nuits sur 100, avec raison 6 à 7 fois sur 10.
+- Par nuit couverte ou ventée, elle n'apporte rien sur les décisions (légère hausse des nuits « juste au-dessus de 0, réellement en dessous » : la constante de la correction réchauffe un peu ces nuits).
+
+Façon d'appliquer la correction heure par heure (température, erreur sur des départements mis de côté) :
+- Potentiel P avec les nuages et le vent MOYENS de la nuit prévue : meilleur que P de chaque heure (par nuit mi-couverte, P de l'heure fait même un peu moins bien que pas de correction du tout : écart type horaire 0,99 contre 0,96 avec P moyen).
+- Montée progressive après le coucher : facteur ¼, ½, ¾ les trois premières heures, puis correction entière. Erreur horaire par nuit claire et calme : écart type 1,33 sans correction, 1,18 même correction à toutes les heures, 1,16 avec la montée. Sur le minimum, pas de différence (±1,78 contre ±1,77).
+- L'écart se construit dans les 3-4 premières heures puis reste stable jusqu'au matin : creux par nuit claire et calme −0,2 °C à l'heure 0, −0,8 à l'heure 2, −1,1 °C de l'heure 4 au lever ; hauteurs +0,3 puis +0,7 °C.
+- Le matin : en creux après une nuit claire et calme, l'air reste plus froid que prévu la 1re heure après le lever (−0,85 °C) et encore un peu la 2e (−0,3) ; dès la 3e heure il fait plus chaud que prévu partout. Garder la correction de nuit × 0,6 la 1re heure, × 0,3 la 2e, rien ensuite (erreur ±2,2 → ±2,0 °C la 1re heure par nuit claire). La garder entière le matin serait pire que rien dès la 2e heure.
+
+Limites : ressenti mesuré avec le vent d'une station (mât dégagé, 10 m), nuages prévus des deux côtés ; seuils pris sans le profil du cheval (le décalage du profil déplace le seuil, pas l'erreur).
 
 ## Limites
 
