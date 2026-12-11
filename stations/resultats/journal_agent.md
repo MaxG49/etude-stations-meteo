@@ -2,6 +2,31 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 11 décembre 2026 (vendredi, point lancé à la main) : la collecte repart
+
+**Calcul de nuit** : le lancement du 10 a tourné (commit 14 h 49 UTC). Celui du 11 (10 h 43 UTC) n'a pas encore eu lieu au moment du point. Pas de coupure du garde-temps visible.
+- **Collecte repartie** : 8 lots reçus le 10 (≈ 78 stations-hivers). Hiver 2024-2025 de la Nouvelle-Aquitaine TERMINÉ (fin du 64, 79, 86, 87) ; hiver 2025-2026 commencé (16 et début du 17, 20 stations). L'archive Open-Meteo répond de nouveau, au ralenti (8 lots sur 80 possibles). La piste de secours AROME France seul n'est plus urgente : à ne présenter que si la collecte recale plusieurs jours.
+- **Étape « correction » de nuit : OK.** correction.json / .md / correction_historique.csv produits (première ligne datée 2026-12-10), facteurs horaires bien recopiés (P moyen ; ×0.25/0.5/0.75/1 depuis le coucher ; ×0.6/0.3/0 après le lever).
+
+**Avancement** : régions complètes : Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie. En cours : Nouvelle-Aquitaine (il manque l'hiver 2025-2026 pour ~190 stations, soit ~20 lots : 3 nuits au rythme du 10). Ensuite, région suivante ajoutée automatiquement. Reste : ~8 régions.
+Collecte 34 % (549 stations avec écarts / ~1 600, même méthode ; inchangé, car les stations reçues le 10 étaient déjà comptées avec un hiver). Calculs 66 % (inchangé). Objectif global 20 %.
+
+**Chiffres clés** :
+- Moteur de correction, maintenant sur **357 stations** (20 de Nouvelle-Aquitaine entrées, 160 850 nuits) : claire et calme ±2.2 → ±1.78 °C (région de côté ±1.79) ; mi-couverte ±1.7 → ±1.55 ; couverte ou ventée ±1.2 → ±1.18 ; toutes ±1.4 → ±1.31. Identique au 9-10 à 0,01 °C près : la correction tient quand on ajoute des stations d'une autre région → confirmée sur l'Ouest. Coefficient clé haut1km×P −1.46 (−1.43 le 9) : stable. fiabilite.md reste valable tel quel.
+- Analyse générale (549 stations, toutes non filtrées) : meilleure combinaison toujours relief + plus haut à 1 km + forêt (claire et calme 1.07 → 0.79, −26 % ; mi-couverte 0.68 → 0.49, −28 %).
+
+**Contradiction à suivre** : la Haute-Vienne (87, 17 stations) reste plus froide que la correction ne le dit (−0.59 °C par nuit claire et calme, −0.34 mi-couverte ; hors marge dans les deux cas), comme la Corrèze (St-Privat −3.4, Bugeat −2.3) et Châteaumeillant (18, −2.1). 6 départements hors marge sur 31 (≈ 2 attendus). Hypothèse : plateaux du Limousin (altitude moyenne, sols froids, ciel plus clair que prévu ?) que le relief à 2 km ne voit pas → piste. À tester quand l'hiver 2025-2026 du Limousin sera reçu : altitude seule au-delà de 300 m, ou un relief à plus grande échelle (5-10 km).
+
+**Changements faits** : aucun script modifié. nuit.py non touché, budget inchangé.
+
+**Décisions en attente (propriétaire)** : intégration de la correction dans l'app (gain modeste, surtout nuits claires et calmes) ; secours AROME France seul seulement si la collecte recale.
+
+**À vérifier au prochain point** :
+- Combien de lots le 11 et le 12 ? Nouvelle-Aquitaine terminée (zone.txt a-t-il gagné une région) ?
+- Quand la Nouvelle-Aquitaine sera complète : refaire horaire.py (Pyrénées hors domaine), regarder le compteur « station(s) écartée(s) » de correction.md (0 aujourd'hui alors que le 64 a des stations de montagne : normal tant que son hiver 2025-2026 manque, à confirmer).
+- Limousin : tester altitude > 300 m et relief à 5-10 km (département de côté).
+- Toujours à faire : part de l'erreur > demi-bande qui vient du jour (commune à toutes les stations).
+
 ## 10 décembre 2026 (jeudi) : correction heure par heure et effet sur les décisions
 
 **Calcul de nuit** : lancements du 8 (02 h 39 et 12 h 43 UTC) et du 9 (12 h 32 UTC) bien passés ; celui du 10 (10 h 43 UTC) pas encore au moment du point. Aucune nouvelle prévision depuis le 8 midi (le 9 : 0 lot) : collecte toujours à 549 stations, Nouvelle-Aquitaine incomplète, archive Open-Meteo du modèle combiné toujours lente. L'étape « correction » n'a pas encore tourné de nuit (le lancement du 9 est passé avant son ajout) : correction.json / .md / correction_historique.csv seront produits au prochain lancement (calculés à la main aujourd'hui pour contrôle : identiques au 9, 337 stations, ±2.2 → ±1.77 °C par nuit claire et calme).
