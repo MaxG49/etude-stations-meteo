@@ -1,17 +1,17 @@
 {
- "version": "2026-12-11",
+ "version": "2026-12-12",
  "quoi": "correction à ajouter au minimum de la nuit prévu (°C), modèle Météo-France combiné d'Open-Meteo, hiver",
  "formule": "correction = constante + P·coef(P) + Σ facteur × (coef(facteur) + P·coef(facteur×P))",
  "potentiel": "P = (1 − nuages moyens de la nuit / 100) × max(0, 1 − vent moyen de la nuit / 20 km/h)",
  "coefficients": {
-  "constante": 0.09651,
-  "P": 0.02222,
-  "relief": 0.00646,
-  "relief×P": 0.03373,
-  "haut1km": -0.0992,
-  "haut1km×P": -1.79754,
-  "foret": -0.00429,
-  "foret×P": -0.01251
+  "constante": 0.1071,
+  "P": 0.01628,
+  "relief": 0.0059,
+  "relief×P": 0.03393,
+  "haut1km": -0.09358,
+  "haut1km×P": -1.79047,
+  "foret": -0.00432,
+  "foret×P": -0.01272
  },
  "facteurs": {
   "relief": {
@@ -43,11 +43,13 @@
   "regions": [
    "Bretagne",
    "Centre-Val de Loire",
+   "Hauts-de-France",
    "Normandie",
    "Nouvelle-Aquitaine",
    "Pays de la Loire"
   ],
   "departements": [
+   "02",
    "14",
    "16",
    "17",
@@ -72,17 +74,21 @@
    "50",
    "53",
    "56",
+   "59",
+   "60",
    "61",
+   "62",
    "64",
    "72",
    "76",
    "79",
+   "80",
    "85",
    "86",
    "87"
   ],
-  "stations": 522,
-  "nuits": 235186,
+  "stations": 590,
+  "nuits": 265835,
   "plages_facteurs_1_99": {
    "relief": [
     -40.0,
@@ -104,32 +110,32 @@
  },
  "fiabilite_9_sur_10": {
   "claire et calme": {
-   "nuits": 13194,
+   "nuits": 14614,
    "brute": 2.4,
-   "corrigee_departement_de_cote": 1.92,
-   "corrigee_region_de_cote": 1.93,
-   "plancher_etalonnage": 1.44
+   "corrigee_departement_de_cote": 1.89,
+   "corrigee_region_de_cote": 1.89,
+   "plancher_etalonnage": 1.43
   },
   "mi-couverte": {
-   "nuits": 49900,
+   "nuits": 56050,
    "brute": 1.8,
-   "corrigee_departement_de_cote": 1.63,
-   "corrigee_region_de_cote": 1.63,
-   "plancher_etalonnage": 1.44
+   "corrigee_departement_de_cote": 1.61,
+   "corrigee_region_de_cote": 1.61,
+   "plancher_etalonnage": 1.43
   },
   "couverte ou ventée": {
-   "nuits": 172092,
+   "nuits": 195171,
    "brute": 1.3,
-   "corrigee_departement_de_cote": 1.27,
-   "corrigee_region_de_cote": 1.27,
-   "plancher_etalonnage": 1.2
+   "corrigee_departement_de_cote": 1.25,
+   "corrigee_region_de_cote": 1.25,
+   "plancher_etalonnage": 1.19
   },
   "toutes": {
-   "nuits": 235186,
+   "nuits": 265835,
    "brute": 1.5,
-   "corrigee_departement_de_cote": 1.41,
-   "corrigee_region_de_cote": 1.41,
-   "plancher_etalonnage": 1.28
+   "corrigee_departement_de_cote": 1.39,
+   "corrigee_region_de_cote": 1.39,
+   "plancher_etalonnage": 1.26
   }
  },
  "application_horaire": {
