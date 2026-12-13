@@ -1,5 +1,5 @@
 {
- "version": "2026-12-12",
+ "version": "2026-12-13",
  "quoi": "correction à ajouter au minimum de la nuit prévu (°C), modèle Météo-France combiné d'Open-Meteo, hiver",
  "formule": "correction = constante + P·coef(P) + Σ facteur × (coef(facteur) + P·coef(facteur×P))",
  "potentiel": "P = (1 − nuages moyens de la nuit / 100) × max(0, 1 − vent moyen de la nuit / 20 km/h)",
@@ -105,7 +105,7 @@
   },
   "alti_max": 600,
   "relief_abs_max": 80,
-  "stations_hors_domaine_ecartees": 27,
+  "stations_hors_domaine_ecartees": 29,
   "saison": "1er novembre – 31 mars"
  },
  "fiabilite_9_sur_10": {

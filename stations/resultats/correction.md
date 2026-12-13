@@ -1,6 +1,6 @@
 # Correction du minimum de la nuit — état du moteur
 
-Version du 2026-12-12. Apprise sur **590 stations** dont tous les hivers sont reçus (Bretagne, Centre-Val de Loire, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire), 265835 nuits d'hiver. Refaite à chaque calcul de nuit.
+Version du 2026-12-13. Apprise sur **590 stations** dont tous les hivers sont reçus (Bretagne, Centre-Val de Loire, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire), 265835 nuits d'hiver. Refaite à chaque calcul de nuit.
 
 ## Formule
 
@@ -36,7 +36,7 @@ correction = constante + coef(P) × P + Σ facteur × (coef(facteur) + coef(fact
 ## Domaine de validité
 
 - Régions d'apprentissage : Bretagne, Centre-Val de Loire, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire ; hiver seulement.
-- Lieux exclus (« hors domaine ») : altitude > 600 m ou relief à 2 km au-delà de ±80 m (27 station(s) écartée(s)) : en montagne la correction de plaine se trompe de sens.
+- Lieux exclus (« hors domaine ») : altitude > 600 m ou relief à 2 km au-delà de ±80 m (29 station(s) écartée(s)) : en montagne la correction de plaine se trompe de sens.
 - Plages des facteurs rencontrées (1 % – 99 %) : relief -40.0 à 40.0 ; haut1km 0.0 à 0.94 ; foret 0.0 à 78.2.
 - Hors de ces plages, ou dans une région pas encore étudiée, la correction est une extrapolation.
 
