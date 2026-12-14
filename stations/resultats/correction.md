@@ -1,6 +1,6 @@
 # Correction du minimum de la nuit — état du moteur
 
-Version du 2026-12-13. Apprise sur **590 stations** dont tous les hivers sont reçus (Bretagne, Centre-Val de Loire, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire), 265835 nuits d'hiver. Refaite à chaque calcul de nuit.
+Version du 2026-12-14. Apprise sur **689 stations** dont tous les hivers sont reçus (Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire, Île-de-France), 310416 nuits d'hiver. Refaite à chaque calcul de nuit.
 
 ## Formule
 
@@ -15,29 +15,29 @@ correction = constante + coef(P) × P + Σ facteur × (coef(facteur) + coef(fact
 
 | Terme | Coefficient |
 |---|---|
-| constante | +0.1071 |
-| P | +0.0163 |
-| relief | +0.0059 |
-| relief×P | +0.0339 |
-| haut1km | -0.0936 |
-| haut1km×P | -1.7905 |
-| foret | -0.0043 |
-| foret×P | -0.0127 |
+| constante | +0.1232 |
+| P | +0.0356 |
+| relief | +0.0056 |
+| relief×P | +0.0352 |
+| haut1km | -0.1128 |
+| haut1km×P | -1.6577 |
+| foret | -0.0044 |
+| foret×P | -0.0154 |
 
 ## Fiabilité (9 fois sur 10, le vrai minimum tombe à moins de… ; mesuré sur des stations mises de côté)
 
 | Type de nuit | Nuits | Prévision brute | Corrigée (département de côté) | Corrigée (région de côté) | Au mieux avec un étalonnage sur place |
 |---|---|---|---|---|---|
-| claire et calme | 14614 | ±2.4 °C | ±1.89 °C | ±1.89 °C | ±1.43 °C |
-| mi-couverte | 56050 | ±1.8 °C | ±1.61 °C | ±1.61 °C | ±1.43 °C |
-| couverte ou ventée | 195171 | ±1.3 °C | ±1.25 °C | ±1.25 °C | ±1.19 °C |
-| toutes | 265835 | ±1.5 °C | ±1.39 °C | ±1.39 °C | ±1.26 °C |
+| claire et calme | 17966 | ±2.4 °C | ±1.89 °C | ±1.89 °C | ±1.44 °C |
+| mi-couverte | 64573 | ±1.8 °C | ±1.62 °C | ±1.62 °C | ±1.44 °C |
+| couverte ou ventée | 227877 | ±1.3 °C | ±1.26 °C | ±1.26 °C | ±1.19 °C |
+| toutes | 310416 | ±1.5 °C | ±1.39 °C | ±1.4 °C | ±1.27 °C |
 
 ## Domaine de validité
 
-- Régions d'apprentissage : Bretagne, Centre-Val de Loire, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire ; hiver seulement.
-- Lieux exclus (« hors domaine ») : altitude > 600 m ou relief à 2 km au-delà de ±80 m (29 station(s) écartée(s)) : en montagne la correction de plaine se trompe de sens.
-- Plages des facteurs rencontrées (1 % – 99 %) : relief -40.0 à 40.0 ; haut1km 0.0 à 0.94 ; foret 0.0 à 78.2.
+- Régions d'apprentissage : Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire, Île-de-France ; hiver seulement.
+- Lieux exclus (« hors domaine ») : altitude > 600 m ou relief à 2 km au-delà de ±80 m (55 station(s) écartée(s)) : en montagne la correction de plaine se trompe de sens.
+- Plages des facteurs rencontrées (1 % – 99 %) : relief -40.0 à 40.0 ; haut1km 0.0 à 0.94 ; foret 0.0 à 77.2.
 - Hors de ces plages, ou dans une région pas encore étudiée, la correction est une extrapolation.
 
 ## Prudence

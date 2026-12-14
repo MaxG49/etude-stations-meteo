@@ -1,17 +1,17 @@
 {
- "version": "2026-12-13",
+ "version": "2026-12-14",
  "quoi": "correction à ajouter au minimum de la nuit prévu (°C), modèle Météo-France combiné d'Open-Meteo, hiver",
  "formule": "correction = constante + P·coef(P) + Σ facteur × (coef(facteur) + P·coef(facteur×P))",
  "potentiel": "P = (1 − nuages moyens de la nuit / 100) × max(0, 1 − vent moyen de la nuit / 20 km/h)",
  "coefficients": {
-  "constante": 0.1071,
-  "P": 0.01628,
-  "relief": 0.0059,
-  "relief×P": 0.03393,
-  "haut1km": -0.09358,
-  "haut1km×P": -1.79047,
-  "foret": -0.00432,
-  "foret×P": -0.01272
+  "constante": 0.12319,
+  "P": 0.03559,
+  "relief": 0.00556,
+  "relief×P": 0.03519,
+  "haut1km": -0.1128,
+  "haut1km×P": -1.65768,
+  "foret": -0.00442,
+  "foret×P": -0.01535
  },
  "facteurs": {
   "relief": {
@@ -43,13 +43,17 @@
   "regions": [
    "Bretagne",
    "Centre-Val de Loire",
+   "Grand Est",
    "Hauts-de-France",
    "Normandie",
    "Nouvelle-Aquitaine",
-   "Pays de la Loire"
+   "Pays de la Loire",
+   "Île-de-France"
   ],
   "departements": [
    "02",
+   "08",
+   "10",
    "14",
    "16",
    "17",
@@ -72,6 +76,8 @@
    "47",
    "49",
    "50",
+   "51",
+   "52",
    "53",
    "56",
    "59",
@@ -80,15 +86,23 @@
    "62",
    "64",
    "72",
+   "75",
    "76",
+   "77",
+   "78",
    "79",
    "80",
    "85",
    "86",
-   "87"
+   "87",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95"
   ],
-  "stations": 590,
-  "nuits": 265835,
+  "stations": 689,
+  "nuits": 310416,
   "plages_facteurs_1_99": {
    "relief": [
     -40.0,
@@ -100,42 +114,42 @@
    ],
    "foret": [
     0.0,
-    78.2
+    77.2
    ]
   },
   "alti_max": 600,
   "relief_abs_max": 80,
-  "stations_hors_domaine_ecartees": 29,
+  "stations_hors_domaine_ecartees": 55,
   "saison": "1er novembre – 31 mars"
  },
  "fiabilite_9_sur_10": {
   "claire et calme": {
-   "nuits": 14614,
+   "nuits": 17966,
    "brute": 2.4,
    "corrigee_departement_de_cote": 1.89,
    "corrigee_region_de_cote": 1.89,
-   "plancher_etalonnage": 1.43
+   "plancher_etalonnage": 1.44
   },
   "mi-couverte": {
-   "nuits": 56050,
+   "nuits": 64573,
    "brute": 1.8,
-   "corrigee_departement_de_cote": 1.61,
-   "corrigee_region_de_cote": 1.61,
-   "plancher_etalonnage": 1.43
+   "corrigee_departement_de_cote": 1.62,
+   "corrigee_region_de_cote": 1.62,
+   "plancher_etalonnage": 1.44
   },
   "couverte ou ventée": {
-   "nuits": 195171,
+   "nuits": 227877,
    "brute": 1.3,
-   "corrigee_departement_de_cote": 1.25,
-   "corrigee_region_de_cote": 1.25,
+   "corrigee_departement_de_cote": 1.26,
+   "corrigee_region_de_cote": 1.26,
    "plancher_etalonnage": 1.19
   },
   "toutes": {
-   "nuits": 265835,
+   "nuits": 310416,
    "brute": 1.5,
    "corrigee_departement_de_cote": 1.39,
-   "corrigee_region_de_cote": 1.39,
-   "plancher_etalonnage": 1.26
+   "corrigee_region_de_cote": 1.4,
+   "plancher_etalonnage": 1.27
   }
  },
  "application_horaire": {
