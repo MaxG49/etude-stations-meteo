@@ -2,6 +2,36 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 14 décembre 2026 (lundi) : la collecte a bondi, la correction tient sur 6 régions
+
+**Calcul de nuit** : lancements des 10, 11, 12 et 13 passés (commits 14 h 49, 15 h 06, 16 h 01, 16 h 09 UTC). Celui du 14 (10 h 43 UTC) n'a pas encore eu lieu au moment du point. Les dépôts arrivent de plus en plus tard (5 h 25 après l'heure prévue le 13, pour une limite de 270 min) : soit GitHub retarde le départ, soit le garde-temps coupe des étapes. Impossible de trancher sans le journal d'exécution. ecarts.md = « Calcul incomplet » : normal quand le budget de la nuit est atteint.
+- **Collecte repartie pour de bon** : 549 → **983 stations** avec au moins un hiver complet en 3 lancements. Nouvelle-Aquitaine et Hauts-de-France complètes ; zone.txt a gagné tout seul Île-de-France, Grand Est et Bourgogne-Franche-Comté. La piste de secours (AROME France seul) n'a plus lieu d'être.
+- **Terrain en retard sur la collecte** (100 stations par nuit) : forêt connue pour 565 des 705 stations à nuits claires et calmes. Il rattrapera.
+
+**Avancement** : régions complètes : Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine, Hauts-de-France. En cours : Île-de-France, Grand Est, Bourgogne-Franche-Comté (premier hiver). Reste ensuite : Auvergne-Rhône-Alpes, Occitanie, Provence-Alpes-Côte d'Azur, Corse (montagne et Méditerranée).
+Collecte 61 % (983 stations avec écarts / ~1 600, même méthode). Calculs 67 % (correction confirmée sur 6 régions dont le Nord ; rien de neuf ailleurs). Objectif global 27 % (correction validée sur 590 stations, soit ~37 % de la métropole, hors montagne, Méditerranée et Est).
+
+**Chiffres clés** :
+- Moteur de correction (correction.md du 13) : **590 stations**, 265 835 nuits, 6 régions. Claire et calme ±2.4 → ±1.89 °C (département ou région de côté, identiques) ; mi-couverte ±1.8 → ±1.61 ; couverte ou ventée ±1.3 → ±1.25 ; toutes ±1.5 → ±1.39. Plancher avec étalonnage sur place ±1.43 / 1.43 / 1.19 / 1.26. Le brut s'élargit avec les nouvelles régions (2.2 → 2.4) mais le gain reste ~0.5 °C (−21 %) → correction **confirmée sur l'Ouest et le Nord**. 29 stations de montagne écartées (Pyrénées).
+- Coefficient clé haut1km×P : **−1.79** (−1.46 le 11, −1.43 le 9) : il a bougé de 20 % quand le Limousin et le Nord sont entrés (cuvette fermée par nuit claire ≈ −1.9 °C au lieu de −1.6). Les autres termes restent petits. Les facteurs heure par heure (¼, ½, ¾, 1 ; matin 0.6 / 0.3 / 0) ont été appris avec les anciens coefficients : à remesurer.
+- Analyse générale (983 stations, montagne comprise) : brut ±2.6 / 2.0 / 1.4 / 1.6 °C. Relief + haut1km + forêt : 1.05 → 0.76 (−28 %) par nuit claire et calme, 0.67 → 0.48 (−29 %) mi-couverte. Ajouter hauteur au-dessus de l'eau + sable : 1 point de plus, sur moins de stations → dans la marge, pas retenu.
+
+**Contradictions** : 7 départements hors marge sur 36 par nuit claire et calme (≈ 2 attendus), 6 sur 36 mi-couverte, presque les mêmes : plus froids que corrigé 87 (−0.71, s'aggrave), 56 (−0.43), 22 (−0.38), 80 (−0.32) ; plus chauds 36 (+0.38), 17 (+0.31), 72 (+0.21), 62 (+0.26 mi-couverte). Le 7 décembre c'était 5 sur 28. L'idée d'un effet régional reprend de la force (piste). Il ne s'agit pas seulement d'altitude : 22 et 80 sont bas et près de la Manche. Hypothèse : erreur du modèle propre à une zone (brumes, nuages bas). Test prévu : constante par zone ou correction « voisines », validée région de côté, quand le Nord-Est sera complet. Stations les moins bien expliquées : St-Privat (−3.1), St-Germain-les-Belles (87, −2.4), Bugeat (−2.1), Châteaumeillant (−2.0).
+
+**Changements faits** : fiabilite.md mis à jour (brut sur 983 stations, correction sur 590 stations, rappel du 9). Aucun script modifié ; nuit.py non touché, budget inchangé.
+
+**Pour une intégration dans une app** : inchangé sur le fond (P moyen de la nuit ; montée ¼, ½, ¾, 1 depuis le coucher ; ×0.6, ×0.3 puis rien après le lever). Les coefficients à recopier sont ceux de la version datée de correction.json la plus récente (2026-12-13) ; ceux du 10 sont dépassés (haut1km×P −1.46 → −1.79).
+
+**Décisions en attente (propriétaire)** : intégration dans l'app (gain toujours modeste) ; relancer à la main horaire.py sur les 590 stations avant d'activer quoi que ce soit (l'agent ne peut pas lancer de calcul) ; fournir le journal d'exécution d'un lancement récent pour vérifier le garde-temps.
+
+**À vérifier au prochain point** :
+- Heure de fin des lancements : si le dépôt arrive encore après ~15 h 15 UTC, demander le journal d'exécution (départ retardé ou étapes coupées ?).
+- Avancée de l'Île-de-France, du Grand Est et de la Bourgogne-Franche-Comté ; première région de l'Est complète → premier test de la correction hors Ouest/Nord (relief plus marqué, Vosges et Jura côté montagne).
+- Stabilité de haut1km×P quand l'Est entre.
+- Effet régional (87, 22, 80 contre 36, 17, 72) ; Limousin : altitude > 300 m, relief à 5-10 km.
+- horaire.py refait sur 590 stations ? Comparer effet sur les décisions et facteurs horaires.
+- Toujours à faire : part de l'erreur > demi-bande qui vient du jour (commune à toutes les stations).
+
 ## 11 décembre 2026 (vendredi, point lancé à la main) : la collecte repart
 
 **Calcul de nuit** : le lancement du 10 a tourné (commit 14 h 49 UTC). Celui du 11 (10 h 43 UTC) n'a pas encore eu lieu au moment du point. Pas de coupure du garde-temps visible.
