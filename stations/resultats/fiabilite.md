@@ -1,34 +1,34 @@
 # Fiabilité de la prévision — minimum de la nuit, en hiver
 
-Mis à jour le 10 décembre 2026 (premier tableau : état du 8 décembre), à partir de 549 stations (Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine en partie, dont 30 stations des Pyrénées-Atlantiques), hivers 2023-2026. Terrain connu pour 537 d'entre elles.
+Mis à jour le 14 décembre 2026 : premier tableau à partir de 983 stations ayant au moins un hiver complet (analyse.md du 13 décembre : Ouest, Nouvelle-Aquitaine avec les Pyrénées-Atlantiques, Hauts-de-France, début de l'Île-de-France et de l'Est), hivers 2023-2026 ; correction validée sur 590 stations (6 régions complètes). Les sections « heure par heure » et « ressenti » datent des 8 et 10 décembre (337 stations) et n'ont pas encore été refaites.
 
 « ±x °C » veut dire : 9 fois sur 10, la vraie température minimale tombe à moins de x °C de la prévision.
 
-## Température réelle
+## Température réelle (toutes les stations reçues, montagne comprise)
 
 | Type de nuit | Prévision brute | Avec la meilleure correction validée | Au mieux avec un étalonnage sur place |
 |---|---|---|---|
-| claire et calme | ±2.4 °C (mesuré) | ±2.0 °C (estimé ; correction relief + « plus haut à 1 km » + forêt) ; ±1.9 °C hors montagne | ±1.5 °C (estimé) |
-| mi-couverte | ±1.8 °C (mesuré) | ±1.7 °C (estimé ; relief + « plus haut à 1 km » + eau + sol + forêt) | ±1.5 °C (estimé) |
-| couverte ou ventée | ±1.3 °C (mesuré) | pas calculé (presque rien à gagner : l'erreur vient du jour, pas du lieu) | ±1.2 °C (estimé) |
-| toutes | ±1.5 °C (mesuré) | — | — |
+| claire et calme | ±2.6 °C (mesuré, 983 stations) | ±2.1 °C (estimé ; relief + « plus haut à 1 km » + forêt, eau et sol) | ±1.7 °C (estimé) |
+| mi-couverte | ±2.0 °C (mesuré) | ±1.8 °C (estimé) | ±1.6 °C (estimé) |
+| couverte ou ventée | ±1.4 °C (mesuré) | pas calculé (presque rien à gagner : l'erreur vient du jour, pas du lieu) | — |
+| toutes | ±1.6 °C (mesuré) | — | — |
 
 Comment l'estimé est obtenu : erreur qui change d'un jour à l'autre (écart type « au sein d'une station ») combinée à l'erreur du lieu qui reste après correction (validée en mettant chaque département de côté), × 1,645.
 
-Ce que ça veut dire : la correction par le terrain retire environ un quart de l'erreur propre au lieu (25 % par nuit claire et calme, 30 % par nuit mi-couverte) ; mais l'erreur qui change d'un jour à l'autre (≈ 0,9 °C d'écart type) reste la plus grosse et ne se corrige pas par le terrain.
+Le brut s'élargit à mesure que des régions plus variées arrivent (±2.2 °C sur l'Ouest seul, ±2.4 avec la Nouvelle-Aquitaine, ±2.6 avec toutes les stations reçues, montagne comprise). La correction par le terrain retire toujours un peu plus d'un quart de l'erreur propre au lieu (28 % par nuit claire et calme, 29 % par nuit mi-couverte) ; l'erreur qui change d'un jour à l'autre (≈ 1,0 °C d'écart type) reste la plus grosse et ne se corrige pas par le terrain.
 
-## Correction validée (9 décembre 2026, moteur resultats/correction.md)
+## Correction validée (moteur resultats/correction.md, état du 13 décembre 2026)
 
-Apprise et vérifiée sur les 4 régions complètes (337 stations, 3 hivers), en mettant de côté chaque département puis chaque région entière. Tout est mesuré, rien n'est estimé :
+Apprise et vérifiée sur les 6 régions dont tous les hivers sont reçus (Bretagne, Centre-Val de Loire, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire : 590 stations, 265 835 nuits), en mettant de côté chaque département puis chaque région entière. Montagne exclue (29 stations). Tout est mesuré, rien n'est estimé :
 
-| Type de nuit | Prévision brute | Corrigée | Au mieux avec un étalonnage sur place |
-|---|---|---|---|
-| claire et calme | ±2.2 °C | ±1.8 °C | ±1.4 °C |
-| mi-couverte | ±1.7 °C | ±1.6 °C | ±1.4 °C |
-| couverte ou ventée | ±1.2 °C | ±1.2 °C | ±1.1 °C |
-| toutes | ±1.4 °C | ±1.3 °C | ±1.2 °C |
+| Type de nuit | Prévision brute | Corrigée (département ou région de côté) | Au mieux avec un étalonnage sur place | Rappel 9 décembre (4 régions, 337 stations) |
+|---|---|---|---|---|
+| claire et calme | ±2.4 °C | ±1.9 °C | ±1.4 °C | ±2.2 → ±1.8 |
+| mi-couverte | ±1.8 °C | ±1.6 °C | ±1.4 °C | ±1.7 → ±1.6 |
+| couverte ou ventée | ±1.3 °C | ±1.25 °C | ±1.2 °C | ±1.2 → ±1.2 |
+| toutes | ±1.5 °C | ±1.4 °C | ±1.3 °C | ±1.4 → ±1.3 |
 
-Le tableau ci-dessus (549 stations, avec la Nouvelle-Aquitaine et les Pyrénées) reste l'état brut le plus large ; ce tableau-ci fait foi pour la correction. Son évolution jour après jour : resultats/correction_historique.csv.
+Région de côté = département de côté à 0,01 °C près : la correction se transpose d'une région à l'autre, y compris vers le Nord (Hauts-de-France). Le gain par nuit claire et calme reste d'environ 0,5 °C (−21 %). Évolution jour après jour : resultats/correction_historique.csv.
 
 ## Ressenti (8 décembre 2026, calcul de référence repris à l'identique)
 
@@ -52,7 +52,7 @@ Sur les 212 stations qui mesurent le vent, on compare le ressenti calculé avec 
 
 ## Correction heure par heure et effet sur les décisions (10 décembre 2026, resultats/horaire.md)
 
-Mesuré sur les 4 régions complètes (337 stations ; ressenti : les stations qui mesurent le vent, nuits de vraie pluie à part), chaque département mis de côté à tour de rôle. Comparaison avec les seuils de décision d'une app de conseil : une bande de confort de nuit large de 2,5 °C, un seuil de froid à 0 °C de ressenti.
+Mesuré sur les 4 régions complètes de l'époque (337 stations ; ressenti : les stations qui mesurent le vent, nuits de vraie pluie à part), chaque département mis de côté à tour de rôle. À refaire avec les 590 stations (le brut y est un peu plus large : les pourcentages ci-dessous sont probablement un peu optimistes). Comparaison avec les seuils de décision d'une app de conseil : une bande de confort de nuit large de 2,5 °C, un seuil de froid à 0 °C de ressenti.
 
 Ressenti du minimum de la nuit (cheval sans couverture), prévision brute → corrigée :
 
@@ -81,4 +81,4 @@ Limites : ressenti mesuré avec le vent d'une station (mât dégagé, 10 m), nua
 
 - Les stations Météo-France servent au modèle de prévision pour se recaler : loin d'une station, l'erreur est probablement plus grande.
 - Les prévisions archivées sont les premières heures de chaque prévision ; une prévision faite la veille est un peu moins juste.
-- Montagne : dans les Pyrénées, les fonds de vallée profonds sont PLUS CHAUDS que prévu (au lieu de plus froids en plaine) et les sommets beaucoup plus chauds (inversion) ; la correction de plaine ne s'y applique pas. Méditerranée et Est pas encore étudiés.
+- Montagne : dans les Pyrénées, les fonds de vallée profonds sont PLUS CHAUDS que prévu (au lieu de plus froids en plaine) et les sommets beaucoup plus chauds (inversion) ; la correction de plaine ne s'y applique pas. Méditerranée et grande partie de l'Est pas encore étudiées.
