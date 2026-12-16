@@ -1,6 +1,6 @@
 # Correction heure par heure et effet sur les décisions
 
-Version du 2026-12-10. 337 stations (régions complètes, hors montagne), 151834 nuits d'hiver. Tout est mesuré sur des départements mis de côté. Lancé à la main (horaire.py), aucun appel Open-Meteo.
+Version du 2026-12-16. 775 stations (régions complètes, hors montagne), 349198 nuits d'hiver. Tout est mesuré sur des départements mis de côté. Lancé à la main (horaire.py), aucun appel Open-Meteo.
 
 ## 1. Effet sur les décisions (ressenti du minimum de la nuit, cheval sans couverture)
 
@@ -8,24 +8,26 @@ Stations avec vent mesuré, nuits de vraie pluie mises à part. Une « bande » 
 
 | Type de nuit | Nuits | Ressenti ±90 % brut → corrigé | Écart > demi-bande (1,25 °C) | Écart > bande (2,5 °C) | Prévu ≥ 0, réel < 0 | Prévu < 0, réel ≥ 0 | Prévu entre 0 et 2,5 → réel < 0 | La correction change le côté de 0 | … et a raison |
 |---|---|---|---|---|---|---|---|---|---|
-| claire et calme | 2319 | ±2.17 → ±1.98 | 30.9 → 29.2 % | 6.7 → 4.4 % | 2.0 → 1.7 % | 3.1 → 2.6 % | 25.0 → 21.1 % | 2.5 % | 65.5 % |
-| mi-couverte | 11709 | ±1.81 → ±1.73 | 23.4 → 21.8 % | 3.4 → 3.0 % | 1.9 → 2.0 % | 4.9 → 4.3 % | 11.7 → 12.3 % | 2.0 % | 61.3 % |
-| couverte ou ventée | 40182 | ±1.36 → ±1.34 | 12.2 → 11.9 % | 1.2 → 1.1 % | 1.4 → 1.6 % | 3.3 → 2.9 % | 7.1 → 8.5 % | 1.0 % | 59.1 % |
-| toutes | 54210 | ±1.51 → ±1.47 | 15.4 → 14.7 % | 1.9 → 1.6 % | 1.5 → 1.7 % | 3.7 → 3.2 % | 8.3 → 9.4 % | 1.2 % | 60.4 % |
+| claire et calme | 7574 | ±2.35 → ±2.07 | 35.0 → 30.6 % | 8.4 → 5.3 % | 1.9 → 1.4 % | 2.9 → 2.9 % | 26.7 → 20.4 % | 1.8 % | 64.0 % |
+| mi-couverte | 28208 | ±1.88 → ±1.8 | 24.5 → 23.2 % | 4.0 → 3.3 % | 2.0 → 2.0 % | 4.3 → 4.1 % | 13.4 → 13.2 % | 1.8 % | 58.1 % |
+| couverte ou ventée | 93081 | ±1.47 → ±1.45 | 14.5 → 14.1 % | 1.8 → 1.6 % | 1.6 → 1.9 % | 3.4 → 3.0 % | 7.7 → 9.1 % | 1.1 % | 57.3 % |
+| toutes | 128863 | ±1.63 → ±1.58 | 17.9 → 17.0 % | 2.6 → 2.2 % | 1.7 → 1.9 % | 3.6 → 3.2 % | 9.1 → 10.1 % | 1.3 % | 58.1 % |
+
+La correction déplace la prévision de plus d'une demi-bande : 8.5 % des nuits claires et calmes, 0.5 % des mi-couvertes, 0 % des couvertes ou ventées.
 
 ## 2. Profil horaire de l'écart (mesure − prévision, °C), depuis le coucher du soleil
 
 | Type / terrain | h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 | h9 | h10 | h11 | h12 | h13 | h14 | h15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| claire et calme / creux | -0.2 | -0.6 | -0.8 | -0.9 | -1.0 | -1.1 | -1.1 | -1.1 | -1.1 | -1.1 | -1.1 | -1.1 | -1.0 | -0.8 | -0.8 | -1.1 |
-| claire et calme / hauteur | +0.3 | +0.5 | +0.7 | +0.7 | +0.7 | +0.7 | +0.6 | +0.6 | +0.6 | +0.6 | +0.5 | +0.5 | +0.5 | +0.4 | +0.3 | +0.5 |
-| claire et calme / plat | +0.0 | -0.0 | -0.0 | -0.1 | -0.1 | -0.2 | -0.2 | -0.2 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.4 | -0.1 |
-| couverte ou ventée / creux | -0.1 | -0.0 | -0.0 | +0.0 | +0.0 | +0.0 | +0.1 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.1 | +0.0 |
-| couverte ou ventée / hauteur | +0.0 | +0.1 | +0.2 | +0.2 | +0.2 | +0.2 | +0.2 | +0.2 | +0.2 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.0 |
-| couverte ou ventée / plat | -0.0 | +0.1 | +0.1 | +0.1 | +0.1 | +0.2 | +0.2 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 |
-| mi-couverte / creux | -0.1 | -0.2 | -0.2 | -0.2 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 |
-| mi-couverte / hauteur | +0.2 | +0.3 | +0.4 | +0.4 | +0.4 | +0.5 | +0.5 | +0.4 | +0.4 | +0.4 | +0.4 | +0.4 | +0.4 | +0.3 | +0.3 | +0.3 |
-| mi-couverte / plat | +0.0 | +0.1 | +0.1 | +0.2 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.0 | +0.0 | +0.1 |
+| claire et calme / creux | -0.3 | -0.6 | -0.8 | -0.9 | -1.0 | -1.1 | -1.1 | -1.1 | -1.1 | -1.2 | -1.2 | -1.2 | -1.1 | -0.9 | -0.9 | -0.8 |
+| claire et calme / hauteur | +0.4 | +0.6 | +0.7 | +0.7 | +0.7 | +0.7 | +0.6 | +0.6 | +0.6 | +0.5 | +0.5 | +0.4 | +0.4 | +0.3 | +0.2 | +0.4 |
+| claire et calme / plat | -0.1 | -0.2 | -0.2 | -0.2 | -0.3 | -0.3 | -0.4 | -0.4 | -0.4 | -0.4 | -0.4 | -0.5 | -0.4 | -0.5 | -0.5 | -0.2 |
+| couverte ou ventée / creux | -0.1 | -0.1 | -0.0 | -0.0 | -0.0 | +0.0 | +0.0 | -0.0 | -0.0 | -0.0 | -0.0 | -0.0 | +0.0 | +0.0 | +0.1 | +0.1 |
+| couverte ou ventée / hauteur | +0.1 | +0.2 | +0.2 | +0.2 | +0.3 | +0.3 | +0.3 | +0.2 | +0.2 | +0.2 | +0.2 | +0.2 | +0.2 | +0.2 | +0.2 | +0.2 |
+| couverte ou ventée / plat | -0.1 | +0.0 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.2 |
+| mi-couverte / creux | -0.1 | -0.2 | -0.3 | -0.3 | -0.3 | -0.3 | -0.3 | -0.4 | -0.4 | -0.4 | -0.4 | -0.4 | -0.3 | -0.3 | -0.3 | -0.2 |
+| mi-couverte / hauteur | +0.2 | +0.3 | +0.4 | +0.5 | +0.5 | +0.5 | +0.5 | +0.4 | +0.4 | +0.4 | +0.4 | +0.4 | +0.4 | +0.3 | +0.3 | +0.3 |
+| mi-couverte / plat | -0.1 | -0.0 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.1 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 | -0.0 | +0.1 |
 
 Terrain : creux = relief à 2 km ≤ −10 m, hauteur ≥ +10 m, plat entre les deux.
 
@@ -33,27 +35,27 @@ Terrain : creux = relief à 2 km ≤ −10 m, hauteur ≥ +10 m, plat entre les 
 
 | Variante | claire et calme | mi-couverte | couverte ou ventée | toutes |
 |---|---|---|---|---|
-| sans correction | 1.33 / ±2.2 | 0.991 / ±1.6 | 0.689 / ±1.1 | 0.796 / ±1.3 |
-| même correction à chaque heure, P moyen de la nuit | 1.184 / ±1.93 | 0.962 / ±1.57 | 0.683 / ±1.07 | 0.774 / ±1.25 |
-| même correction à chaque heure, P de l'heure | 1.199 / ±1.95 | 0.994 / ±1.63 | 0.691 / ±1.09 | 0.789 / ±1.27 |
-| correction × facteur(heure), P moyen | 1.15 / ±1.87 | 0.948 / ±1.55 | 0.681 / ±1.07 | 0.767 / ±1.24 |
-| correction × rampe (¼, ½, ¾ puis 1), P moyen | 1.16 / ±1.88 | 0.955 / ±1.56 | 0.682 / ±1.07 | 0.77 / ±1.24 |
-| correction × facteur(heure), P de l'heure | 1.164 / ±1.89 | 0.955 / ±1.56 | 0.683 / ±1.07 | 0.771 / ±1.24 |
+| sans correction | 1.443 / ±2.4 | 1.062 / ±1.7 | 0.766 / ±1.2 | 0.884 / ±1.4 |
+| même correction à chaque heure, P moyen de la nuit | 1.286 / ±2.1 | 1.032 / ±1.69 | 0.759 / ±1.2 | 0.858 / ±1.39 |
+| même correction à chaque heure, P de l'heure | 1.302 / ±2.12 | 1.066 / ±1.75 | 0.768 / ±1.21 | 0.874 / ±1.41 |
+| correction × facteur(heure), P moyen | 1.247 / ±2.03 | 1.017 / ±1.66 | 0.756 / ±1.2 | 0.849 / ±1.38 |
+| correction × rampe (¼, ½, ¾ puis 1), P moyen | 1.26 / ±2.06 | 1.025 / ±1.68 | 0.758 / ±1.2 | 0.854 / ±1.38 |
+| correction × facteur(heure), P de l'heure | 1.261 / ±2.05 | 1.025 / ±1.68 | 0.759 / ±1.2 | 0.854 / ±1.38 |
 
-Facteur par heure depuis le coucher (toutes nuits, P de l'heure) : h0 0.26, h1 0.42, h2 0.50, h3 0.55, h4 0.58, h5 0.58, h6 0.61, h7 0.60, h8 0.60, h9 0.61, h10 0.62, h11 0.61, h12 0.60, h13 0.50, h14 0.52, h15 0.39.
+Facteur par heure depuis le coucher (toutes nuits, P de l'heure) : h0 0.29, h1 0.43, h2 0.50, h3 0.55, h4 0.57, h5 0.58, h6 0.61, h7 0.61, h8 0.61, h9 0.62, h10 0.65, h11 0.64, h12 0.61, h13 0.52, h14 0.53, h15 0.35.
 
-Facteur par heure depuis le coucher (P moyen) : h0 0.26, h1 0.51, h2 0.63, h3 0.70, h4 0.74, h5 0.78, h6 0.81, h7 0.81, h8 0.80, h9 0.78, h10 0.77, h11 0.75, h12 0.70, h13 0.59, h14 0.60, h15 0.42.
+Facteur par heure depuis le coucher (P moyen) : h0 0.30, h1 0.52, h2 0.61, h3 0.68, h4 0.72, h5 0.75, h6 0.78, h7 0.78, h8 0.78, h9 0.78, h10 0.78, h11 0.76, h12 0.71, h13 0.59, h14 0.60, h15 0.37.
 
 ## 3. Erreur sur le minimum de la nuit (±90 %, °C) quand la correction est appliquée heure par heure
 
 | Variante | claire et calme | mi-couverte | couverte ou ventée | toutes |
 |---|---|---|---|---|
-| sans correction | ±2.2 | ±1.7 | ±1.2 | ±1.4 |
-| même correction, P moyen | ±1.77 | ±1.56 | ±1.17 | ±1.31 |
-| même correction, P de l'heure | ±1.81 | ±1.62 | ±1.19 | ±1.34 |
-| × facteur(heure), P moyen | ±1.79 | ±1.57 | ±1.18 | ±1.31 |
-| × facteur(heure), P de l'heure | ±1.82 | ±1.59 | ±1.18 | ±1.33 |
-| × rampe, P moyen | ±1.78 | ±1.56 | ±1.17 | ±1.3 |
+| sans correction | ±2.4 | ±1.8 | ±1.3 | ±1.5 |
+| même correction, P moyen | ±1.91 | ±1.65 | ±1.28 | ±1.42 |
+| même correction, P de l'heure | ±1.94 | ±1.71 | ±1.31 | ±1.46 |
+| × facteur(heure), P moyen | ±1.94 | ±1.66 | ±1.29 | ±1.43 |
+| × facteur(heure), P de l'heure | ±1.97 | ±1.69 | ±1.3 | ±1.45 |
+| × rampe, P moyen | ±1.91 | ±1.65 | ±1.28 | ±1.42 |
 
 ## 4. Matin (heures après le lever du soleil)
 
@@ -61,31 +63,31 @@ Facteur par heure depuis le coucher (P moyen) : h0 0.26, h1 0.51, h2 0.63, h3 0.
 
 | Nuit précédente / terrain | +1 h | +2 h | +3 h | +4 h |
 |---|---|---|---|---|
-| claire et calme / creux | -0.85 | -0.31 | +0.22 | +0.47 |
-| claire et calme / plat | -0.12 | +0.30 | +0.43 | +0.44 |
-| claire et calme / hauteur | +0.56 | +0.71 | +0.58 | +0.49 |
-| mi-couverte / creux | -0.22 | +0.06 | +0.30 | +0.42 |
-| mi-couverte / plat | +0.16 | +0.35 | +0.39 | +0.39 |
-| mi-couverte / hauteur | +0.44 | +0.47 | +0.41 | +0.37 |
-| couverte ou ventée / creux | +0.04 | +0.10 | +0.19 | +0.25 |
-| couverte ou ventée / plat | +0.11 | +0.15 | +0.18 | +0.20 |
-| couverte ou ventée / hauteur | +0.15 | +0.16 | +0.16 | +0.17 |
+| claire et calme / creux | -1.00 | -0.42 | +0.11 | +0.39 |
+| claire et calme / plat | -0.26 | +0.22 | +0.38 | +0.42 |
+| claire et calme / hauteur | +0.53 | +0.69 | +0.57 | +0.48 |
+| mi-couverte / creux | -0.28 | -0.00 | +0.24 | +0.36 |
+| mi-couverte / plat | +0.12 | +0.32 | +0.38 | +0.37 |
+| mi-couverte / hauteur | +0.45 | +0.49 | +0.42 | +0.35 |
+| couverte ou ventée / creux | +0.01 | +0.08 | +0.16 | +0.21 |
+| couverte ou ventée / plat | +0.10 | +0.15 | +0.17 | +0.18 |
+| couverte ou ventée / hauteur | +0.21 | +0.20 | +0.18 | +0.16 |
 
-Part de la correction de nuit qui reste (facteur, toutes nuits) : +1 h 0.64, +2 h 0.31, +3 h -0.03, +4 h -0.22.
+Part de la correction de nuit qui reste (facteur, toutes nuits) : +1 h 0.66, +2 h 0.31, +3 h -0.03, +4 h -0.22.
 
 Erreur ±90 % (°C) par heure après le lever :
 
 | Variante | Type | +1 h | +2 h | +3 h | +4 h |
 |---|---|---|---|---|---|
-| sans correction | claire et calme | ±2.2 | ±2.0 | ±1.8 | ±1.7 |
-| sans correction | mi-couverte | ±1.7 | ±1.5 | ±1.4 | ±1.5 |
-| sans correction | couverte ou ventée | ±1.1 | ±1.0 | ±1.0 | ±1.1 |
-| sans correction | toutes | ±1.3 | ±1.2 | ±1.1 | ±1.2 |
-| correction de nuit gardée en entier | claire et calme | ±2.02 | ±2.13 | ±2.36 | ±2.53 |
-| correction de nuit gardée en entier | mi-couverte | ±1.65 | ±1.61 | ±1.65 | ±1.76 |
-| correction de nuit gardée en entier | couverte ou ventée | ±1.07 | ±0.98 | ±0.99 | ±1.09 |
-| correction de nuit gardée en entier | toutes | ±1.28 | ±1.21 | ±1.23 | ±1.33 |
-| correction × facteur(heure après le lever) | claire et calme | ±1.99 | ±1.89 | ±1.78 | ±1.72 |
-| correction × facteur(heure après le lever) | mi-couverte | ±1.63 | ±1.52 | ±1.43 | ±1.5 |
-| correction × facteur(heure après le lever) | couverte ou ventée | ±1.06 | ±0.96 | ±1.0 | ±1.07 |
-| correction × facteur(heure après le lever) | toutes | ±1.26 | ±1.15 | ±1.1 | ±1.19 |
+| sans correction | claire et calme | ±2.4 | ±2.0 | ±1.8 | ±1.8 |
+| sans correction | mi-couverte | ±1.8 | ±1.6 | ±1.5 | ±1.5 |
+| sans correction | couverte ou ventée | ±1.2 | ±1.0 | ±1.0 | ±1.1 |
+| sans correction | toutes | ±1.4 | ±1.3 | ±1.2 | ±1.3 |
+| correction de nuit gardée en entier | claire et calme | ±2.15 | ±2.24 | ±2.49 | ±2.69 |
+| correction de nuit gardée en entier | mi-couverte | ±1.73 | ±1.69 | ±1.75 | ±1.85 |
+| correction de nuit gardée en entier | couverte ou ventée | ±1.17 | ±1.06 | ±1.06 | ±1.17 |
+| correction de nuit gardée en entier | toutes | ±1.4 | ±1.33 | ±1.34 | ±1.45 |
+| correction × facteur(heure après le lever) | claire et calme | ±2.1 | ±1.96 | ±1.8 | ±1.75 |
+| correction × facteur(heure après le lever) | mi-couverte | ±1.71 | ±1.58 | ±1.5 | ±1.53 |
+| correction × facteur(heure après le lever) | couverte ou ventée | ±1.16 | ±1.04 | ±1.0 | ±1.12 |
+| correction × facteur(heure après le lever) | toutes | ±1.38 | ±1.25 | ±1.2 | ±1.25 |
