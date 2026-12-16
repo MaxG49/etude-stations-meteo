@@ -2,6 +2,39 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 16 décembre 2026 (mercredi, point lancé à la main) : l'Est entre, la correction heure par heure tient sur 775 stations
+
+**Calcul de nuit** : lancements des 14 et 15 passés (dépôts à 16 h 01 et 14 h 00 UTC, toujours très en retard sur l'heure prévue). Celui du 16 n'est pas encore déposé au moment du point. Journal d'exécution toujours pas vu : impossible de dire si le garde-temps coupe des étapes ; les résultats (analyse, correction, terrain) avancent pourtant chaque nuit.
+
+**Avancement** : 1 344 stations avec au moins un hiver complet (983 le 14). Régions complètes (3 hivers) : Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine, Hauts-de-France, Île-de-France, Grand Est. Bourgogne-Franche-Comté presque complète (139 stations). Auvergne-Rhône-Alpes (361 stations) a son premier hiver ; zone.txt l'a ajoutée tout seul. Reste : 2 hivers de l'Auvergne-Rhône-Alpes, puis Occitanie, Provence-Alpes-Côte d'Azur, Corse.
+Collecte 84 % (1 344 / ~1 600, même méthode). Calculs 72 % (effet sur les décisions, profil horaire, P moyen/horaire et matin refaits sur 8 régions et confirmés ; manquent : correction de jour, montagne, Méditerranée, effet de zone, ressenti refait). Objectif global 33 % (correction et décisions validées sur 775 stations de plaine, ~48 % de la métropole, hors montagne et Méditerranée).
+
+**Chiffres clés** :
+- Moteur de correction (15 décembre) : 775 stations, 349 198 nuits, 8 régions. Claire et calme ±2.4 → ±1.91 °C (département ou région de côté identiques), mi-couverte ±1.8 → ±1.65, couverte ±1.3 → ±1.28, toutes ±1.5 → ±1.42. Le Grand Est et l'Île-de-France ne dégradent pas le gain → correction **confirmée sur l'Ouest, le Nord et l'Est de plaine**. haut1km×P : −1.68 (−1.79 le 13) : se stabilise. 80 stations de montagne écartées.
+- Effet sur les décisions (horaire.py, 775 stations, ressenti sans couverture, 128 863 nuits hors vraie pluie) : claire et calme ±2.35 → ±2.07 °C ; erreur > demi-bande 35 → 31 % ; > bande 8.4 → 5.3 % ; « prévu entre 0 et 2,5, réel sous 0 » 27 → 20 % ; la correction déplace la prévision de plus d'une demi-bande 8.5 % des nuits claires ; change le côté de 0 1.8 % des nuits, avec raison 64 %. Mi-couverte : petit gain. Couverte ou ventée : aucun gain et léger défaut (« juste au-dessus de 0, réel dessous » 7.7 → 9.1 %).
+- Heure par heure : P moyen meilleur que P horaire (confirmé) ; montée ¼ ½ ¾ 1 ≈ facteur libre (1.26 contre 1.25 d'écart type horaire, claire et calme) ; matin 0.66 / 0.31 / 0 appris (règle 0.6 / 0.3 / 0 confirmée). → **confirmée sur l'Ouest, le Nord et l'Est de plaine**.
+- Analyse générale (1 344 stations, montagne comprise) : brut ±2.8 / 2.1 / 1.5 / 1.8 °C. Relief + haut1km + forêt (765 stations) : 1.05 → 0.75 (−29 %).
+
+**Contradictions** : départements hors marge 6 sur 48 (claire et calme) et 7 sur 48 (mi-couverte), ≈ 2 attendus. Toujours 87 (−0.71) et 56 plus froids ; 36, 17, 72, 62 plus chauds ; nouveaux : 68 (+0.37) et 08 (+0.25) plus chauds par nuit mi-couverte. Effet de zone : piste qui se renforce. Stations les moins bien expliquées : St-Privat (−3.2), St-Germain-les-Belles (−2.4), Mourmelon (−2.4, plaine de Champagne, nouvelle), Bugeat (−2.1) ; montagne basque (Larrau, Iraty, Soum Couy) plus chaude.
+
+**Changements faits** :
+- horaire.py lancé par l'agent sur 775 stations. Le script tel quel dépasse la mémoire de l'espace de calcul (~6 Go) ; lancé via une copie hors dépôt qui lit les fichiers en float32, ne garde qu'une copie des données et libère les tableaux inutiles avant la section « décisions ». Calcul identique (aucune formule changée). horaire.md déposé (horaire.json non déposé).
+- fiabilite.md : sections « correction validée » (775 stations) et « heure par heure et décisions » refaites.
+- correction.py / correction.json NON modifiés : les facteurs horaires recopiés (version 2026-12-10) restent valables tels quels (confirmés le 16 décembre). Seule la date de version dans APPLICATION_HORAIRE pourrait être passée à 2026-12-16 lors d'une prochaine modification.
+Aucun appel Open-Meteo ; nuit.py, zone.txt et .github non touchés.
+
+**Pour une intégration dans une app** (sans changement de fond, confirmé sur 775 stations) : coefficients = version datée la plus récente de correction.json ; P avec nuages et vent MOYENS de la nuit prévue ; correction × ¼, ½, ¾ les 3 premières heures après le coucher, puis entière ; × 0,6 la 1re heure après le lever, × 0,3 la 2e, rien ensuite ; rien hors domaine (altitude > 600 m ou relief à 2 km au-delà de ±80 m). Proposition nouvelle à chiffrer : ne rien corriger les nuits couvertes ou ventées.
+
+**Décisions en attente (propriétaire)** : activer ou non la correction (gain net seulement par nuit claire et calme : 1 nuit claire sur 12 déplacée de plus d'une demi-bande) ; fournir le journal d'exécution d'un lancement récent (heures de dépôt toujours tardives).
+
+**À vérifier au prochain point** :
+- Chiffrer « pas de correction par nuit couverte ou ventée » (horaire.py, petite option) : le défaut 7.7 → 9.1 % disparaît-il sans perdre ailleurs ?
+- Bourgogne-Franche-Comté complète → 9 régions ; puis Auvergne-Rhône-Alpes : premier test montagne (altitude, vallée non bornée, à part de la plaine).
+- Correction de jour (prochain calcul approfondi de la liste).
+- Effet de zone : 87, 56 contre 36, 17, 68 ; test constante par zone, région de côté.
+- Mourmelon (−2.4) : pourquoi ?
+- Relancer horaire.py demande la copie allégée (mémoire) : envisager d'alléger horaire.py lui-même (lecture en float32, une seule lecture des données).
+
 ## 14 décembre 2026 (lundi) : la collecte a bondi, la correction tient sur 6 régions
 
 **Calcul de nuit** : lancements des 10, 11, 12 et 13 passés (commits 14 h 49, 15 h 06, 16 h 01, 16 h 09 UTC). Celui du 14 (10 h 43 UTC) n'a pas encore eu lieu au moment du point. Les dépôts arrivent de plus en plus tard (5 h 25 après l'heure prévue le 13, pour une limite de 270 min) : soit GitHub retarde le départ, soit le garde-temps coupe des étapes. Impossible de trancher sans le journal d'exécution. ecarts.md = « Calcul incomplet » : normal quand le budget de la nuit est atteint.
