@@ -45,7 +45,7 @@ TYPES = ["claire et calme", "mi-couverte", "couverte ou ventée"]
 # Application heure par heure (mesurée le 10 décembre 2026 par horaire.py, départements de côté ; à refaire à la main
 # avec horaire.py quand les données augmentent, puis recopier ici) :
 APPLICATION_HORAIRE = {
-    "version": "2026-12-10",
+    "version": "2026-12-17",
     "source": "resultats/horaire.md (horaire.py, lancé à la main)",
     "potentiel": "P calculé avec les nuages et le vent MOYENS des heures de nuit prévues (pas ceux de chaque heure : moins bon)",
     "facteur_heure_depuis_coucher": {"0": 0.25, "1": 0.5, "2": 0.75, "3+": 1.0},
@@ -53,6 +53,9 @@ APPLICATION_HORAIRE = {
     "facteur_heure_apres_lever": {"1": 0.6, "2": 0.3, "3+": 0.0},
     "heure_apres_lever_1": "première heure avec soleil (is_day = 1) après la nuit",
     "regle": "correction de l'heure = facteur(heure) × correction de la nuit ; rien en journée au-delà de 2 h après le lever",
+    "nuit_couverte_ou_ventee": "aucune correction si nuages moyens prévus de la nuit >= 70 % ou vent moyen prévu >= 20 km/h "
+                               "(mesuré le 17 décembre 2026 sur 844 stations : la correction n'y apporte rien et fait rater "
+                               "un peu plus de nuits froides, 1,7 -> 1,9 %)",
 }
 R = A.R
 

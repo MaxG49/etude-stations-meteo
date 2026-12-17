@@ -1,6 +1,6 @@
 # Fiabilité de la prévision — minimum de la nuit, en hiver
 
-Mis à jour le 16 décembre 2026. Premier tableau : 983 stations (état du 13 décembre ; le 15 décembre, analyse.md compte 1 344 stations avec au moins un hiver complet et donne ±2,8 / 2,1 / 1,5 / 1,8 °C brut, Auvergne-Rhône-Alpes et ses montagnes comprises). Correction validée sur 775 stations (8 régions complètes, état du 15 décembre). Section « heure par heure et décisions » refaite le 16 décembre sur ces 775 stations. La section « ressenti » date du 8 décembre (212 stations).
+Mis à jour le 17 décembre 2026 (correction sur 9 régions, 844 stations ; option « pas de correction par nuit couverte ou ventée » chiffrée). Avant : Premier tableau : 983 stations (état du 13 décembre ; le 15 décembre, analyse.md compte 1 344 stations avec au moins un hiver complet et donne ±2,8 / 2,1 / 1,5 / 1,8 °C brut, Auvergne-Rhône-Alpes et ses montagnes comprises). Correction validée sur 775 stations (8 régions complètes, état du 15 décembre). Section « heure par heure et décisions » refaite le 16 décembre sur ces 775 stations. La section « ressenti » date du 8 décembre (212 stations).
 
 « ±x °C » veut dire : 9 fois sur 10, la vraie température minimale tombe à moins de x °C de la prévision.
 
@@ -18,6 +18,8 @@ Comment l'estimé est obtenu : erreur qui change d'un jour à l'autre (écart ty
 Le brut s'élargit à mesure que des régions plus variées arrivent (±2.2 °C sur l'Ouest seul, ±2.4 avec la Nouvelle-Aquitaine, ±2.6 avec toutes les stations reçues, montagne comprise). La correction par le terrain retire toujours un peu plus d'un quart de l'erreur propre au lieu (28 % par nuit claire et calme, 29 % par nuit mi-couverte) ; l'erreur qui change d'un jour à l'autre (≈ 1,0 °C d'écart type) reste la plus grosse et ne se corrige pas par le terrain.
 
 ## Correction validée (moteur resultats/correction.md, état du 15 décembre 2026)
+
+**Mise à jour du 16 décembre (correction.md)** : 9 régions (Bourgogne-Franche-Comté ajoutée), 844 stations, 380 310 nuits : claire et calme ±2.4 → ±1.94 °C, mi-couverte ±1.9 → ±1.67, couverte ou ventée ±1.3 → ±1.3, toutes ±1.6 → ±1.44 (département ou région de côté identiques). Cuvette × nuit claire −1,67 : stable. Le tableau ci-dessous (8 régions) reste représentatif à 0,05 °C près.
 
 Apprise et vérifiée sur les 8 régions dont tous les hivers sont reçus (Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Île-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire : 775 stations, 349 198 nuits), en mettant de côté chaque département puis chaque région entière. Montagne exclue (80 stations : altitude > 600 m ou relief à 2 km au-delà de ±80 m). Tout est mesuré, rien n'est estimé :
 
@@ -67,6 +69,16 @@ Ce que ça veut dire (mesuré) :
 - Même corrigée, l'erreur sur le ressenti par nuit claire et calme (±2,1 °C) reste proche de la largeur de la bande (2,5 °C) : 3 nuits claires sur 10, le ressenti réel tombe à plus d'une demi-bande de la prévision.
 - Par nuit claire et calme, la correction compte vraiment : elle déplace la prévision de plus d'une demi-bande 1 nuit sur 12 (lieux en cuvette ou sur une hauteur), réduit les grosses erreurs de plus d'un tiers (8,4 → 5,3 %) et les nuits « prévues juste au-dessus de 0, réellement en dessous » de 27 à 20 %. Résultat plus net qu'avec 337 stations (le 10 décembre : 6,7 → 4,4 % et 25 → 21 %).
 - Par nuit mi-couverte : petit gain. Par nuit couverte ou ventée : aucun gain, et un léger défaut (« juste au-dessus de 0, réellement en dessous » 7,7 → 9,1 %) : la constante de la formule réchauffe un peu ces nuits. Piste simple : ne rien corriger les nuits couvertes ou ventées (nuages moyens ≥ 70 % ou vent moyen ≥ 20 km/h). À chiffrer.
+
+**Chiffré le 17 décembre (844 stations, 9 régions ; ressenti : 328 stations qui mesurent le vent, 138 151 nuits hors vraie pluie ; départements de côté)** — option « ne rien corriger les nuits couvertes ou ventées » (type de nuit décidé avec les nuages et le vent PRÉVUS, donc utilisable par une app) :
+
+| Nuits couvertes ou ventées (99 571) | Ressenti ±90 % | > demi-bande | > bande | Prévu ≥ 0, réel < 0 | Prévu < 0, réel ≥ 0 | Prévu entre 0 et 2,5, réel < 0 |
+|---|---|---|---|---|---|---|
+| brute (= option « rien ») | ±1.49 °C | 14,9 % | 1,8 % | 1,7 % | 3,5 % | 7,8 % |
+| corrigée (montée ¼ ½ ¾ 1) | ±1.47 °C | 14,4 % | 1,7 % | 1,9 % | 3,1 % | 9,3 % |
+
+Sur toutes les nuits : corrigée partout ±1.60 °C, « prévu ≥ 0, réel < 0 » 1,9 % ; sans correction par nuit couverte ou ventée ±1.62 °C, 1,7 % (comme la brute) ; brute ±1.65 °C. Les nuits claires et mi-couvertes ne changent pas (claire et calme ±2.38 → ±2.11, grosses erreurs 8,7 → 5,6 %, « juste au-dessus de 0, réel dessous » 27 → 20 %).
+Ce que ça veut dire (mesuré) : par nuit couverte ou ventée la correction ne fait que décaler un peu vers le chaud (+0,15 °C de constante). Le gain sur l'erreur est négligeable (0,02 °C) et elle fait rater un peu plus de nuits froides (1,7 → 1,9 % ; 7,8 → 9,3 % parmi les nuits prévues juste au-dessus de 0). Ne pas corriger ces nuits supprime ce défaut sans rien perdre ailleurs : **option recommandée, confirmée sur 9 régions de plaine**. Corriger seulement les nuits claires et calmes (pas les mi-couvertes) perd le petit gain des nuits mi-couvertes (±1.82 → ±1.90) : à ne pas retenir.
 
 Façon d'appliquer la correction heure par heure (température, erreur sur des départements mis de côté) — résultats du 10 décembre confirmés sur 2,3 fois plus de stations :
 - P avec les nuages et le vent MOYENS de la nuit prévue : meilleur que P de chaque heure, sur l'erreur horaire (claire et calme : écart type 1,29 contre 1,30 ; mi-couverte 1,03 contre 1,07, pire que sans correction) comme sur le minimum (±1,91 contre ±1,94).
