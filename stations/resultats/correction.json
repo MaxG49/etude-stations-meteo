@@ -1,17 +1,17 @@
 {
- "version": "2026-12-16",
+ "version": "2026-12-17",
  "quoi": "correction à ajouter au minimum de la nuit prévu (°C), modèle Météo-France combiné d'Open-Meteo, hiver",
  "formule": "correction = constante + P·coef(P) + Σ facteur × (coef(facteur) + P·coef(facteur×P))",
  "potentiel": "P = (1 − nuages moyens de la nuit / 100) × max(0, 1 − vent moyen de la nuit / 20 km/h)",
  "coefficients": {
-  "constante": 0.1469,
-  "P": -0.05827,
-  "relief": 0.00478,
-  "relief×P": 0.02926,
-  "haut1km": -0.14909,
-  "haut1km×P": -1.67311,
-  "foret": -0.00406,
-  "foret×P": -0.01064
+  "constante": 0.16052,
+  "P": -0.06284,
+  "relief": 0.00467,
+  "relief×P": 0.02867,
+  "haut1km": -0.17396,
+  "haut1km×P": -1.66817,
+  "foret": -0.00391,
+  "foret×P": -0.01046
  },
  "facteurs": {
   "relief": {
@@ -95,6 +95,8 @@
    "64",
    "67",
    "68",
+   "70",
+   "71",
    "72",
    "75",
    "76",
@@ -106,14 +108,16 @@
    "86",
    "87",
    "88",
+   "89",
+   "90",
    "91",
    "92",
    "93",
    "94",
    "95"
   ],
-  "stations": 844,
-  "nuits": 380310,
+  "stations": 902,
+  "nuits": 406464,
   "plages_facteurs_1_99": {
    "relief": [
     -40.0,
@@ -125,7 +129,7 @@
    ],
    "foret": [
     0.0,
-    77.2
+    76.2
    ]
   },
   "alti_max": 600,
@@ -135,36 +139,36 @@
  },
  "fiabilite_9_sur_10": {
   "claire et calme": {
-   "nuits": 23380,
+   "nuits": 25431,
    "brute": 2.4,
-   "corrigee_departement_de_cote": 1.94,
-   "corrigee_region_de_cote": 1.94,
-   "plancher_etalonnage": 1.48
-  },
-  "mi-couverte": {
-   "nuits": 78015,
-   "brute": 1.9,
-   "corrigee_departement_de_cote": 1.67,
-   "corrigee_region_de_cote": 1.67,
+   "corrigee_departement_de_cote": 1.93,
+   "corrigee_region_de_cote": 1.93,
    "plancher_etalonnage": 1.49
   },
+  "mi-couverte": {
+   "nuits": 83182,
+   "brute": 1.9,
+   "corrigee_departement_de_cote": 1.68,
+   "corrigee_region_de_cote": 1.68,
+   "plancher_etalonnage": 1.5
+  },
   "couverte ou ventée": {
-   "nuits": 278915,
-   "brute": 1.3,
-   "corrigee_departement_de_cote": 1.3,
-   "corrigee_region_de_cote": 1.3,
-   "plancher_etalonnage": 1.23
+   "nuits": 297851,
+   "brute": 1.4,
+   "corrigee_departement_de_cote": 1.31,
+   "corrigee_region_de_cote": 1.31,
+   "plancher_etalonnage": 1.25
   },
   "toutes": {
-   "nuits": 380310,
+   "nuits": 406464,
    "brute": 1.6,
-   "corrigee_departement_de_cote": 1.44,
-   "corrigee_region_de_cote": 1.44,
-   "plancher_etalonnage": 1.31
+   "corrigee_departement_de_cote": 1.45,
+   "corrigee_region_de_cote": 1.45,
+   "plancher_etalonnage": 1.32
   }
  },
  "application_horaire": {
-  "version": "2026-12-10",
+  "version": "2026-12-17",
   "source": "resultats/horaire.md (horaire.py, lancé à la main)",
   "potentiel": "P calculé avec les nuages et le vent MOYENS des heures de nuit prévues (pas ceux de chaque heure : moins bon)",
   "facteur_heure_depuis_coucher": {
@@ -180,6 +184,7 @@
    "3+": 0.0
   },
   "heure_apres_lever_1": "première heure avec soleil (is_day = 1) après la nuit",
-  "regle": "correction de l'heure = facteur(heure) × correction de la nuit ; rien en journée au-delà de 2 h après le lever"
+  "regle": "correction de l'heure = facteur(heure) × correction de la nuit ; rien en journée au-delà de 2 h après le lever",
+  "nuit_couverte_ou_ventee": "aucune correction si nuages moyens prévus de la nuit >= 70 % ou vent moyen prévu >= 20 km/h (mesuré le 17 décembre 2026 sur 844 stations : la correction n'y apporte rien et fait rater un peu plus de nuits froides, 1,7 -> 1,9 %)"
  }
 }

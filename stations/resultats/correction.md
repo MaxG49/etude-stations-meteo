@@ -1,6 +1,6 @@
 # Correction du minimum de la nuit — état du moteur
 
-Version du 2026-12-16. Apprise sur **844 stations** dont tous les hivers sont reçus (Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire, Île-de-France), 380310 nuits d'hiver. Refaite à chaque calcul de nuit.
+Version du 2026-12-17. Apprise sur **902 stations** dont tous les hivers sont reçus (Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire, Île-de-France), 406464 nuits d'hiver. Refaite à chaque calcul de nuit.
 
 ## Formule
 
@@ -15,29 +15,29 @@ correction = constante + coef(P) × P + Σ facteur × (coef(facteur) + coef(fact
 
 | Terme | Coefficient |
 |---|---|
-| constante | +0.1469 |
-| P | -0.0583 |
-| relief | +0.0048 |
-| relief×P | +0.0293 |
-| haut1km | -0.1491 |
-| haut1km×P | -1.6731 |
-| foret | -0.0041 |
-| foret×P | -0.0106 |
+| constante | +0.1605 |
+| P | -0.0628 |
+| relief | +0.0047 |
+| relief×P | +0.0287 |
+| haut1km | -0.1740 |
+| haut1km×P | -1.6682 |
+| foret | -0.0039 |
+| foret×P | -0.0105 |
 
 ## Fiabilité (9 fois sur 10, le vrai minimum tombe à moins de… ; mesuré sur des stations mises de côté)
 
 | Type de nuit | Nuits | Prévision brute | Corrigée (département de côté) | Corrigée (région de côté) | Au mieux avec un étalonnage sur place |
 |---|---|---|---|---|---|
-| claire et calme | 23380 | ±2.4 °C | ±1.94 °C | ±1.94 °C | ±1.48 °C |
-| mi-couverte | 78015 | ±1.9 °C | ±1.67 °C | ±1.67 °C | ±1.49 °C |
-| couverte ou ventée | 278915 | ±1.3 °C | ±1.3 °C | ±1.3 °C | ±1.23 °C |
-| toutes | 380310 | ±1.6 °C | ±1.44 °C | ±1.44 °C | ±1.31 °C |
+| claire et calme | 25431 | ±2.4 °C | ±1.93 °C | ±1.93 °C | ±1.49 °C |
+| mi-couverte | 83182 | ±1.9 °C | ±1.68 °C | ±1.68 °C | ±1.5 °C |
+| couverte ou ventée | 297851 | ±1.4 °C | ±1.31 °C | ±1.31 °C | ±1.25 °C |
+| toutes | 406464 | ±1.6 °C | ±1.45 °C | ±1.45 °C | ±1.32 °C |
 
 ## Domaine de validité
 
 - Régions d'apprentissage : Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire, Île-de-France ; hiver seulement.
 - Lieux exclus (« hors domaine ») : altitude > 600 m ou relief à 2 km au-delà de ±80 m (81 station(s) écartée(s)) : en montagne la correction de plaine se trompe de sens.
-- Plages des facteurs rencontrées (1 % – 99 %) : relief -40.0 à 40.0 ; haut1km 0.0 à 0.94 ; foret 0.0 à 77.2.
+- Plages des facteurs rencontrées (1 % – 99 %) : relief -40.0 à 40.0 ; haut1km 0.0 à 0.94 ; foret 0.0 à 76.2.
 - Hors de ces plages, ou dans une région pas encore étudiée, la correction est une extrapolation.
 
 ## Prudence
