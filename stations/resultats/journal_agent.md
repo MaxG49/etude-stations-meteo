@@ -2,6 +2,36 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 17 décembre 2026 (jeudi) : 9 régions, ne pas corriger les nuits couvertes ou ventées
+
+**Calcul de nuit** : lancement du 16 passé (dépôt à 12 h 40 UTC, toujours très en retard). Celui du 17 n'est pas encore déposé au moment du point (6 h 12 UTC), comme les jours précédents : pas un oubli. inventaire.yml contient bien « schedule ». Journal d'exécution toujours pas vu. ecarts.md = « Calcul incomplet » (budget de la nuit atteint : normal).
+
+**Avancement** : 1 344 stations avec au moins un hiver complet (inchangé : la nuit du 16 a avancé le 2e hiver de l'Auvergne-Rhône-Alpes, sans nouvelle station). Régions complètes : Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine, Hauts-de-France, Île-de-France, Grand Est, **Bourgogne-Franche-Comté** (nouvelle). En cours : Auvergne-Rhône-Alpes (2 hivers sur 3 restent à finir). Reste : Occitanie, Provence-Alpes-Côte d'Azur, Corse.
+Collecte 84 % (1 344 / ~1 600, même méthode). Calculs 73 % (option « nuits couvertes » chiffrée ; correction confirmée sur 9 régions ; manquent : correction de jour, montagne, Méditerranée, effet de zone, ressenti refait). Objectif global 35 % (correction et décisions validées sur 844 stations de plaine, ~53 % de la métropole, hors montagne et Méditerranée).
+
+**Chiffres clés** :
+- Moteur de correction (16 décembre) : 844 stations, 380 310 nuits, 9 régions. Claire et calme ±2.4 → ±1.94 °C (département ou région de côté identiques), mi-couverte ±1.9 → ±1.67, couverte ou ventée ±1.3 → ±1.3, toutes ±1.6 → ±1.44. Cuvette × nuit claire −1.67 (−1.68 le 15) : stable. 81 stations de montagne écartées. La Bourgogne-Franche-Comté ne dégrade pas le gain → **confirmée sur l'Ouest, le Nord, l'Est et la Bourgogne-Franche-Comté (plaine)**.
+- Option « pas de correction par nuit couverte ou ventée » (844 stations, ressenti sur 328 stations avec vent mesuré, 138 151 nuits, départements de côté). Nuits couvertes ou ventées : brute ±1.49, corrigée ±1.47 °C ; « prévu ≥ 0, réel < 0 » 1.7 % brut → 1.9 % corrigé ; « prévu entre 0 et 2,5, réel < 0 » 7.8 → 9.3 %. Toutes nuits : corrigée partout ±1.60, sans correction des nuits couvertes ±1.62, brute ±1.65. → ne pas corriger ces nuits supprime le défaut pour un coût négligeable : **option recommandée, confirmée sur 9 régions**. Corriger seulement les nuits claires et calmes : à rejeter (perd le petit gain mi-couvert, ±1.82 → ±1.90).
+- Effet sur les décisions par nuit claire et calme (844 stations) : ±2.38 → ±2.11 °C ; erreur > bande 8.7 → 5.6 % ; « juste au-dessus de 0, réel dessous » 27 → 20 % (comme le 16 sur 775 stations).
+
+**Changements faits** :
+- Calcul de l'option via une copie allégée hors dépôt de la section « décisions » de horaire.py (lecture en float32, régions incomplètes non lues, une seule lecture des données) : tient en mémoire. Formules identiques à horaire.py ; ajoute seulement deux variantes (« rien par nuit couverte ou ventée », « nuits claires seulement »). horaire.md non refait.
+- correction.py : APPLICATION_HORAIRE passe en version 2026-12-17 et gagne une clé « nuit_couverte_ou_ventee » (aucune correction si nuages moyens prévus ≥ 70 % ou vent moyen prévu ≥ 20 km/h). Donnée seulement, aucun calcul changé ; recopiée dans correction.json au prochain calcul de nuit. Import vérifié.
+- fiabilite.md : mise à jour 9 régions + tableau de l'option.
+Aucun appel Open-Meteo ; nuit.py, zone.txt et .github non touchés.
+
+**Pour une intégration dans une app** : coefficients = version datée la plus récente de correction.json ; P avec nuages et vent MOYENS de la nuit prévue ; correction × ¼, ½, ¾ les 3 premières heures après le coucher, puis entière ; × 0,6 la 1re heure après le lever, × 0,3 la 2e, rien ensuite ; rien hors domaine (altitude > 600 m ou relief à 2 km au-delà de ±80 m) ; **nouveau : rien les nuits couvertes ou ventées (nuages moyens prévus ≥ 70 % ou vent moyen prévu ≥ 20 km/h)**.
+
+**Décisions en attente (propriétaire)** : activer ou non la correction (avec la règle « rien par nuit couverte ou ventée », elle n'a plus d'effet négatif mesuré ; gain net par nuit claire et calme) ; fournir le journal d'exécution d'un lancement récent.
+
+**À vérifier au prochain point** :
+- correction.json du 17 ou 18 contient-il bien « nuit_couverte_ou_ventee » dans application_horaire ?
+- Correction de jour (prochain calcul approfondi de la liste).
+- Auvergne-Rhône-Alpes complète ? → premier test montagne (à part de la plaine).
+- Effet de zone : 87, 56 contre 36, 17, 68 ; test constante par zone, région de côté.
+- Mourmelon (−2.4) : pourquoi ?
+- Alléger horaire.py lui-même (float32, régions complètes seulement) pour qu'il tienne en mémoire sans copie.
+
 ## 16 décembre 2026 (mercredi, point lancé à la main) : l'Est entre, la correction heure par heure tient sur 775 stations
 
 **Calcul de nuit** : lancements des 14 et 15 passés (dépôts à 16 h 01 et 14 h 00 UTC, toujours très en retard sur l'heure prévue). Celui du 16 n'est pas encore déposé au moment du point. Journal d'exécution toujours pas vu : impossible de dire si le garde-temps coupe des étapes ; les résultats (analyse, correction, terrain) avancent pourtant chaque nuit.
