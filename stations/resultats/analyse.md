@@ -45,26 +45,26 @@ Stations avec au moins 10 nuits de ce type : 1212. Chaque combinaison est vérif
 |---|---|---|---|---|---|
 | relief | 1212 | 1.29 °C | 1.05 °C | 1.05 °C | 18 % |
 | relief, haut1km | 1212 | 1.29 °C | 1.03 °C | 1.03 °C | 20 % |
-| relief, pres_eau | 1212 | 1.29 °C | 1.04 °C | 1.05 °C | 19 % |
-| relief, hauteur_eau | 1098 | 1.18 °C | 0.93 °C | 0.93 °C | 21 % |
-| relief, sable | 940 | 1.18 °C | 0.94 °C | 0.94 °C | 20 % |
-| relief, foret | 1108 | 1.17 °C | 0.94 °C | 0.94 °C | 20 % |
-| relief, haut1km, foret | 1108 | 1.17 °C | 0.90 °C | 0.91 °C | 22 % |
-| relief, lande | 1108 | 1.17 °C | 0.94 °C | 0.95 °C | 19 % |
+| relief, pres_eau | 1212 | 1.29 °C | 1.05 °C | 1.05 °C | 18 % |
+| relief, hauteur_eau | 1176 | 1.27 °C | 1.02 °C | 1.02 °C | 20 % |
+| relief, sable | 1005 | 1.29 °C | 1.04 °C | 1.05 °C | 18 % |
+| relief, foret | 1186 | 1.27 °C | 1.02 °C | 1.03 °C | 19 % |
+| relief, haut1km, foret | 1186 | 1.27 °C | 1.01 °C | 1.01 °C | 20 % |
+| relief, lande | 1186 | 1.27 °C | 1.03 °C | 1.03 °C | 18 % |
 | relief, mer | 1212 | 1.29 °C | 1.05 °C | 1.05 °C | 18 % |
 | relief, cote | 1212 | 1.29 °C | 1.05 °C | 1.05 °C | 18 % |
-| relief, foret, mer | 1108 | 1.17 °C | 0.94 °C | 0.94 °C | 20 % |
-| relief, hauteur_eau, sable, foret | 933 | 1.18 °C | 0.91 °C | 0.92 °C | 22 % |
-| relief, haut1km, hauteur_eau, sable, foret | 933 | 1.18 °C | 0.88 °C | 0.88 °C | 25 % |
-| relief, hauteur_eau, sable, foret, lande | 933 | 1.18 °C | 0.92 °C | 0.92 °C | 22 % |
+| relief, foret, mer | 1186 | 1.27 °C | 1.02 °C | 1.03 °C | 19 % |
+| relief, hauteur_eau, sable, foret | 998 | 1.29 °C | 1.02 °C | 1.02 °C | 21 % |
+| relief, haut1km, hauteur_eau, sable, foret | 998 | 1.29 °C | 1.00 °C | 1.01 °C | 22 % |
+| relief, hauteur_eau, sable, foret, lande | 998 | 1.29 °C | 1.02 °C | 1.02 °C | 21 % |
 
-Meilleure combinaison (département de côté) : **relief, haut1km, hauteur_eau, sable, foret** (coefficients : constante -0.116, relief +0.014, haut1km -1.324, hauteur_eau +0.013, sable +0.002, foret -0.004).
+Meilleure combinaison (département de côté) : **relief, haut1km, hauteur_eau, sable, foret** (coefficients : constante -0.292, relief +0.018, haut1km -0.970, hauteur_eau +0.014, sable +0.007, foret -0.007).
 
-Stations les moins bien expliquées : ST-PRIVAT (-3.2 °C), CHAUX-DES-PRES-INRAE (-3.1 °C), LES FOURGS (-3.0 °C), LE FRASNOIS (-2.8 °C), ST HILAIRE-NIVOSE (+5.1 °C), AIGLETON-NIVOSE (+5.2 °C), SOUM COUY-NIVOSE (+5.9 °C)
+Stations les moins bien expliquées : ST-PRIVAT (-3.5 °C), FECLAZ_SAPC (-3.4 °C), LES FOURGS (-3.2 °C), CHAUX-DES-PRES-INRAE (-3.0 °C), AIGUILLES ROUGES-NIVOSE (+5.3 °C), SOUM COUY-NIVOSE (+5.7 °C), BELLECOTE-NIVOSE (+5.9 °C)
 
-Départements dont l'écart restant sort de la marge (±2 erreurs types) : 12 sur 64 (≈ 3 attendu par hasard) — 25 -0.90 °C (16 st.), 87 -0.79 °C (13 st.), 40 -0.61 °C (13 st.), 56 -0.46 °C (13 st.), 23 -0.42 °C (18 st.), 33 -0.34 °C (16 st.), 72 +0.23 °C (16 st.), 36 +0.29 °C (17 st.), 17 +0.30 °C (11 st.), 62 +0.39 °C (8 st.), 07 +0.69 °C (26 st.), 38 +1.00 °C (36 st.).
+Départements dont l'écart restant sort de la marge (±2 erreurs types) : 14 sur 68 (≈ 3 attendu par hasard) — 25 -0.95 °C (16 st.), 87 -0.95 °C (13 st.), 39 -0.79 °C (12 st.), 19 -0.70 °C (17 st.), 40 -0.64 °C (13 st.), 23 -0.57 °C (18 st.), 56 -0.52 °C (13 st.), 33 -0.43 °C (16 st.), 29 -0.32 °C (7 st.), 62 +0.38 °C (8 st.), 07 +0.63 °C (26 st.), 38 +0.96 °C (36 st.), 74 +1.23 °C (12 st.), 73 +1.26 °C (36 st.).
 
-Fiabilité estimée par nuit claire et calme, aux stations : ±2.8 °C brute → ±2.3 °C avec cette correction (→ ±1.8 °C au mieux avec l'étalonnage du pré).
+Fiabilité estimée par nuit claire et calme, aux stations : ±2.8 °C brute → ±2.4 °C avec cette correction (→ ±1.8 °C au mieux avec l'étalonnage du pré).
 
 ## 4. Ce qui explique l'écart propre au lieu (nuits « mi-couverte »)
 
@@ -74,16 +74,16 @@ Stations avec au moins 10 nuits de ce type : 1344. Chaque combinaison est vérif
 |---|---|---|---|---|---|
 | relief | 1344 | 0.86 °C | 0.70 °C | 0.71 °C | 18 % |
 | relief, haut1km | 1344 | 0.86 °C | 0.69 °C | 0.69 °C | 19 % |
-| relief, foret | 1217 | 0.77 °C | 0.61 °C | 0.61 °C | 21 % |
-| relief, haut1km, foret | 1217 | 0.77 °C | 0.59 °C | 0.60 °C | 23 % |
-| relief, hauteur_eau, sable, foret | 1021 | 0.78 °C | 0.60 °C | 0.60 °C | 23 % |
-| relief, haut1km, hauteur_eau, sable, foret | 1021 | 0.78 °C | 0.58 °C | 0.58 °C | 26 % |
+| relief, foret | 1317 | 0.85 °C | 0.68 °C | 0.68 °C | 20 % |
+| relief, haut1km, foret | 1317 | 0.85 °C | 0.67 °C | 0.67 °C | 21 % |
+| relief, hauteur_eau, sable, foret | 1104 | 0.86 °C | 0.66 °C | 0.67 °C | 22 % |
+| relief, haut1km, hauteur_eau, sable, foret | 1104 | 0.86 °C | 0.65 °C | 0.66 °C | 23 % |
 
-Meilleure combinaison (département de côté) : **relief, haut1km, hauteur_eau, sable, foret** (coefficients : constante +0.037, relief +0.010, haut1km -0.788, hauteur_eau +0.009, sable +0.003, foret -0.006).
+Meilleure combinaison (département de côté) : **relief, hauteur_eau, sable, foret** (coefficients : constante -0.268, relief +0.017, hauteur_eau +0.010, sable +0.005, foret -0.008).
 
-Stations les moins bien expliquées : LE FRASNOIS (-3.2 °C), LES FOURGS (-2.3 °C), ST-PRIVAT (-2.0 °C), CHATEAUMEILLANT (-1.8 °C), AIGLETON-NIVOSE (+3.1 °C), SOUM COUY-NIVOSE (+3.2 °C), ST HILAIRE-NIVOSE (+3.5 °C)
+Stations les moins bien expliquées : LE FRASNOIS (-3.2 °C), LES FOURGS (-2.6 °C), ST-PRIVAT (-2.4 °C), PIERREFONTAINE (-2.1 °C), LES ROCHILLES-NIVOSE (+3.2 °C), BELLECOTE-NIVOSE (+3.4 °C), AIGUILLES ROUGES-NIVOSE (+4.0 °C)
 
-Départements dont l'écart restant sort de la marge (±2 erreurs types) : 13 sur 66 (≈ 3 attendu par hasard) — 25 -0.65 °C (16 st.), 40 -0.47 °C (13 st.), 87 -0.46 °C (13 st.), 23 -0.32 °C (18 st.), 22 -0.23 °C (18 st.), 33 -0.19 °C (16 st.), 70 +0.22 °C (13 st.), 08 +0.25 °C (17 st.), 68 +0.28 °C (16 st.), 26 +0.31 °C (29 st.), 62 +0.32 °C (11 st.), 07 +0.41 °C (35 st.), 38 +0.56 °C (38 st.).
+Départements dont l'écart restant sort de la marge (±2 erreurs types) : 14 sur 69 (≈ 3 attendu par hasard) — 25 -0.75 °C (16 st.), 87 -0.55 °C (13 st.), 19 -0.46 °C (17 st.), 23 -0.41 °C (18 st.), 40 -0.36 °C (13 st.), 58 -0.26 °C (15 st.), 22 -0.21 °C (18 st.), 08 +0.23 °C (17 st.), 70 +0.24 °C (13 st.), 26 +0.29 °C (29 st.), 62 +0.31 °C (11 st.), 07 +0.33 °C (35 st.), 38 +0.53 °C (38 st.), 73 +0.78 °C (36 st.).
 
 Fiabilité estimée par nuit mi-couverte, aux stations : ±2.1 °C brute → ±2.0 °C avec cette correction (→ ±1.7 °C au mieux avec l'étalonnage du pré).
 
@@ -91,10 +91,10 @@ Fiabilité estimée par nuit mi-couverte, aux stations : ±2.1 °C brute → ±2
 
 | Position | 0-3 m | 3-10 m | 10-25 m | > 25 m |
 |---|---|---|---|---|
-| fond | -1.4 (150) | -1.5 (94) | -1.3 (73) | -0.5 (35) |
-| léger contrebas | -0.9 (81) | -0.7 (51) | -0.6 (49) | -0.8 (16) |
-| léger dessus | -0.4 (55) | -0.3 (66) | -0.2 (68) | -0.1 (35) |
-| hauteur | +0.1 (23) | +0.1 (51) | +0.4 (68) | +0.4 (141) |
+| fond | -1.3 (160) | -1.5 (99) | -1.3 (77) | -0.5 (42) |
+| léger contrebas | -0.9 (81) | -0.6 (52) | -0.6 (49) | -0.8 (17) |
+| léger dessus | -0.4 (56) | -0.3 (66) | -0.1 (69) | -0.1 (37) |
+| hauteur | +0.2 (24) | +0.2 (55) | +0.5 (71) | +0.4 (149) |
 
 ### Mer à relief égal : écart moyen selon la distance à la côte (nombre de stations)
 
