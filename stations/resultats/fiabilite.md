@@ -1,6 +1,6 @@
 # Fiabilité de la prévision — minimum de la nuit, en hiver
 
-Mis à jour le 17 décembre 2026 (correction sur 9 régions, 844 stations ; option « pas de correction par nuit couverte ou ventée » chiffrée). Avant : Premier tableau : 983 stations (état du 13 décembre ; le 15 décembre, analyse.md compte 1 344 stations avec au moins un hiver complet et donne ±2,8 / 2,1 / 1,5 / 1,8 °C brut, Auvergne-Rhône-Alpes et ses montagnes comprises). Correction validée sur 775 stations (8 régions complètes, état du 15 décembre). Section « heure par heure et décisions » refaite le 16 décembre sur ces 775 stations. La section « ressenti » date du 8 décembre (212 stations).
+Mis à jour le 21 décembre 2026 (nouvelle section « Journée » : erreur sur le maximum du jour, 902 stations de plaine, 9 régions). Avant, le 17 décembre 2026 (correction sur 9 régions, 844 stations ; option « pas de correction par nuit couverte ou ventée » chiffrée). Avant : Premier tableau : 983 stations (état du 13 décembre ; le 15 décembre, analyse.md compte 1 344 stations avec au moins un hiver complet et donne ±2,8 / 2,1 / 1,5 / 1,8 °C brut, Auvergne-Rhône-Alpes et ses montagnes comprises). Correction validée sur 775 stations (8 régions complètes, état du 15 décembre). Section « heure par heure et décisions » refaite le 16 décembre sur ces 775 stations. La section « ressenti » date du 8 décembre (212 stations).
 
 « ±x °C » veut dire : 9 fois sur 10, la vraie température minimale tombe à moins de x °C de la prévision.
 
@@ -87,6 +87,28 @@ Façon d'appliquer la correction heure par heure (température, erreur sur des d
 - Le matin : facteur appris 0,66 la 1re heure après le lever, 0,31 la 2e, 0 ensuite (règle ×0,6, ×0,3, puis rien : confirmée). En creux après une nuit claire et calme, l'air reste plus froid que prévu de 1,0 °C la 1re heure et 0,4 °C la 2e ; dès la 3e heure, il fait plus chaud que prévu partout. Garder la correction entière le matin est pire que rien dès la 2e heure par nuit claire (±2,24 contre ±2,0).
 
 Limites : ressenti mesuré avec le vent d'une station (mât dégagé, 10 m), nuages prévus des deux côtés ; seuils pris sans le profil du cheval (le décalage du profil déplace le seuil, pas l'erreur) ; plaine seulement (montagne exclue).
+
+## Journée : maximum du jour et heures de jour (21 décembre 2026, mesuré)
+
+902 stations de plaine complètes (9 régions, hors montagne), 409 164 jours d'hiver (au moins 6 heures de jour). Types de jour d'après la prévision : ensoleillé (nuages moyens < 30 %, vent < 20 km/h), mi-ensoleillé, gris (nuages ≥ 70 %), venté (vent ≥ 20 km/h, nuages < 70 %). P = (1 − nuages/100) × max(0, 1 − vent/20), comme la nuit. Validation : chaque département mis de côté à tour de rôle (région de côté : mêmes chiffres).
+
+Maximum du jour (« ±x » = 9 fois sur 10) :
+
+| Jour | Jours | Écart moyen (réel − prévu) | Brut | Biais selon P | Biais + terrain |
+|---|---|---|---|---|---|
+| ensoleillé | 34 680 | +0,44 | ±1,4 | ±1,20 | ±1,18 |
+| mi-ensoleillé | 59 115 | +0,35 | ±1,3 | ±1,15 | ±1,14 |
+| gris | 298 982 | +0,20 | ±1,0 | ±0,90 | ±0,91 |
+| venté | 16 387 | +0,36 | ±1,0 | ±0,80 | ±0,82 |
+| tous | 409 164 | +0,25 | ±1,1 | ±0,98 | ±0,96 |
+
+Moyenne des heures de jour : brut ±0,73 °C (ensoleillé ±1,0), biais selon P ±0,68, terrain ±0,68.
+
+Lecture :
+- Le jour, la prévision est deux fois plus juste que la nuit (±1,1 contre ±1,6 °C sur le minimum) et le terrain (relief, creux, forêt) n'apporte presque rien (±0,98 → ±0,96) : **pas de correction de terrain le jour** (confirmé sur 9 régions de plaine).
+- Il reste un petit biais chaud : le réel est un peu plus chaud que prévu, surtout par jour ensoleillé et calme. Correction simple, validée département de côté : maximum + (0,15 + 0,29·P) °C ; chaque heure de jour + (0,09 + 0,39·P) °C. Gain faible (±1,1 → ±0,98 sur le maximum).
+- Face aux seuils de décision d'une app de conseil (bande de jour de 5 °C de large ; limites de chaleur espacées de 3 à 4 °C), une erreur de ±1 °C change rarement le conseil : la correction de jour est facultative.
+- Stations mal expliquées : Tour Eiffel (−3,0 °C, capteur à 300 m au-dessus du sol : à retirer de l'étude), puis rien au-delà de ±1 °C.
 
 ## Limites
 
