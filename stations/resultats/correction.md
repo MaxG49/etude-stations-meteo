@@ -1,6 +1,6 @@
 # Correction du minimum de la nuit — état du moteur
 
-Version du 2026-12-20. Apprise sur **902 stations** dont tous les hivers sont reçus (Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire, Île-de-France), 406464 nuits d'hiver. Refaite à chaque calcul de nuit.
+Version du 2026-12-21. Apprise sur **901 stations** dont tous les hivers sont reçus (Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire, Île-de-France), 406019 nuits d'hiver. Refaite à chaque calcul de nuit.
 
 ## Formule
 
@@ -15,23 +15,23 @@ correction = constante + coef(P) × P + Σ facteur × (coef(facteur) + coef(fact
 
 | Terme | Coefficient |
 |---|---|
-| constante | +0.1605 |
-| P | -0.0628 |
+| constante | +0.1596 |
+| P | -0.0595 |
 | relief | +0.0047 |
-| relief×P | +0.0287 |
-| haut1km | -0.1740 |
-| haut1km×P | -1.6682 |
-| foret | -0.0039 |
-| foret×P | -0.0105 |
+| relief×P | +0.0283 |
+| haut1km | -0.1635 |
+| haut1km×P | -1.7119 |
+| foret | -0.0040 |
+| foret×P | -0.0101 |
 
 ## Fiabilité (9 fois sur 10, le vrai minimum tombe à moins de… ; mesuré sur des stations mises de côté)
 
 | Type de nuit | Nuits | Prévision brute | Corrigée (département de côté) | Corrigée (région de côté) | Au mieux avec un étalonnage sur place |
 |---|---|---|---|---|---|
-| claire et calme | 25431 | ±2.4 °C | ±1.93 °C | ±1.93 °C | ±1.49 °C |
-| mi-couverte | 83182 | ±1.9 °C | ±1.68 °C | ±1.68 °C | ±1.5 °C |
-| couverte ou ventée | 297851 | ±1.4 °C | ±1.31 °C | ±1.31 °C | ±1.25 °C |
-| toutes | 406464 | ±1.6 °C | ±1.45 °C | ±1.45 °C | ±1.32 °C |
+| claire et calme | 25389 | ±2.4 °C | ±1.93 °C | ±1.93 °C | ±1.49 °C |
+| mi-couverte | 83078 | ±1.9 °C | ±1.67 °C | ±1.68 °C | ±1.49 °C |
+| couverte ou ventée | 297552 | ±1.4 °C | ±1.31 °C | ±1.31 °C | ±1.24 °C |
+| toutes | 406019 | ±1.6 °C | ±1.45 °C | ±1.45 °C | ±1.32 °C |
 
 ## Domaine de validité
 

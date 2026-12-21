@@ -1,17 +1,17 @@
 {
- "version": "2026-12-20",
+ "version": "2026-12-21",
  "quoi": "correction à ajouter au minimum de la nuit prévu (°C), modèle Météo-France combiné d'Open-Meteo, hiver",
  "formule": "correction = constante + P·coef(P) + Σ facteur × (coef(facteur) + P·coef(facteur×P))",
  "potentiel": "P = (1 − nuages moyens de la nuit / 100) × max(0, 1 − vent moyen de la nuit / 20 km/h)",
  "coefficients": {
-  "constante": 0.16052,
-  "P": -0.06284,
-  "relief": 0.00467,
-  "relief×P": 0.02867,
-  "haut1km": -0.17396,
-  "haut1km×P": -1.66817,
-  "foret": -0.00391,
-  "foret×P": -0.01046
+  "constante": 0.15965,
+  "P": -0.05949,
+  "relief": 0.00475,
+  "relief×P": 0.02831,
+  "haut1km": -0.16353,
+  "haut1km×P": -1.71191,
+  "foret": -0.00399,
+  "foret×P": -0.01015
  },
  "facteurs": {
   "relief": {
@@ -116,8 +116,8 @@
    "94",
    "95"
   ],
-  "stations": 902,
-  "nuits": 406464,
+  "stations": 901,
+  "nuits": 406019,
   "plages_facteurs_1_99": {
    "relief": [
     -40.0,
@@ -139,28 +139,28 @@
  },
  "fiabilite_9_sur_10": {
   "claire et calme": {
-   "nuits": 25431,
+   "nuits": 25389,
    "brute": 2.4,
    "corrigee_departement_de_cote": 1.93,
    "corrigee_region_de_cote": 1.93,
    "plancher_etalonnage": 1.49
   },
   "mi-couverte": {
-   "nuits": 83182,
+   "nuits": 83078,
    "brute": 1.9,
-   "corrigee_departement_de_cote": 1.68,
+   "corrigee_departement_de_cote": 1.67,
    "corrigee_region_de_cote": 1.68,
-   "plancher_etalonnage": 1.5
+   "plancher_etalonnage": 1.49
   },
   "couverte ou ventée": {
-   "nuits": 297851,
+   "nuits": 297552,
    "brute": 1.4,
    "corrigee_departement_de_cote": 1.31,
    "corrigee_region_de_cote": 1.31,
-   "plancher_etalonnage": 1.25
+   "plancher_etalonnage": 1.24
   },
   "toutes": {
-   "nuits": 406464,
+   "nuits": 406019,
    "brute": 1.6,
    "corrigee_departement_de_cote": 1.45,
    "corrigee_region_de_cote": 1.45,
