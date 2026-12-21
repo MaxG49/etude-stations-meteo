@@ -9,6 +9,7 @@ Sorties :
 - donnees/mesures_DD.csv.gz et donnees/cache/ : relevés par département et prévisions par lot (reprise possible) ;
 - resultats/ecarts.csv et resultats/ecarts.md : écart moyen par station et par situation.
 """
+import calendar
 import json, os, sys, time, urllib.request, urllib.error
 from pathlib import Path
 import pandas as pd
@@ -33,7 +34,8 @@ ICI = Path(__file__).parent
 DONNEES, SORTIE = ICI / "donnees", ICI / "resultats"
 CHAMPS = ["temperature_2m", "cloud_cover", "wind_speed_10m", "wind_gusts_10m",
           "shortwave_radiation", "precipitation", "relative_humidity_2m", "is_day"]
-PAR_APPEL = 10  # stations par appel Open-Meteo
+PAR_APPEL = 5  # stations par lot (depuis le 21 décembre 2026 : 5 stations, demandées mois par mois ; avant : 10 stations, tout l'hiver d'un coup)
+ECHECS_MAX = 2  # lots de suite sans réponse avant d'arrêter pour la nuit (un lot sans réponse est sauté, pas toute la nuit)
 BUDGET_APPELS = int(os.environ.get("BUDGET_APPELS", "1000000"))  # appels Open-Meteo au plus par lancement (calcul de nuit : voir nuit.py)
 PAUSE = 90  # secondes entre deux appels : reste sous la limite horaire gratuite d'Open-Meteo (5 000 « appels » pondérés / h)
 
@@ -103,7 +105,7 @@ def previsions(stations):
     Renvoie (prévisions, complet)."""
     cache = DONNEES / "cache"
     cache.mkdir(exist_ok=True)
-    morceaux, complet, appels = [], True, 0
+    morceaux, complet, appels, arret, echecs = [], True, 0.0, False, 0
     voulues = set(stations.poste)
     for a1, a2 in inv.HIVERS:
         # Lots déjà reçus pour cet hiver (quel que soit leur découpage) : on ne redemande que les stations manquantes.
@@ -117,40 +119,56 @@ def previsions(stations):
         for k in range(0, len(reste), PAR_APPEL):
             lot = reste.iloc[k:k + PAR_APPEL]
             fichier = cache / f"prevision_{a1}-{a2}_{'-'.join(lot.poste)}.csv.gz"
-            if not complet:
-                continue
-            if appels >= BUDGET_APPELS:
-                print(f"  Budget de {BUDGET_APPELS} appels atteint : la suite au prochain lancement (marge laissée sur le quota Open-Meteo).")
+            if arret:
                 complet = False
                 continue
-            if time.monotonic() - DEBUT > BUDGET:
-                print("  Temps écoulé : on s'arrête là, ce qui est fait est gardé. Relancer l'étape pour continuer.")
-                complet = False
+            if appels >= BUDGET_APPELS - 1e-9:
+                print(f"  Budget de {BUDGET_APPELS} demandes (équivalent 10 stations × 1 hiver) atteint : la suite au prochain lancement.")
+                complet, arret = False, True
                 continue
-            url = ("https://historical-forecast-api.open-meteo.com/v1/forecast?"
-                   f"latitude={','.join(f'{x:.4f}' for x in lot.lat)}&longitude={','.join(f'{x:.4f}' for x in lot.lon)}"
-                   f"&start_date={a1}-11-01&end_date={a2}-03-31&hourly={','.join(CHAMPS)}"
-                   "&models=meteofrance_seamless&timezone=GMT&wind_speed_unit=kmh")
-            print(f"  hiver {a1}-{a2}, stations {k + 1} à {k + len(lot)}")
-            appels += 1
-            try:
-                rep = lire(url)
-            except Injoignable:
-                print("  Open-Meteo reste injoignable : on s'arrête là, ce qui est fait est gardé. Relancer plus tard.")
+            print(f"  hiver {a1}-{a2}, stations {k + 1} à {k + len(lot)} (mois par mois)")
+            parts, rate = [], False
+            for an, mois in [(a1, 11), (a1, 12), (a2, 1), (a2, 2), (a2, 3)]:
+                if time.monotonic() - DEBUT > BUDGET:
+                    print("  Temps écoulé : on s'arrête là, ce qui est fait est gardé. Relancer l'étape pour continuer.")
+                    rate = arret = True
+                    break
+                fin_mois = calendar.monthrange(an, mois)[1]
+                url = ("https://historical-forecast-api.open-meteo.com/v1/forecast?"
+                       f"latitude={','.join(f'{x:.4f}' for x in lot.lat)}&longitude={','.join(f'{x:.4f}' for x in lot.lon)}"
+                       f"&start_date={an}-{mois:02d}-01&end_date={an}-{mois:02d}-{fin_mois}&hourly={','.join(CHAMPS)}"
+                       "&models=meteofrance_seamless&timezone=GMT&wind_speed_unit=kmh")
+                # Poids d'une demande, en « demandes d'avant » (10 stations × 1 hiver de 151 jours) : même quota au total
+                poids = len(lot) / 10 * fin_mois / 151
+                appels += poids
+                try:
+                    rep = lire(url)
+                except Injoignable:
+                    rate = True
+                    break
+                rep = rep if isinstance(rep, list) else [rep]
+                for poste, r in zip(lot.poste, rep):
+                    h = pd.DataFrame(r["hourly"])
+                    h["utc"] = pd.to_datetime(h.pop("time"))
+                    h["poste"] = poste
+                    h["alti_grille"] = r.get("elevation")
+                    parts.append(h)
+                time.sleep(PAUSE * poids)  # pause proportionnelle au poids : même rythme d'appels pondérés qu'avant
+            if rate:
                 complet = False
+                if not arret:
+                    echecs += 1
+                    print(f"  Lot sans réponse ({echecs} de suite) : on passe au suivant, il sera redemandé au prochain lancement.")
+                    if echecs >= ECHECS_MAX:
+                        print(f"  {ECHECS_MAX} lots de suite sans réponse : Open-Meteo semble injoignable, on s'arrête pour cette nuit.")
+                        arret = True
                 continue
-            rep = rep if isinstance(rep, list) else [rep]
-            lot_h = []
-            for poste, r in zip(lot.poste, rep):
-                h = pd.DataFrame(r["hourly"])
-                h["utc"] = pd.to_datetime(h.pop("time"))
-                h["poste"] = poste
-                h["alti_grille"] = r.get("elevation")
-                lot_h.append(h)
-            lot_h = pd.concat(lot_h)
+            echecs = 0
+            lot_h = pd.concat(parts)
             lot_h.to_csv(fichier, index=False, float_format="%.2f")
             morceaux.append(lot_h)
-            time.sleep(PAUSE)
+    if not morceaux:  # rien reçu du tout (Open-Meteo injoignable dès le premier lot)
+        return pd.DataFrame(columns=["poste", "utc", "t_prevue"]), False
     p = pd.concat(morceaux)
     p = p[p.poste.isin(voulues)].drop_duplicates(["poste", "utc"])
     return p.rename(columns={"temperature_2m": "t_prevue", "cloud_cover": "nuages", "wind_speed_10m": "vent",
