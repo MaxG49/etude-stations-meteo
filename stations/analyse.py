@@ -19,6 +19,10 @@ ICI = Path(__file__).parent
 D, R = ICI / "donnees", ICI / "resultats"
 NOMS = {"temperature_2m": "t_prevue", "cloud_cover": "nuages", "wind_speed_10m": "vent", "wind_gusts_10m": "rafales",
         "shortwave_radiation": "rayonnement", "relative_humidity_2m": "humidite", "is_day": "jour"}
+# Stations retirées de toute l'étude (analyse, correction, horaire), avec la raison :
+STATIONS_EXCLUES = {
+    "75107005": "Tour Eiffel : capteur à environ 300 m au-dessus du sol, ne représente pas l'air près du sol (retirée le 21 décembre 2026)",
+}
 
 
 def lire_tous(motif):
@@ -34,9 +38,11 @@ def lire_tous(motif):
 
 def charger():
     st = pd.read_csv(R / "stations_etudiees.csv", dtype={"poste": str, "departement": str})
+    st = st[~st.poste.isin(STATIONS_EXCLUES)]
     m = lire_tous(str(D / "mesures_*.csv.gz")).drop_duplicates(["poste", "utc"])
     p = lire_tous(str(D / "cache" / "prevision_*.csv.gz")).rename(columns=NOMS).drop_duplicates(["poste", "utc"])
     d = m[["poste", "utc", "t_mesure"]].merge(p, on=["poste", "utc"]).dropna(subset=["t_mesure", "t_prevue"])
+    d = d[~d.poste.isin(STATIONS_EXCLUES)]
     d["ecart"] = d.t_mesure - d.t_prevue
     terrain = None
     for f in ("terrain.csv", "terrain2.csv", "cote.csv"):
