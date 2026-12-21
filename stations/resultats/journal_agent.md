@@ -19,13 +19,19 @@ Collecte 84 % (1 344 / ~1 600, même méthode). Calculs 76 % (correction de jour
 
 **Pour une intégration dans une app** : inchangé (voir le 17 décembre). Rien à ajouter le jour ; au plus un biais facultatif + (0,09 + 0,39·P) °C sur chaque heure de jour.
 
-**Décisions en attente (propriétaire)** : (1) collecte bloquée depuis 6 nuits : passer au secours « AROME France seul » (prévu si rien avant ~16/12) ou regarder le journal d'exécution d'un lancement récent ; (2) activer ou non la correction de nuit (règle « rien par nuit couverte ou ventée ») ; (3) retirer la station Tour Eiffel.
+**Décisions en attente (propriétaire)** : (1) collecte bloquée depuis 6 nuits : passer au secours « AROME France seul » (prévu si rien avant ~16/12) ou regarder le journal d'exécution d'un lancement récent ; (2) activer ou non la correction de nuit (règle « rien par nuit couverte ou ventée ») ; (3) Tour Eiffel : retirée (accord du propriétaire).
 
 **À vérifier au prochain point** :
 - Le dossier cache a-t-il reçu de nouveaux lots ? Sinon, suite selon la décision (1).
 - Montagne (prochain calcul approfondi), dès que l'Auvergne-Rhône-Alpes est complète ; sinon effet de zone (87, 56 contre 36, 17, 68 ; région de côté).
 - Mourmelon (−2,4) : pourquoi ?
 - Alléger horaire.py (float32, régions complètes seulement).
+
+**Complément du 21 décembre (journaux d'exécution des 16 au 20 fournis)** :
+- Cause du blocage trouvée : chaque nuit, « ecarts » n'envoie qu'UNE demande (hiver 2024-2025, 10 premières stations restantes, Auvergne-Rhône-Alpes). Open-Meteo ne répond pas en 7 min (« read operation timed out », une fois « handshake timed out », le 18 aussi des erreurs 502/503 du serveur). Après 3 essais (~27 min), l'étape abandonne pour toute la nuit ; les 79 autres demandes ne sont jamais tentées (« Demandes restantes : 80 »). Le quota n'est pas en cause : c'est le serveur d'archives qui ne répond pas, au moins pour cette demande.
+- Le reste de la nuit va bien : terrain, côte, analyse et correction tournent ; le garde-temps n'a rien coupé (nuits finies en 58 à 116 min). Le terrain des 1 344 stations est maintenant complet.
+- Pistes, à décider par le propriétaire (aucune faite) : (a) secours « AROME France seul » ; (b) demandes plus légères (moins de stations ou un mois à la fois : même quota, réponse plus rapide) ; (c) passer au lot suivant au lieu d'abandonner la nuit entière quand une demande échoue.
+- Station Tour Eiffel (75107005) retirée de toute l'étude : nouvelle liste STATIONS_EXCLUES dans analyse.py (charger() la filtre ; correction.py et horaire.py en profitent). Chargement vérifié (1 343 stations). Effet visible dès le prochain calcul de nuit.
 
 ## 17 décembre 2026 (jeudi) : 9 régions, ne pas corriger les nuits couvertes ou ventées
 
