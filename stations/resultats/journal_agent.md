@@ -2,6 +2,31 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 21 décembre 2026 (lundi) : la collecte est à l'arrêt depuis le 14 ; correction de jour inutile
+
+**Calcul de nuit** : les lancements des 17, 18, 19 et 20 sont bien déposés (vers 12–13 h UTC ; le cron est à 10 h 43 UTC, inventaire.yml contient bien « schedule »). Celui du 21 n'est pas encore déposé au moment du point (6 h 12 UTC) : normal. Journal d'exécution toujours inaccessible.
+**Problème** : aucune nouvelle prévision Open-Meteo depuis le 14 décembre. Le dossier donnees/cache n'a reçu aucun lot depuis ce jour-là (338 lots ; hiver 2023-2024 : 137, 2024-2025 : 101, 2025-2026 : 100, dont 37, 1 et 0 pour l'Auvergne-Rhône-Alpes), ecarts.md reste « Calcul incomplet » et analyse.md compte 1 344 stations / 12 047 931 heures chaque nuit depuis le 15. Six nuits (15 à 20) sans aucune réponse utile. Le point du 17 l'a manqué (il croyait que le 2e hiver de l'Auvergne-Rhône-Alpes avançait). Les nuits ne font plus que décrire le terrain des stations (terrain, terrain2, côte) et refaire l'analyse. Cause probable : l'archive Open-Meteo du modèle combiné ne répond plus (déjà très lente depuis le 7) ; impossible à confirmer sans le journal d'exécution.
+
+**Avancement** : 1 344 stations (inchangé). Régions complètes : Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine, Hauts-de-France, Île-de-France, Grand Est, Bourgogne-Franche-Comté. En cours : Auvergne-Rhône-Alpes (1er hiver presque fini, 2 hivers à faire, ~72 demandes). Reste : Occitanie, Provence-Alpes-Côte d'Azur, Corse.
+Collecte 84 % (1 344 / ~1 600, même méthode). Calculs 76 % (correction de jour faite et validée département et région de côté ; manquent : montagne, Méditerranée, effet de zone, modèle plus souple, ressenti refait). Objectif global 35 % (inchangé : correction et décisions validées sur la plaine de 9 régions, ~53 % de la métropole).
+
+**Chiffres clés (correction de jour, 902 stations de plaine, 409 164 jours, départements de côté)** :
+- Maximum du jour : brut ±1,1 °C (ensoleillé ±1,4, gris ±1,0) ; avec un simple biais selon P ±0,98 ; avec le terrain ±0,96. Le terrain ne sert à rien le jour → **confirmé sur 9 régions de plaine**.
+- Petit biais chaud : réel plus chaud que prévu de +0,2 (gris) à +0,44 °C (ensoleillé). Correction possible : max + (0,15 + 0,29·P), heure de jour + (0,09 + 0,39·P). Gain faible, sans effet notable sur les conseils (bande de jour de 5 °C) : **facultative**.
+- Station aberrante : Tour Eiffel (−3,0 °C, capteur en hauteur) : à exclure de l'étude.
+
+**Changements faits** : fiabilite.md, nouvelle section « Journée ». Calcul fait avec un script à part (hors dépôt), lecture d'analyse.charger() et des définitions de correction.py, sans rien modifier. Aucun appel Open-Meteo ; nuit.py, zone.txt et .github non touchés.
+
+**Pour une intégration dans une app** : inchangé (voir le 17 décembre). Rien à ajouter le jour ; au plus un biais facultatif + (0,09 + 0,39·P) °C sur chaque heure de jour.
+
+**Décisions en attente (propriétaire)** : (1) collecte bloquée depuis 6 nuits : passer au secours « AROME France seul » (prévu si rien avant ~16/12) ou regarder le journal d'exécution d'un lancement récent ; (2) activer ou non la correction de nuit (règle « rien par nuit couverte ou ventée ») ; (3) retirer la station Tour Eiffel.
+
+**À vérifier au prochain point** :
+- Le dossier cache a-t-il reçu de nouveaux lots ? Sinon, suite selon la décision (1).
+- Montagne (prochain calcul approfondi), dès que l'Auvergne-Rhône-Alpes est complète ; sinon effet de zone (87, 56 contre 36, 17, 68 ; région de côté).
+- Mourmelon (−2,4) : pourquoi ?
+- Alléger horaire.py (float32, régions complètes seulement).
+
 ## 17 décembre 2026 (jeudi) : 9 régions, ne pas corriger les nuits couvertes ou ventées
 
 **Calcul de nuit** : lancement du 16 passé (dépôt à 12 h 40 UTC, toujours très en retard). Celui du 17 n'est pas encore déposé au moment du point (6 h 12 UTC), comme les jours précédents : pas un oubli. inventaire.yml contient bien « schedule ». Journal d'exécution toujours pas vu. ecarts.md = « Calcul incomplet » (budget de la nuit atteint : normal).
