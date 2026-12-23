@@ -1,5 +1,5 @@
 {
- "version": "2026-12-22",
+ "version": "2026-12-23",
  "quoi": "correction à ajouter au minimum de la nuit prévu (°C), modèle Météo-France combiné d'Open-Meteo, hiver",
  "formule": "correction = constante + P·coef(P) + Σ facteur × (coef(facteur) + P·coef(facteur×P))",
  "potentiel": "P = (1 − nuages moyens de la nuit / 100) × max(0, 1 − vent moyen de la nuit / 20 km/h)",
