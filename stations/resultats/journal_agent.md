@@ -2,6 +2,32 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 24 décembre 2026 (jeudi) : la collecte repart doucement ; pas d'effet de zone
+
+**Calcul de nuit** : lancements des 21, 22 et 23 déposés (vers 14 h UTC). inventaire.yml contient bien « schedule ». Garde-temps : rien ne montre une coupure (analyse et correction refaites chaque jour).
+**Collecte** : la réparation du 21 marche, mais lentement : 6, 4 puis 3 lots de 5 stations reçus (13 lots, ~65 stations-hivers, tous hiver 2024-2025 de l'Auvergne-Rhône-Alpes). Cache : 351 lots (2023-2024 : 137, 2024-2025 : 114, 2025-2026 : 100). Le nombre de lots par nuit baisse : beaucoup de demandes mensuelles restent sans réponse (à confirmer avec le journal d'exécution). À ce rythme : ~15 nuits pour finir 2024-2025, ~18 pour 2025-2026, soit l'Auvergne-Rhône-Alpes complète vers fin janvier ; Occitanie, Provence-Alpes-Côte d'Azur et Corse bien plus tard.
+
+**Avancement** : 1 343 stations avec au moins un hiver (Tour Eiffel retirée) ; 901 stations de plaine dans le moteur de correction (inchangé). Régions complètes : Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine, Hauts-de-France, Île-de-France, Grand Est, Bourgogne-Franche-Comté. En cours : Auvergne-Rhône-Alpes (2e hiver ~20 %, 3e hiver à faire). Reste : Occitanie, Provence-Alpes-Côte d'Azur, Corse.
+Collecte 84 % (1 343 / ~1 600, même méthode). Calculs 79 % (effet de zone testé et écarté, département et région de côté ; manquent : montagne, Méditerranée, modèle plus souple, ressenti refait). Objectif global 35 % (inchangé).
+
+**Chiffres clés** :
+- Moteur de correction (23 décembre) : 901 stations, 406 019 nuits. Claire et calme ±2,4 → ±1,93 °C, mi-couverte ±1,9 → ±1,67, couverte ou ventée ±1,4 → ±1,31, toutes ±1,6 → ±1,45. Stable depuis le 20.
+- Effet de zone : aucun gain (meilleure variante ±1,93 → ±1,92 par nuit claire et calme, les autres pareil ou pire). Corrélation entre l'erreur restante d'une station et celle de ses voisines d'autres départements (50 km) : 0,02. Le reste (écart-type 0,72 °C par station) est purement local → **pas de correction de zone, confirmé sur 9 régions de plaine**.
+- Départements « froids » ou « chauds » (87 −0,9, 56 −0,6, 68 +0,4, 36 +0,3) : ne se prolongent pas chez les voisins. Piste pour la Haute-Vienne : plateau de 300-600 m (altitude non testée comme facteur : à voir avec le « modèle plus souple »).
+- Stations les plus mal expliquées par nuit claire et calme : 19237001 (−3,3), 56186003 (−3,1), 51388003 Mourmelon (−2,7), 22138003 (−2,4), 87146002 (−2,3) ; trop chaudes : 62054001 (+3,4), 67122001, 64301002, 19272001, 75110001 (+2,1 à +2,3).
+
+**Changements faits** : fiabilite.md, nouvelle section « Effet de zone ». Calcul avec un chargement léger hors dépôt (lecture par lot, seulement les heures de nuit, float32) : il reproduit exactement correction.json (±2,4 / 1,93, 1,9 / 1,67, 1,4 / 1,31) et tient en mémoire (le chargement complet de correction.donnees() dépasse maintenant la mémoire d'une petite machine). Aucun script du dépôt modifié ; aucun appel Open-Meteo ; nuit.py, zone.txt et .github non touchés.
+
+**Pour une intégration dans une app** : inchangé (voir le 17 décembre). Pas de carte de correction par zone à prévoir.
+
+**Décisions en attente (propriétaire)** : (1) collecte très lente (3 à 6 lots par nuit) : regarder le journal d'exécution d'une nuit récente ; si la plupart des demandes échouent encore, passer au secours « AROME France seul » ; (2) activer ou non la correction de nuit (règle « rien par nuit couverte ou ventée »).
+
+**À vérifier au prochain point** :
+- Lots reçus par nuit (montent ou baissent ?) ; décision sur le secours.
+- Prochain calcul approfondi : montagne si l'Auvergne-Rhône-Alpes est complète, sinon « modèle plus souple » (altitude, termes croisés, ex. Haute-Vienne), département de côté.
+- Mourmelon et 19237001 : regarder leur emplacement (ancien terrain militaire, fond de vallée ?).
+- Reprendre le chargement léger dans horaire.py / correction.py si la mémoire du calcul de nuit devient juste.
+
 ## 21 décembre 2026 (lundi) : la collecte est à l'arrêt depuis le 14 ; correction de jour inutile
 
 **Calcul de nuit** : les lancements des 17, 18, 19 et 20 sont bien déposés (vers 12–13 h UTC ; le cron est à 10 h 43 UTC, inventaire.yml contient bien « schedule »). Celui du 21 n'est pas encore déposé au moment du point (6 h 12 UTC) : normal. Journal d'exécution toujours inaccessible.
