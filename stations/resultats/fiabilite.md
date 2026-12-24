@@ -1,6 +1,6 @@
 # Fiabilité de la prévision — minimum de la nuit, en hiver
 
-Mis à jour le 21 décembre 2026 (nouvelle section « Journée » : erreur sur le maximum du jour, 902 stations de plaine, 9 régions). Avant, le 17 décembre 2026 (correction sur 9 régions, 844 stations ; option « pas de correction par nuit couverte ou ventée » chiffrée). Avant : Premier tableau : 983 stations (état du 13 décembre ; le 15 décembre, analyse.md compte 1 344 stations avec au moins un hiver complet et donne ±2,8 / 2,1 / 1,5 / 1,8 °C brut, Auvergne-Rhône-Alpes et ses montagnes comprises). Correction validée sur 775 stations (8 régions complètes, état du 15 décembre). Section « heure par heure et décisions » refaite le 16 décembre sur ces 775 stations. La section « ressenti » date du 8 décembre (212 stations).
+Mis à jour le 24 décembre 2026 (nouvelle section « Effet de zone » : aucun gain, 901 stations de plaine). Avant, le 21 décembre 2026 (nouvelle section « Journée » : erreur sur le maximum du jour, 902 stations de plaine, 9 régions). Avant, le 17 décembre 2026 (correction sur 9 régions, 844 stations ; option « pas de correction par nuit couverte ou ventée » chiffrée). Avant : Premier tableau : 983 stations (état du 13 décembre ; le 15 décembre, analyse.md compte 1 344 stations avec au moins un hiver complet et donne ±2,8 / 2,1 / 1,5 / 1,8 °C brut, Auvergne-Rhône-Alpes et ses montagnes comprises). Correction validée sur 775 stations (8 régions complètes, état du 15 décembre). Section « heure par heure et décisions » refaite le 16 décembre sur ces 775 stations. La section « ressenti » date du 8 décembre (212 stations).
 
 « ±x °C » veut dire : 9 fois sur 10, la vraie température minimale tombe à moins de x °C de la prévision.
 
@@ -109,6 +109,21 @@ Lecture :
 - Il reste un petit biais chaud : le réel est un peu plus chaud que prévu, surtout par jour ensoleillé et calme. Correction simple, validée département de côté : maximum + (0,15 + 0,29·P) °C ; chaque heure de jour + (0,09 + 0,39·P) °C. Gain faible (±1,1 → ±0,98 sur le maximum).
 - Face aux seuils de décision d'une app de conseil (bande de jour de 5 °C de large ; limites de chaleur espacées de 3 à 4 °C), une erreur de ±1 °C change rarement le conseil : la correction de jour est facultative.
 - Stations mal expliquées : Tour Eiffel (−3,0 °C, capteur à 300 m au-dessus du sol : à retirer de l'étude), puis rien au-delà de ±1 °C.
+
+## Effet de zone (24 décembre 2026, mesuré, 901 stations de plaine, 9 régions, 406 019 nuits)
+
+Question : après la correction de terrain, reste-t-il une erreur commune à toute une zone (quelques dizaines de km), qu'on pourrait corriger partout avec une carte ?
+Test : pour chaque station, on retire en plus l'erreur moyenne restante des stations voisines situées dans d'AUTRES départements (ou d'autres régions), dans un rayon de 30, 50 ou 80 km, en entier ou à moitié. Département de la station mis de côté.
+
+| Type de nuit | Correction de terrain seule | + effet de zone (meilleure variante) |
+|---|---|---|
+| claire et calme | ±1,93 °C | ±1,92 °C (régions voisines, 50 km, à moitié) ; les autres variantes font pareil ou pire (jusqu'à ±1,98) |
+| mi-couverte | ±1,67 °C | ±1,67 °C |
+| couverte ou ventée | ±1,31 °C | ±1,31 °C |
+
+- L'erreur moyenne qui reste à une station (écart-type 0,72 °C par nuit claire et calme) n'a presque aucun lien avec celle de ses voisines d'un autre département (corrélation 0,02 à 50 km). Elle tient au lieu lui-même (emplacement exact, abords), pas à la zone.
+- Les moyennes par département qui semblaient fortes (Haute-Vienne −0,9 °C, Morbihan −0,6 ; Haut-Rhin +0,4, Indre +0,3, par nuit claire et calme) ne se retrouvent pas de l'autre côté des limites du département : pas utilisables pour un pré quelconque.
+- Conclusion : **pas de correction de zone** (confirmé sur 9 régions de plaine). Ce reste local est justement ce qu'un étalonnage sur place enlèverait (±1,93 → ±1,49 °C par nuit claire et calme).
 
 ## Limites
 
