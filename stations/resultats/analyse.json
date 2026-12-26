@@ -1,16 +1,16 @@
 {
  "stations": 1343,
- "heures": 12561234,
+ "heures": 12633704,
  "fiabilite_brute": {
   "claire et calme": {
-   "p90": 2.9,
+   "p90": 3.0,
    "inter": 1.32,
-   "intra": 1.11
+   "intra": 1.12
   },
   "mi-couverte": {
    "p90": 2.1,
    "inter": 0.86,
-   "intra": 1.05
+   "intra": 1.06
   },
   "couverte ou ventée": {
    "p90": 1.5,
@@ -27,11 +27,11 @@
     "relief"
    ],
    "stations": 1250,
-   "sans": 1.29,
-   "avec": 1.044,
-   "avec_dep": 1.047,
+   "sans": 1.296,
+   "avec": 1.05,
+   "avec_dep": 1.052,
    "coefs": {
-    "constante": -0.3875,
+    "constante": -0.389,
     "relief": 0.0306
    }
   },
@@ -41,13 +41,13 @@
     "haut1km"
    ],
    "stations": 1250,
-   "sans": 1.29,
-   "avec": 1.022,
-   "avec_dep": 1.026,
+   "sans": 1.296,
+   "avec": 1.028,
+   "avec_dep": 1.033,
    "coefs": {
-    "constante": 0.0299,
-    "relief": 0.0218,
-    "haut1km": -1.0664
+    "constante": 0.0238,
+    "relief": 0.022,
+    "haut1km": -1.0545
    }
   },
   {
@@ -56,13 +56,13 @@
     "pres_eau"
    ],
    "stations": 1250,
-   "sans": 1.29,
-   "avec": 1.045,
-   "avec_dep": 1.049,
+   "sans": 1.296,
+   "avec": 1.05,
+   "avec_dep": 1.055,
    "coefs": {
-    "constante": -0.3704,
-    "relief": 0.0301,
-    "pres_eau": -0.0635
+    "constante": -0.371,
+    "relief": 0.0302,
+    "pres_eau": -0.0666
    }
   },
   {
@@ -71,13 +71,13 @@
     "hauteur_eau"
    ],
    "stations": 1240,
-   "sans": 1.293,
-   "avec": 1.031,
-   "avec_dep": 1.034,
+   "sans": 1.299,
+   "avec": 1.036,
+   "avec_dep": 1.039,
    "coefs": {
-    "constante": -0.5724,
+    "constante": -0.5792,
     "relief": 0.0274,
-    "hauteur_eau": 0.0111
+    "hauteur_eau": 0.0115
    }
   },
   {
@@ -86,13 +86,13 @@
     "sable"
    ],
    "stations": 1059,
-   "sans": 1.311,
-   "avec": 1.06,
-   "avec_dep": 1.064,
+   "sans": 1.314,
+   "avec": 1.061,
+   "avec_dep": 1.066,
    "coefs": {
-    "constante": -0.3887,
-    "relief": 0.0309,
-    "sable": -0.0003
+    "constante": -0.3861,
+    "relief": 0.031,
+    "sable": -0.0004
    }
   },
   {
@@ -101,12 +101,12 @@
     "foret"
    ],
    "stations": 1250,
-   "sans": 1.29,
-   "avec": 1.038,
-   "avec_dep": 1.041,
+   "sans": 1.296,
+   "avec": 1.044,
+   "avec_dep": 1.047,
    "coefs": {
-    "constante": -0.2687,
-    "relief": 0.0301,
+    "constante": -0.272,
+    "relief": 0.0302,
     "foret": -0.0054
    }
   },
@@ -117,13 +117,13 @@
     "foret"
    ],
    "stations": 1250,
-   "sans": 1.29,
-   "avec": 1.021,
-   "avec_dep": 1.026,
+   "sans": 1.296,
+   "avec": 1.027,
+   "avec_dep": 1.032,
    "coefs": {
-    "constante": 0.0716,
-    "relief": 0.0222,
-    "haut1km": -0.9825,
+    "constante": 0.0648,
+    "relief": 0.0224,
+    "haut1km": -0.9722,
     "foret": -0.0034
    }
   },
@@ -133,13 +133,13 @@
     "lande"
    ],
    "stations": 1250,
-   "sans": 1.29,
-   "avec": 1.044,
-   "avec_dep": 1.049,
+   "sans": 1.296,
+   "avec": 1.049,
+   "avec_dep": 1.054,
    "coefs": {
-    "constante": -0.4213,
-    "relief": 0.0307,
-    "lande": 0.0313
+    "constante": -0.4244,
+    "relief": 0.0308,
+    "lande": 0.0328
    }
   },
   {
@@ -148,13 +148,13 @@
     "mer"
    ],
    "stations": 1250,
-   "sans": 1.29,
-   "avec": 1.044,
-   "avec_dep": 1.047,
+   "sans": 1.296,
+   "avec": 1.049,
+   "avec_dep": 1.052,
    "coefs": {
-    "constante": -0.562,
+    "constante": -0.5616,
     "relief": 0.0307,
-    "mer": 0.0562
+    "mer": 0.0556
    }
   },
   {
@@ -163,13 +163,13 @@
     "cote"
    ],
    "stations": 1250,
-   "sans": 1.29,
-   "avec": 1.044,
-   "avec_dep": 1.047,
+   "sans": 1.296,
+   "avec": 1.049,
+   "avec_dep": 1.052,
    "coefs": {
-    "constante": -0.3822,
-    "relief": 0.0306,
-    "cote": -0.1554
+    "constante": -0.3837,
+    "relief": 0.0307,
+    "cote": -0.1543
    }
   },
   {
@@ -179,14 +179,14 @@
     "mer"
    ],
    "stations": 1250,
-   "sans": 1.29,
-   "avec": 1.037,
-   "avec_dep": 1.041,
+   "sans": 1.296,
+   "avec": 1.043,
+   "avec_dep": 1.047,
    "coefs": {
-    "constante": -0.5015,
-    "relief": 0.0302,
-    "foret": -0.0056,
-    "mer": 0.0762
+    "constante": -0.5021,
+    "relief": 0.0303,
+    "foret": -0.0055,
+    "mer": 0.0753
    }
   },
   {
@@ -197,15 +197,15 @@
     "foret"
    ],
    "stations": 1052,
-   "sans": 1.313,
-   "avec": 1.033,
-   "avec_dep": 1.039,
+   "sans": 1.316,
+   "avec": 1.034,
+   "avec_dep": 1.04,
    "coefs": {
-    "constante": -0.607,
+    "constante": -0.6079,
     "relief": 0.0263,
-    "hauteur_eau": 0.0141,
-    "sable": 0.0053,
-    "foret": -0.0081
+    "hauteur_eau": 0.0142,
+    "sable": 0.0051,
+    "foret": -0.008
    }
   },
   {
@@ -217,16 +217,16 @@
     "foret"
    ],
    "stations": 1052,
-   "sans": 1.313,
-   "avec": 1.016,
-   "avec_dep": 1.025,
+   "sans": 1.316,
+   "avec": 1.018,
+   "avec_dep": 1.027,
    "coefs": {
-    "constante": -0.2688,
-    "relief": 0.0187,
-    "haut1km": -0.981,
-    "hauteur_eau": 0.0138,
-    "sable": 0.0055,
-    "foret": -0.0061
+    "constante": -0.2745,
+    "relief": 0.0189,
+    "haut1km": -0.9672,
+    "hauteur_eau": 0.0139,
+    "sable": 0.0053,
+    "foret": -0.006
    }
   },
   {
@@ -238,16 +238,16 @@
     "lande"
    ],
    "stations": 1052,
-   "sans": 1.313,
+   "sans": 1.316,
    "avec": 1.031,
-   "avec_dep": 1.037,
+   "avec_dep": 1.039,
    "coefs": {
-    "constante": -0.5872,
+    "constante": -0.5873,
     "relief": 0.0265,
-    "hauteur_eau": 0.0139,
-    "sable": 0.0037,
-    "foret": -0.0088,
-    "lande": 0.0398
+    "hauteur_eau": 0.0141,
+    "sable": 0.0035,
+    "foret": -0.0087,
+    "lande": 0.0414
    }
   }
  ],
@@ -257,12 +257,12 @@
     "relief"
    ],
    "stations": 1343,
-   "sans": 0.857,
-   "avec": 0.702,
-   "avec_dep": 0.704,
+   "sans": 0.858,
+   "avec": 0.704,
+   "avec_dep": 0.706,
    "coefs": {
-    "constante": -0.1105,
-    "relief": 0.0198
+    "constante": -0.1119,
+    "relief": 0.0197
    }
   },
   {
@@ -271,13 +271,13 @@
     "haut1km"
    ],
    "stations": 1343,
-   "sans": 0.857,
-   "avec": 0.688,
-   "avec_dep": 0.691,
+   "sans": 0.858,
+   "avec": 0.69,
+   "avec_dep": 0.692,
    "coefs": {
-    "constante": 0.1661,
-    "relief": 0.0139,
-    "haut1km": -0.7089
+    "constante": 0.1667,
+    "relief": 0.0138,
+    "haut1km": -0.7141
    }
   },
   {
@@ -286,13 +286,13 @@
     "foret"
    ],
    "stations": 1343,
-   "sans": 0.857,
-   "avec": 0.691,
-   "avec_dep": 0.693,
+   "sans": 0.858,
+   "avec": 0.693,
+   "avec_dep": 0.695,
    "coefs": {
-    "constante": 0.013,
+    "constante": 0.0133,
     "relief": 0.0192,
-    "foret": -0.0058
+    "foret": -0.0059
    }
   },
   {
@@ -302,13 +302,13 @@
     "foret"
    ],
    "stations": 1343,
-   "sans": 0.857,
-   "avec": 0.682,
-   "avec_dep": 0.685,
+   "sans": 0.858,
+   "avec": 0.683,
+   "avec_dep": 0.687,
    "coefs": {
-    "constante": 0.2193,
+    "constante": 0.2208,
     "relief": 0.0144,
-    "haut1km": -0.597,
+    "haut1km": -0.6005,
     "foret": -0.0046
    }
   },
@@ -322,12 +322,12 @@
    "stations": 1122,
    "sans": 0.869,
    "avec": 0.683,
-   "avec_dep": 0.686,
+   "avec_dep": 0.687,
    "coefs": {
-    "constante": -0.2611,
+    "constante": -0.2585,
     "relief": 0.0163,
     "hauteur_eau": 0.0101,
-    "sable": 0.0046,
+    "sable": 0.0045,
     "foret": -0.0078
    }
   },
@@ -344,27 +344,26 @@
    "avec": 0.673,
    "avec_dep": 0.679,
    "coefs": {
-    "constante": -0.0484,
-    "relief": 0.0116,
-    "haut1km": -0.6149,
-    "hauteur_eau": 0.0099,
-    "sable": 0.0048,
+    "constante": -0.0443,
+    "relief": 0.0115,
+    "haut1km": -0.6192,
+    "hauteur_eau": 0.0098,
+    "sable": 0.0047,
     "foret": -0.0065
    }
   }
  ],
  "departements_hors_marge": {
-  "07": 0.41,
+  "07": 0.4,
   "19": -0.68,
-  "22": -0.38,
-  "23": -0.54,
+  "23": -0.53,
   "24": -0.41,
   "25": -0.95,
   "29": -0.33,
-  "33": -0.42,
-  "38": 0.68,
-  "39": -0.79,
-  "40": -0.64,
+  "33": -0.41,
+  "38": 0.65,
+  "39": -0.8,
+  "40": -0.63,
   "56": -0.52,
   "62": 0.38,
   "73": 1.27,
@@ -378,12 +377,12 @@
   "sable",
   "foret"
  ],
- "fiabilite_corrigee_claire_calme": 2.49,
+ "fiabilite_corrigee_claire_calme": 2.5,
  "meilleure_correction_mi_couverte": [
   "relief",
   "hauteur_eau",
   "sable",
   "foret"
  ],
- "fiabilite_corrigee_mi_couverte": 2.06
+ "fiabilite_corrigee_mi_couverte": 2.08
 }

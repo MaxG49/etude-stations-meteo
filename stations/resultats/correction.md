@@ -1,6 +1,6 @@
 # Correction du minimum de la nuit — état du moteur
 
-Version du 2026-12-25. Apprise sur **901 stations** dont tous les hivers sont reçus (Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire, Île-de-France), 406019 nuits d'hiver. Refaite à chaque calcul de nuit.
+Version du 2026-12-26. Apprise sur **901 stations** dont tous les hivers sont reçus (Bourgogne-Franche-Comté, Bretagne, Centre-Val de Loire, Grand Est, Hauts-de-France, Normandie, Nouvelle-Aquitaine, Pays de la Loire, Île-de-France), 406019 nuits d'hiver. Refaite à chaque calcul de nuit.
 
 ## Formule
 
