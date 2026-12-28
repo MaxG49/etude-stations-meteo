@@ -125,6 +125,23 @@ Test : pour chaque station, on retire en plus l'erreur moyenne restante des stat
 - Les moyennes par département qui semblaient fortes (Haute-Vienne −0,9 °C, Morbihan −0,6 ; Haut-Rhin +0,4, Indre +0,3, par nuit claire et calme) ne se retrouvent pas de l'autre côté des limites du département : pas utilisables pour un pré quelconque.
 - Conclusion : **pas de correction de zone** (confirmé sur 9 régions de plaine). Ce reste local est justement ce qu'un étalonnage sur place enlèverait (±1,93 → ±1,49 °C par nuit claire et calme).
 
+## Modèle plus souple (point du 28 décembre 2026)
+
+Question : la formule actuelle (P, relief, haut1km, forêt et leurs produits par P) laisse-t-elle de côté de l'information ? Test sur les mêmes 901 stations de plaine et 406 019 nuits que correction.json (reproduit exactement), chaque département mis de côté à tour de rôle. Erreur 9 fois sur 10 sur le minimum de la nuit :
+
+| Variante | Claire et calme | Mi-couverte | Couverte ou ventée | Toutes |
+|---|---|---|---|---|
+| Prévision brute | ±2,40 | ±1,90 | ±1,40 | ±1,60 |
+| Formule actuelle | ±1,93 | ±1,67 | ±1,31 | ±1,45 |
+| + altitude (0 à 600 m) | ±1,93 | ±1,67 | ±1,31 | ±1,45 |
+| + altitude, distance à la mer, bâtiments | ±1,93 | ±1,67 | ±1,31 | ±1,45 |
+| + termes croisés (P², relief×haut1km×P, relief×forêt×P, relief à 500 m×P) | ±1,93 | ±1,67 | ±1,31 | ±1,45 |
+| Arbres de décision (10 grandeurs, sans formule imposée ; 12 groupes de départements de côté) | ±1,91 | ±1,68 | ±1,30 | ±1,44 |
+
+- Aucun gain utile (au mieux 0,02 °C par nuit claire et calme, perdu par nuit mi-couverte). Écart-type de l'erreur moyenne par station : 0,72 °C (formule) contre 0,71 °C (arbres).
+- Haute-Vienne (−0,9 °C par nuit claire et calme) : l'altitude ne l'explique pas (−0,91 avec altitude, −0,84 avec les arbres). Même chose pour le Morbihan (−0,56 → −0,44) et le Haut-Rhin (+0,42 → +0,37).
+- Conclusion : la formule simple à trois facteurs est suffisante ; ce qui reste dépend de l'emplacement exact de chaque capteur (quelques mètres), que les cartes à 500 m – 2 km ne voient pas. **Confirmé sur 9 régions de plaine.** Seul un étalonnage sur place (relevés du propriétaire) peut aller plus loin (limite ±1,4 à ±1,5 °C par nuit claire et calme, voir plus haut).
+
 ## Limites
 
 - Les stations Météo-France servent au modèle de prévision pour se recaler : loin d'une station, l'erreur est probablement plus grande.
