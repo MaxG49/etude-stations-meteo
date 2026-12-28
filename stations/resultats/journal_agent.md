@@ -2,6 +2,30 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 28 décembre 2026 (lundi) : la formule simple suffit ; collecte lente
+
+**Calcul de nuit** : lancements des 24, 25, 26 et 27 déposés (vers 14 h UTC). inventaire.yml contient bien « schedule ». Garde-temps : rien ne montre de coupure (analyse et correction refaites chaque jour).
+**Collecte** : 7, 9, 4 puis 3 lots de 5 stations reçus (23 lots, tous hiver 2024-2025 de l'Auvergne-Rhône-Alpes). Cache : 374 lots (2023-2024 : 137, 2024-2025 : 137, 2025-2026 : 100). 2e hiver de l'Auvergne-Rhône-Alpes à ~50 % ; reste ~36 lots pour lui et ~74 pour le 3e hiver, soit ~20 à 25 nuits au rythme actuel (fin janvier). Le rythme reste irrégulier et ne monte pas.
+
+**Avancement** : 1 343 stations avec au moins un hiver ; 901 stations de plaine dans le moteur de correction (inchangé, les nouvelles données complètent des stations déjà comptées). Régions complètes : Pays de la Loire, Bretagne, Centre-Val de Loire, Normandie, Nouvelle-Aquitaine, Hauts-de-France, Île-de-France, Grand Est, Bourgogne-Franche-Comté. En cours : Auvergne-Rhône-Alpes. Reste : Occitanie, Provence-Alpes-Côte d'Azur, Corse.
+Collecte 84 % (1 343 / ~1 600, même méthode). Calculs 82 % (modèle plus souple testé et écarté, département de côté ; manquent : montagne, Méditerranée, ressenti refait). Objectif global 35 % (inchangé).
+
+**Chiffres clés** :
+- Moteur de correction : inchangé (claire et calme ±2,4 → ±1,93 °C, mi-couverte ±1,9 → ±1,67, couverte ou ventée ±1,4 → ±1,31, toutes ±1,6 → ±1,45).
+- Modèle plus souple (fiabilite.md) : ajouter altitude, distance à la mer, bâtiments, termes croisés, ou laisser des arbres de décision trouver la forme : gain nul à 0,02 °C. **La formule simple suffit, confirmé sur 9 régions de plaine.** La Haute-Vienne froide n'est pas due à l'altitude.
+
+**Changements faits** : fiabilite.md, nouvelle section « Modèle plus souple ». Calcul hors dépôt avec un chargement léger (minimum de chaque nuit calculé lot par lot, ~2 min, peu de mémoire) qui reproduit exactement correction.json. Aucun script du dépôt modifié ; aucun appel Open-Meteo ; nuit.py, zone.txt et .github non touchés.
+
+**Pour une intégration dans une app** : inchangé (voir le 17 décembre). Pas de facteur à ajouter.
+
+**Décisions en attente (propriétaire)** : (1) collecte lente (3 à 9 lots par nuit) : garder ainsi (~fin janvier pour l'Auvergne-Rhône-Alpes, Occitanie et Sud bien plus tard) ou passer au secours « AROME France seul » ; (2) activer ou non la correction de nuit (règle « rien par nuit couverte ou ventée »).
+
+**À vérifier au prochain point** :
+- Lots reçus par nuit.
+- Prochain calcul approfondi : montagne dès que l'Auvergne-Rhône-Alpes est complète ; en attendant, refaire l'effet sur les conseils et le ressenti sur les 901 stations (chargement léger).
+- Mourmelon et 19237001 : emplacement exact (ancien terrain militaire, fond de vallée ?).
+- Mettre le chargement léger dans correction.py / horaire.py si la mémoire du calcul de nuit devient juste.
+
 ## 24 décembre 2026 (jeudi) : la collecte repart doucement ; pas d'effet de zone
 
 **Calcul de nuit** : lancements des 21, 22 et 23 déposés (vers 14 h UTC). inventaire.yml contient bien « schedule ». Garde-temps : rien ne montre une coupure (analyse et correction refaites chaque jour).
