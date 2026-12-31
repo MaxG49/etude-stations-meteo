@@ -1,6 +1,6 @@
 # Fiabilité de la prévision — minimum de la nuit, en hiver
 
-Mis à jour le 24 décembre 2026 (nouvelle section « Effet de zone » : aucun gain, 901 stations de plaine). Avant, le 21 décembre 2026 (nouvelle section « Journée » : erreur sur le maximum du jour, 902 stations de plaine, 9 régions). Avant, le 17 décembre 2026 (correction sur 9 régions, 844 stations ; option « pas de correction par nuit couverte ou ventée » chiffrée). Avant : Premier tableau : 983 stations (état du 13 décembre ; le 15 décembre, analyse.md compte 1 344 stations avec au moins un hiver complet et donne ±2,8 / 2,1 / 1,5 / 1,8 °C brut, Auvergne-Rhône-Alpes et ses montagnes comprises). Correction validée sur 775 stations (8 régions complètes, état du 15 décembre). Section « heure par heure et décisions » refaite le 16 décembre sur ces 775 stations. La section « ressenti » date du 8 décembre (212 stations).
+Mis à jour le 31 décembre 2026 (nouvelle section « Montagne » : coefficients propres, 288 stations jusqu'à 1 500 m). Avant, le 28 décembre 2026 (« Modèle plus souple »), le 24 décembre 2026 (nouvelle section « Effet de zone » : aucun gain, 901 stations de plaine). Avant, le 21 décembre 2026 (nouvelle section « Journée » : erreur sur le maximum du jour, 902 stations de plaine, 9 régions). Avant, le 17 décembre 2026 (correction sur 9 régions, 844 stations ; option « pas de correction par nuit couverte ou ventée » chiffrée). Avant : Premier tableau : 983 stations (état du 13 décembre ; le 15 décembre, analyse.md compte 1 344 stations avec au moins un hiver complet et donne ±2,8 / 2,1 / 1,5 / 1,8 °C brut, Auvergne-Rhône-Alpes et ses montagnes comprises). Correction validée sur 775 stations (8 régions complètes, état du 15 décembre). Section « heure par heure et décisions » refaite le 16 décembre sur ces 775 stations. La section « ressenti » date du 8 décembre (212 stations).
 
 « ±x °C » veut dire : 9 fois sur 10, la vraie température minimale tombe à moins de x °C de la prévision.
 
@@ -141,6 +141,32 @@ Question : la formule actuelle (P, relief, haut1km, forêt et leurs produits par
 - Aucun gain utile (au mieux 0,02 °C par nuit claire et calme, perdu par nuit mi-couverte). Écart-type de l'erreur moyenne par station : 0,72 °C (formule) contre 0,71 °C (arbres).
 - Haute-Vienne (−0,9 °C par nuit claire et calme) : l'altitude ne l'explique pas (−0,91 avec altitude, −0,84 avec les arbres). Même chose pour le Morbihan (−0,56 → −0,44) et le Haut-Rhin (+0,42 → +0,37).
 - Conclusion : la formule simple à trois facteurs est suffisante ; ce qui reste dépend de l'emplacement exact de chaque capteur (quelques mètres), que les cartes à 500 m – 2 km ne voient pas. **Confirmé sur 9 régions de plaine.** Seul un étalonnage sur place (relevés du propriétaire) peut aller plus loin (limite ±1,4 à ±1,5 °C par nuit claire et calme, voir plus haut).
+
+## Montagne (point du 31 décembre 2026, mesuré, départements de côté)
+
+Stations « hors domaine » de la correction de plaine (altitude > 600 m ou relief à 2 km au-delà de ±80 m), jusqu'à 1 500 m (zone des prés) : 288 stations, 30 départements, 85 555 nuits (Alpes 90 stations, Massif central 136, Jura-Vosges 54, Pyrénées 8 ; l'Auvergne-Rhône-Alpes n'a encore qu'une partie de ses hivers). Même formule que la plaine (P, relief, haut1km, forêt et leurs produits par P), coefficients appris sur les stations de montagne seules, chaque département mis de côté à tour de rôle. Erreur 9 fois sur 10 sur le minimum de la nuit :
+
+| Variante | Claire et calme | Mi-couverte | Couverte ou ventée | Toutes |
+|---|---|---|---|---|
+| Prévision brute | ±3,70 | ±2,90 | ±2,00 | ±2,60 |
+| Correction de plaine telle quelle (facteurs bornés) | ±3,23 | ±2,64 | ±1,92 | ±2,35 |
+| Même formule, coefficients de montagne | **±2,91** | **±2,51** | **±1,90** | **±2,23** |
+| + altitude | ±2,92 | ±2,51 | ±1,90 | ±2,24 |
+| relief non borné (±200 m), avec ou sans altitude | ±2,92 | ±2,51 | ±1,90 | ±2,23 |
+| relief à 1 km et 2 km + altitude | ±2,92 | ±2,52 | ±1,91 | ±2,24 |
+
+Par massif, nuits claires et calmes (brute → plaine telle quelle → coefficients de montagne) : Alpes ±3,9 → ±3,63 → ±3,0 ; Massif central ±3,5 → ±2,83 → ±2,76 ; Jura-Vosges ±4,1 → ±3,16 → ±3,11 ; Pyrénées (8 stations, piste) ±2,8 → ±3,02 → ±2,45.
+Nuits claires et calmes où l'erreur dépasse 2,5 °C (largeur de la bande de confort de nuit d'une app de conseil) : 26 % brute, 20 % plaine telle quelle, 15 % coefficients de montagne.
+
+Coefficients de montagne (appris sur les 288 stations, à revoir quand l'Auvergne-Rhône-Alpes, l'Occitanie et la Provence seront reçues) : constante +0,419 ; P +0,431 ; relief +0,00209 (×P +0,00211) ; haut1km −0,735 (×P −4,081) ; forêt −0,00255 (×P +0,0221). Mêmes définitions et bornes qu'en plaine.
+
+Ce que ça veut dire :
+- La montagne est bien moins prévisible que la plaine (±2,9 °C contre ±1,9 °C par nuit claire et calme, même corrigée).
+- La correction de plaine appliquée telle quelle aide déjà (±3,7 → ±3,2) ; des coefficients propres à la montagne font mieux (→ ±2,9), surtout dans les Alpes. Le facteur qui compte est haut1km (être au fond d'un creux à 1 km) : son effet est environ 2,5 fois plus fort qu'en plaine ; en dehors des creux, la montagne est plutôt plus chaude que prévu par nuit claire (constante + P positifs).
+- L'altitude et un relief plus large n'apportent rien une fois haut1km pris en compte.
+- Au-dessus de 1 600 m (sommets, cols : 27 stations), il fait beaucoup plus chaud que prévu par nuit claire (+2,8 °C en moyenne, inversion) ; hors zone des prés, non corrigé.
+- Stations les plus froides que prévu (fonds de combe du Jura et de l'Ain, 770-1 000 m) : −4 à −5 °C en moyenne par nuit claire et calme, encore mal expliquées même avec les coefficients de montagne.
+- Niveau : **confirmé sur les montagnes déjà reçues** (Massif central, Jura, Vosges, Alpes du Nord en partie) ; piste pour les Pyrénées ; Alpes du Sud et Corse pas encore étudiées.
 
 ## Limites
 
