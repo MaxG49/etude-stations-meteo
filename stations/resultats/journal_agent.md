@@ -2,6 +2,28 @@
 
 Dépôt public : ce journal ne contient ni nom de projet, ni hébergeur, ni information personnelle.
 
+## 31 décembre 2026 (jeudi) : une correction propre à la montagne ; collecte toujours lente
+
+**Calcul de nuit** : lancements des 27, 28, 29 et 30 déposés (vers 12-14 h UTC). Garde-temps : rien ne montre de coupure. Pas de vérification de inventaire.yml nécessaire (aucun jour manquant).
+**Collecte** : 3, 3, 0 puis 3 lots reçus (Auvergne-Rhône-Alpes, hiver 2024-2025). Cache : 380 lots (137 / 143 / 100). Reste ~30 lots pour le 2e hiver et ~74 pour le 3e : au rythme de 2 à 3 lots par nuit, ~35 à 50 nuits (février). Le rythme baisse encore.
+
+**Avancement** : 1 343 stations avec au moins un hiver (inchangé) ; 901 stations de plaine dans le moteur de correction (inchangé, fiabilité identique depuis le 23). Régions complètes : les 9 mêmes. En cours : Auvergne-Rhône-Alpes. Reste : Occitanie, Provence-Alpes-Côte d'Azur, Corse.
+Collecte 84 % (1 343 / ~1 600, même méthode). Calculs 86 % (montagne testée, départements de côté ; manquent : Méditerranée, ressenti refait sur 901 stations, montagne à revoir avec toutes les Alpes). Objectif global 38 % (montagne ajoutée mais non complète ; Méditerranée et Sud manquent).
+
+**Chiffres clés (fiabilite.md, section « Montagne »)** : 288 stations de montagne jusqu'à 1 500 m, 30 départements, 85 555 nuits. Nuit claire et calme : brute ±3,70 °C ; correction de plaine telle quelle ±3,23 ; mêmes facteurs avec coefficients de montagne ±2,91 (département de côté). Altitude et relief non borné : aucun gain. Nuits claires où l'erreur dépasse 2,5 °C : 26 → 20 → 15 %. Gain surtout dans les Alpes (±3,63 → ±3,0). haut1km pèse ~2,5 fois plus qu'en plaine. Au-dessus de 1 600 m : +2,8 °C en moyenne (inversion), hors zone des prés.
+
+**Changements faits** : fiabilite.md, nouvelle section « Montagne ». Calcul hors dépôt : minima de chaque nuit calculés département par département (chargement léger, 529 704 nuits = analyse.md), puis même formule que correction.py appliquée aux stations hors domaine. Aucun script du dépôt modifié ; aucun appel Open-Meteo ; nuit.py, zone.txt et .github non touchés.
+
+**Pour une intégration dans une app** : proposition à valider — garder la correction de plaine dans son domaine ; pour un point hors domaine jusqu'à 1 500 m, utiliser les coefficients de montagne (fiabilite.md) avec la même formule et les mêmes règles horaires (montée, matin, rien par nuit couverte ou ventée — ces règles n'ont pas encore été vérifiées en montagne) ; au-delà de 1 500 m, pas de correction. Les coefficients de montagne ne sont pas encore dans correction.json (ajout possible dans correction.py quand l'Auvergne-Rhône-Alpes sera complète).
+
+**Décisions en attente (propriétaire)** : (1) collecte très lente : garder ou passer au secours « AROME France seul » ; (2) activer ou non la correction de nuit en plaine ; (3) d'accord pour ajouter une correction de montagne (jusqu'à 1 500 m) dans correction.py / correction.json ?
+
+**À vérifier au prochain point** :
+- Lots reçus par nuit.
+- Montagne : vérifier les règles horaires (montée, matin) et l'effet sur le ressenti ; refaire quand l'Auvergne-Rhône-Alpes sera complète.
+- Fonds de combe du Jura et de l'Ain (39240001, 39130002, 01247003) : −4 à −5 °C, mal expliqués.
+- Refaire l'effet sur les conseils et le ressenti sur les 901 stations de plaine.
+
 ## 28 décembre 2026 (lundi) : la formule simple suffit ; collecte lente
 
 **Calcul de nuit** : lancements des 24, 25, 26 et 27 déposés (vers 14 h UTC). inventaire.yml contient bien « schedule ». Garde-temps : rien ne montre de coupure (analyse et correction refaites chaque jour).
